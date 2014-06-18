@@ -1,17 +1,15 @@
-Tutorials
+Tutorial 1 分布式的配置文件
 =======
 
-这里以 disconf-demo 为例，详细介绍了几个简单的示例程序。
-
-## Tutorial 1：分布式的配置文件 ##
+这里以 disconf-demo 某个程序片段为例，详细介绍了 分布式的配置文件 的简单示例程序。
 
 我们的应用程序使用了Redis服务，我们使用Jedis来进行编程。编程时，我们需要Redis的Host和Port。
 
-### 准备工作 ###
+## 准备工作 ##
 
 在 disconf-web 上添加 redis.properties 配置文件信息。
 
-### 第一步：准备一个配置文件 ###
+## 第一步：准备一个配置文件 ##
 
 我们需要一个 redis.properties 文件，里面含有 Host 和 Port。文件内容是：
 
@@ -20,7 +18,7 @@ Tutorials
 
 我们需要把此文件放在项目的ClassPath路径下。
 
-### 第二步：撰写配置文件相应的分布式类 ###
+## 第二步：撰写配置文件相应的分布式类 ##
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
@@ -89,7 +87,7 @@ Tutorials
 		    <property name="port" value="${port}" />
 		</bean>
 
-### 第三步：一个简单的Redis服务程序：使用分布式配置文件 ###
+## 第三步：一个简单的Redis服务程序：使用分布式配置文件 ##
 
 我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的分布式配置文件类。完整类的实现代码如下：
 
@@ -175,7 +173,7 @@ Tutorials
 1. 此类实现了 InitializingBean, DisposableBean 两个接口，目的是在Bean初始化后进行Redis的连接。
 2. 为此类添加 @Service ，代表它是一个Bean。
 
-### 第四步：使用Disconf ###
+## 第四步：使用Disconf ##
 
 **准备disconf.properties文件：**
 
@@ -212,7 +210,7 @@ Disconf启动需要此文件，文件示例是：
 
 其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf2.demo。这里需要填上你的项目的Package名。
 
-### 完结 ###
+## 完结 ##
 
 至此，分布式配置文件的撰写就已经写完了。
 
