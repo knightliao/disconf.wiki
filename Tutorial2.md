@@ -9,7 +9,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 的方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要线上机器的配置文件。
 3. 使用Disconf，采用本Tutorial方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。然后就好了。
 
-本教程就是阐述如何通过简单的配置和极简代码实现第三步的功能。
+本教程就是阐述如何通过简单的配置和极简代码（只需几十行代码）实现第三步的功能。
 
 ## 准备工作 ##
 
@@ -33,6 +33,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
         LOGGER.info("change ok.");
     }
 
+之所以添加这个函数的原因是：在配置更新时，此函数要被调用，从而更改Jedis实例。
 
 整个类的完整代码如下：
 
