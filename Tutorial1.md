@@ -3,7 +3,7 @@ Tutorial 1 分布式的配置文件
 
 这里以 disconf-demo 某个程序片段为例，详细介绍了 分布式的配置文件 的简单示例程序。
 
-我们的应用程序使用了Redis服务，我们使用Jedis来进行编程。编程时，我们需要Redis的Host和Port。
+我们的应用程序使用了Redis服务，我们使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
 
 ## 准备工作 ##
 
@@ -206,6 +206,9 @@ Disconf启动需要此文件，文件示例是：
     <bean id="disconfMgrBean" class="com.baidu.disconf2.client.DisconfMgrBean"
         init-method="init" destroy-method="destory">
         <property name="scanPackage" value="com.baidu.disconf2.demo" />
+    </bean>
+    <bean id="disconfMgrBean2" class="com.baidu.disconf2.client.DisconfMgrBeanSecond"
+        init-method="init" destroy-method="destory">
     </bean>
 
 其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf2.demo。这里需要填上你的项目的Package名。
