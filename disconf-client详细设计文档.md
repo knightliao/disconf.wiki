@@ -143,7 +143,7 @@ Disconf-client详细设计文档
 
 **待SpringBean初始化后，Disconf-client会获取配置更新回调类实例：**
 
-此时，Spring上的所有Bean均已被init。Disconf-client模块会再次运行，这时它是获取用户撰写的所有配置更新回调函数类Bean（如果是SpringBean，则new instance)。
+此时，Spring上的所有Bean均已被init。Disconf-client模块会再次运行，这时它会去获取用户撰写的配置更新回调函数类实例。
 
 一个配置更新回调函数通常是这样撰写的：
 
