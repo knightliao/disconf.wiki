@@ -173,7 +173,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 此配置类必须标注为 @DisconfFile，标识它是一个分布式配置文件。且必须指定文件名。
 
-此配置类含有两个配置项，分别是host和port。这两个变量必须有 get和set方法。且get方法名必须是符合JavaBean规范的。
+此配置类含有两个配置项，分别是host和port。这两个变量必须有 get 方法。且get方法名必须是符合JavaBean规范的。
 
 我们通过在这两个变量的get方法上添加 @DisconfFileItem 注解来标注它是分布式配置文件里的配置项。
 
