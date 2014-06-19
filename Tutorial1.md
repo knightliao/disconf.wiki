@@ -87,6 +87,10 @@ Tutorial 1 分布式的配置文件
 		    <property name="port" value="${port}" />
 		</bean>
 
+**注意：**
+
+配置变量不可以是 is 开头的，否则 使用Eclipse自动生成的get方法会无法被disconf解析。具体可参考：http://blog.csdn.net/yunye114105/article/details/7364264
+
 ## 第三步：一个简单的Redis服务程序：使用分布式配置文件 ##
 
 我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的分布式配置文件类。完整类的实现代码如下：
