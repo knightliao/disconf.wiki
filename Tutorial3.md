@@ -63,7 +63,7 @@ Tutorial 3 分布式的配置项
 **具体步骤是：**
 
 1. 编写Coefficients类，添加域 discount
-2. 用Eclipse为域discount添加 get & set方法
+2. 用Eclipse为域discount添加 get/is & set方法
 3. 为get方法添加注解 @DisconfItem(key = key) ，这里的key是分布式配置项的标识，这里是 discountRate
 
 ### 第二步：使用此分布式配置项 ###

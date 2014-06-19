@@ -78,7 +78,7 @@ Tutorial 1 分布式的配置文件
 **具体步骤是：**
 
 1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名。
-2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set方法。
+2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get/is&set方法。
 3. 为这两个域的get方法上添加注解 @DisconfFileItem
 4. 在applicationContext.xml里添加Bean定义：
 

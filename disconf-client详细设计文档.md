@@ -173,9 +173,13 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 此配置类必须标注为 @DisconfFile，标识它是一个分布式配置文件。且必须指定文件名。
 
-此配置类含有两个配置项，分别是host和port。这两个变量必须有 get 方法。且get方法名必须是符合JavaBean规范的。
+此配置类含有两个配置项，分别是host和port。这两个变量必须有 get/is 方法。且get/is方法名必须是符合JavaBean规范的。
 
-我们通过在这两个变量的get方法上添加 @DisconfFileItem 注解来标注它是分布式配置文件里的配置项。
+get/is方法规范是：
+
+如果是boolean变量，则前缀是is; 非boolean变量则前缀是get 
+
+我们通过在这两个变量的 get/is 方法上添加 @DisconfFileItem 注解来标注它是分布式配置文件里的配置项。
 
 **Disconf-client优先启动，并从平台上下载配置文件：**
 
@@ -237,11 +241,11 @@ disconf-client根据注解@DisconfUpdateService 以配置文件为Key，将回�
 
 **如何使用分布式配置文件类：**
 
-在上面我们说到，配置文件类中的配置项必须有 get方法，并且必须有@DisconfFileItem注解。
+在上面我们说到，配置文件类中的配置项必须有 get/is 方法，并且必须有@DisconfFileItem注解。
 
-在get上面添加注解的原因就是为了做切面。
+在 get/is 上面添加注解的原因就是为了做切面。
 
-disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解的 get 方法，把所有此类请求都定向到用户程序的配置仓库中去获取。
+disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解的 get/is 方法，把所有此类请求都定向到用户程序的配置仓库中去获取。
 
 通过这种方式，我们可以实现统一的、集中式的在配置仓库里去获取配置文件数据。这是一种简洁的实现方式。
 
