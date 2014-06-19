@@ -204,7 +204,7 @@ Disconf启动需要此文件，文件示例是：
 在applicationContext.xml里添加Bean定义：
 
     <bean id="disconfMgrBean" class="com.baidu.disconf2.client.DisconfMgrBean"
-        init-method="init" destroy-method="destory">
+        destroy-method="destory">
         <property name="scanPackage" value="com.baidu.disconf2.demo" />
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf2.client.DisconfMgrBeanSecond"

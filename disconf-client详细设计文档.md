@@ -23,9 +23,9 @@ Disconf-client详细设计文档
 	- B1：管理员在 Disconf-web 平台上更新配置。
 	- B2：Disconf-web 平台发送配置更新消息给ZK指定的结点。
 	- B3：ZK通知 Disconf-cient 模块。
-	- B4：与A2一样。
+	- B4：与A2一样。唯一不同的是它只处理一个配置文件或者一个配置项，而事件A2则是处理所有配置文件和配置项。下同。
 	- B5：与A3一样。
-	- B6：基本与A4一样，唯一的区别是，这里还会将配置项的新值注入到配置项实体里。
+	- B6：基本与A4一样，区别是，这里还会将配置项的新值注入到配置项实体里。
 
 ### 完全版的设计 ###
 
@@ -34,6 +34,8 @@ Disconf-client详细设计文档
 [点击查看大图 ](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ehisahqqfrj20s20ml41l.jpg)
 
 **运行流程详细介绍：**
+
+与2.0版本的主要区别是支持了：主备分配功能/主备切换事件。
 
 - **启动事件A**：A1-A7是按顺序的事件。
 	- A1：从 disconf-web 平台 获取主备机数量。
@@ -58,6 +60,46 @@ Disconf-client详细设计文档
 	- C5：与A4一样。
 	- C6：与A5一样。
 	- C7：与A6一样。
+
+
+## Disconf-client 的启动  ##
+
+启动分成两步，由两个Bean来实现
+
+    <bean id="disconfMgrBean" class="com.baidu.disconf2.client.DisconfMgrBean"
+        destroy-method="destory">
+        <property name="scanPackage" value="com.baidu.disconf2.demo" />
+    </bean>
+    <bean id="disconfMgrBean2" class="com.baidu.disconf2.client.DisconfMgrBeanSecond"
+        init-method="init" destroy-method="destory">
+    </bean>
+
+第一步由Bean com.baidu.disconf2.client.DisconfMgrBean 来控制。第二步由 com.baidu.disconf2.client.DisconfMgrBeanSecond 控制。
+
+### com.baidu.disconf2.client.DisconfMgrBean ###
+
+此Bean实现了BeanFactoryPostProcessor和PriorityOrdered接口。它的Bean初始化Order是最高优先级的。
+
+因此，当Spring扫描了所有的Bean信息后，在所有Bean初始化（init）之前，DisconfMgrBean的postProcessBeanFactory方法将被调用，在这里，Disconf-Client会进行第一次扫描。
+
+扫描按顺序做了以下几个事情：
+
+1. 初始化Disconf-client。
+2. 初始化下载模块fetcher。
+3. 初始化ZK Watch模块。
+4. 扫描用户类，整合分布式配置注解相关的静态类信息至配置仓库里。
+5. 使用下载模块fetcher从disconf-web平台上下载配置数据，配置文件下载到本地。
+6. 配置文件和配置项的数据会注入到配置仓库里。
+7. 使用watch模块为所有配置关联ZK上的结点。
+
+### com.baidu.disconf2.client.DisconfMgrBeanSecond ###
+
+DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态数据。DisconfMgrBeanSecond Bean则是将一些动态的数据写到仓库里。
+
+本次扫描按顺序做了以下几个事情：
+
+1. 将配置更新回调实例放到配置仓库里
+2. 为配置项实例注入值。
 
 ## 分布式配置的实现  ##
 
