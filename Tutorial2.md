@@ -171,7 +171,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 **具体步骤是：**
 
-1. 撰写此类，实现 IDisconfUpdate 接口
+1. 撰写此类，实现 IDisconfUpdate 接口。此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
 2. 添加 @DisconfUpdateService 注解，keys 值加上 JedisConfig.filename ，表示当 JedisConfig.filename 配置文件更新时，此回调类将会被调用。
 3. 在函数 reload() 里调用 SimpleRedisService 的 changeJedis() 方法
 

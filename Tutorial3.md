@@ -65,6 +65,7 @@ Tutorial 3 分布式的配置项
 1. 编写Coefficients类，添加域 discount
 2. 用Eclipse为域discount添加 get & set方法
 3. 为get方法添加注解 @DisconfItem(key = key) ，这里的key是分布式配置项的标识，这里是 discountRate
+4. 此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
 
 ### 第二步：使用此分布式配置项 ###
 
@@ -248,6 +249,7 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 1. 添加域 moneyInvest ，并使用Eclipse自动生成 get&set 方法。
 2. 为get方法添加 @DisconfItem 注解，并添加 key 为 moneyInvest
 3. 在函数 calcMoney() 里 调用本身类的 getMoneyInvest() 方法。
+4. 此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
 
 ### 完结 ###
 

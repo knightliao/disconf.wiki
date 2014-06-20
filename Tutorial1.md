@@ -85,6 +85,8 @@ Tutorial 1 分布式的配置文件
 	        <property name="port" value="${redis.port}" />
 	    </bean>
 
+	此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
+
 **注意：**
 
 Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很多问题。因此，建议加上 associateField 标记。
@@ -173,7 +175,7 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 **具体步骤是：**
 
 1. 此类实现了 InitializingBean, DisposableBean 两个接口，目的是在Bean初始化后进行Redis的连接。
-2. 为此类添加 @Service ，代表它是一个Bean。
+2. 为此类添加 @Service ，代表它是一个Bean。Spring托管的，且 "scope" 都必须是singleton的。
 
 ## 第四步：使用Disconf ##
 
