@@ -1,24 +1,24 @@
 Tutorial 1 分布式的配置文件
 =======
 
-这里以 disconf-demo 某个程序片段为例，详细介绍了 分布式的配置文件 的简单示例程序。
+这里以 disconf-demo 某个程序片段为例，详细介绍了一个 分布式的配置文件 的简单示例程序。
 
-我们的应用程序使用了Redis服务，我们使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
+假设，我们的应用程序使用了Redis服务，我们将使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
 
 ## 准备工作 ##
 
 在 分布式配置服务器 disconf-web 上添加 redis.properties 配置文件信息。
 
-## 第一步：准备一个配置文件 ##
+## 第一步：准备一个配置文件 redis.properties ##
 
 我们需要一个 redis.properties 文件，里面含有 Host 和 Port。文件内容是：
 
-	host=10.48.57.42
-	port=8309
+	redis.host=10.48.57.42
+	redis.port=8310
 
 我们需要把此文件放在项目的ClassPath路径下。
 
-## 第二步：撰写配置文件相应的分布式类 ##
+## 第二步：撰写配置文件相应的分布式配置文件类 ##
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
@@ -49,7 +49,7 @@ Tutorial 1 分布式的配置文件
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "redis.host", associateField = "host")
 	    public String getHost() {
 	        return host;
 	    }
@@ -63,7 +63,7 @@ Tutorial 1 分布式的配置文件
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "redis.port", associateField = "port")
 	    public int getPort() {
 	        return port;
 	    }
@@ -71,25 +71,23 @@ Tutorial 1 分布式的配置文件
 	    public void setPort(int port) {
 	        this.port = port;
 	    }
-	
 	}
-
 
 **具体步骤是：**
 
-1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名。
-2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get/is&set方法。
-3. 为这两个域的get方法上添加注解 @DisconfFileItem
+1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名为 redis.properties 。
+2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set方法。
+3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记。
 4. 在applicationContext.xml里添加Bean定义：
 
-		<bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
-		    <property name="host" value="${host}" />
-		    <property name="port" value="${port}" />
-		</bean>
+	    <bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
+	        <property name="host" value="${redis.host}" />
+	        <property name="port" value="${redis.port}" />
+	    </bean>
 
 **注意：**
 
-配置变量不可以是 is 开头的，否则 使用Eclipse自动生成的get方法会无法被disconf解析。具体可参考：http://blog.csdn.net/yunye114105/article/details/7364264
+Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很多问题。因此，建议加上 associateField 标记。
 
 ## 第三步：一个简单的Redis服务程序：使用分布式配置文件 ##
 
@@ -215,7 +213,7 @@ Disconf启动需要此文件，文件示例是：
         init-method="init" destroy-method="destory">
     </bean>
 
-其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf2.demo。这里需要填上你的项目的Package名。
+其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf2.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
 
 ## 完结 ##
 
@@ -225,63 +223,52 @@ Disconf启动需要此文件，文件示例是：
 
 执行完毕后，Zookeeper上的组织方式是：
 
-	|----disconf    192.168.56.1    20140616012516  20140618162301
-	        |----disconf_demo_1_0_0_0_rd    192.168.56.1    20140617152027  20140618162302
-	                |----file       192.168.56.1    20140617152027  20140618162302
-	                        |----redis.properties   {"port":8309,"host":"10.48.57.42"}      20140617152319  20140618162306
+	|----disconf    
+	        |----disconf_demo_1_0_0_0_rd    
+	                |----file       
+	                        |----redis.properties
 
 相关的LOG日志如下：
 
-	2014-06-18 16:22:59,833 [main] INFO  com.baidu.disconf2.client.DisconfMgr
+	2014-06-20 14:47:34,654 [main] INFO  com.baidu.disconf2.client.DisconfMgr
 	                - ******************************* DISCONF START FIRST SCAN *******************************
-	2014-06-18 16:22:59,837 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
+	2014-06-20 14:47:34,658 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
 	                - --------------- LOAD CONFIG START ---------------
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,677 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
 	                - SERVER conf_server_host: [127.0.0.1:8089, 127.0.0.1:8089]
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
 	                - SERVER version: 1_0_0_0
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
 	                - SERVER APP: disconf_demo
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
 	                - SERVER ENV: rd
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
 	                - SERVER ENABLE_REMOTE_CONF: true
-	2014-06-18 16:22:59,852 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
 	                - --------------- LOAD CONFIG END ---------------
-	2014-06-18 16:23:00,028 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-20 14:47:34,914 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
 	                - start to query url : http://127.0.0.1:8089/api/zoo/hosts
-	2014-06-18 16:23:00,480 [main] INFO  com.baidu.disconf2.client.fetcher.FetcherMgr
+	2014-06-20 14:47:35,343 [main] INFO  com.baidu.disconf2.client.fetcher.FetcherMgr
 	                - remote server return: ValueVo [status=1, message=, value=10.48.57.42:8581,10.48.57.42:8582,10.48.57.42:8583]
-	2014-06-18 16:23:01,275 [main] INFO  com.baidu.disconf2.core.common.zookeeper.inner.ConnectionWatcher
+	2014-06-20 14:47:35,542 [main] INFO  com.baidu.disconf2.core.common.zookeeper.inner.ConnectionWatcher
 	                - zookeeper: 10.48.57.42:8581,10.48.57.42:8582,10.48.57.42:8583 , connected.
-	2014-06-18 16:23:04,147 [main] INFO  org.reflections.Reflections
-	                - Reflections took 49 ms to scan 1 urls, producing 20 keys and 121 values 
-	2014-06-18 16:23:04,163 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - ==============	start to process disconf file: redis.properties	=============================
-	2014-06-18 16:23:06,181 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-20 14:47:36,107 [main] INFO  org.reflections.Reflections
+	                - Reflections took 50 ms to scan 1 urls, producing 20 keys and 121 values 
+	2014-06-20 14:47:36,562 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+                - ==============	start to process disconf file: redis.properties	=============================
+	2014-06-20 14:47:36,566 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
 	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 16:23:06,192 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-20 14:47:36,604 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
 	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 16:23:06,196 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-20 14:47:36,607 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-18 16:23:06,197 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - port=8309
-	2014-06-18 16:23:06,197 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - host=10.48.57.42
-	2014-06-18 16:23:07,135 [main] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
+	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	                - redis.host=10.48.57.42
+	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	                - redis.port=8310
+	2014-06-20 14:47:36,777 [main] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
-	                -                 - ******************************* DISCONF START SECOND SCAN *******************************
-	2014-06-18 16:23:09,997 [main] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (remoteHost , 127.0.0.1)
-	2014-06-18 16:23:09,998 [main] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (remoteHost , 127.0.0.1)
-	2014-06-18 16:23:10,004 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - ==============	start to inject value to disconf item instance: moneyInvest	=============================
-	2014-06-18 16:23:10,004 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - ==============	start to inject value to disconf item instance: discountRate	=============================
-	2014-06-18 16:23:10,005 [main] INFO  com.baidu.disconf2.client.DisconfMgr
-	                - Conf File Map: {remote.properties=DisconfCenterFile [keyMaps={remotePort=FileItemValue [value=8081, type=int], remoteHost=FileItemValue [value=127.0.0.1, type=class java.lang.String]}, cls=class com.baidu.disconf2.demo.config.RemoteServerConfig, fileName=remote.properties, remoteServerUrl=/api/config/file?app=disconf_demo&env=rd&type=0&key=remote.properties&version=1_0_0_0, disConfCommonModel=DisConfCommonModel [app=disconf_demo, version=1_0_0_0, env=rd, zookeeperUrl=/disconf/disconf_demo_1_0_0_0_rd/file/remote.properties], disconfCommonCallbackModel=DisconfCommonCallbackModel [disconfConfUpdates=[com.baidu.disconf2.demo.service.RemoteServiceUpdateCallback@80bc28], disconfUpdatesActiveBackups=[]]], coefficients.properties=DisconfCenterFile [keyMaps={baiFaCoe=FileItemValue [value=1.38, type=double], yuErBaoCoe=FileItemValue [value=1.28, type=double]}, cls=class com.baidu.disconf2.demo.config.Coefficients, fileName=coefficients.properties, remoteServerUrl=/api/config/file?app=disconf_demo&env=rd&type=0&key=coefficients.properties&version=1_0_0_0, disConfCommonModel=DisConfCommonModel [app=disconf_demo, version=1_0_0_0, env=rd, zookeeperUrl=/disconf/disconf_demo_1_0_0_0_rd/file/coefficients.properties], disconfCommonCallbackModel=DisconfCommonCallbackModel [disconfConfUpdates=[], disconfUpdatesActiveBackups=[]]], redis.properties=DisconfCenterFile [keyMaps={port=FileItemValue [value=8309, type=int], host=FileItemValue [value=10.48.57.42, type=class java.lang.String]}, cls=class com.baidu.disconf2.demo.config.JedisConfig, fileName=redis.properties, remoteServerUrl=/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0, disConfCommonModel=DisConfCommonModel [app=disconf_demo, version=1_0_0_0, env=rd, zookeeperUrl=/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties], disconfCommonCallbackModel=DisconfCommonCallbackModel [disconfConfUpdates=[com.baidu.disconf2.demo.service.SimpleRedisServiceUpdateCallback@1c10834], disconfUpdatesActiveBackups=[]]]}
-	2014-06-18 16:23:10,005 [main] INFO  com.baidu.disconf2.client.DisconfMgr
-	                - Conf Item Map: {moneyInvest=DisconfCenterItem [key=moneyInvest, value=10000.0, field=private java.lang.Double com.baidu.disconf2.demo.service.BaoBaoService.moneyInvest, object=com.baidu.disconf2.demo.service.BaoBaoService@19707, remoteServerUrl=/api/config/item?app=disconf_demo&env=rd&type=1&key=moneyInvest&version=1_0_0_0, disConfCommonModel=DisConfCommonModel [app=disconf_demo, version=1_0_0_0, env=rd, zookeeperUrl=/disconf/disconf_demo_1_0_0_0_rd/item/moneyInvest], disconfCommonCallbackModel=DisconfCommonCallbackModel [disconfConfUpdates=[], disconfUpdatesActiveBackups=[]]], discountRate=DisconfCenterItem [key=discountRate, value=0.95, field=private java.lang.Double com.baidu.disconf2.demo.config.Coefficients.discount, object=com.baidu.disconf2.demo.config.Coefficients@6258e1, remoteServerUrl=/api/config/item?app=disconf_demo&env=rd&type=1&key=discountRate&version=1_0_0_0, disConfCommonModel=DisConfCommonModel [app=disconf_demo, version=1_0_0_0, env=rd, zookeeperUrl=/disconf/disconf_demo_1_0_0_0_rd/item/discountRate], disconfCommonCallbackModel=DisconfCommonCallbackModel [disconfConfUpdates=[], disconfUpdatesActiveBackups=[]]]}
-	2014-06-18 16:23:10,005 [main] INFO  com.baidu.disconf2.client.DisconfMgr
-	                - ******************************* DISCONF END *******************************
+	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+                - ==============	start to inject value to disconf file item instance: redis.properties
+	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf2.client.DisconfMgr
+                - ******************************* DISCONF END *******************************	

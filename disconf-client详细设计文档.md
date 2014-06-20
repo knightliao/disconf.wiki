@@ -18,14 +18,14 @@ Disconf-client详细设计文档
 	- A2：根据仓库里的配置文件、配置项，去 disconf-web 平台里下载配置数据。
 	- A3：将下载得到的配置数据值注入到仓库里。
 	- A4：根据仓库里的配置文件、配置项，去ZK上监控结点。
-	- A5：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置项的值注入到配置项实体里。
+	- A5：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
 - **更新配置事件B**：B1-B6是按顺序的事件。
 	- B1：管理员在 Disconf-web 平台上更新配置。
 	- B2：Disconf-web 平台发送配置更新消息给ZK指定的结点。
 	- B3：ZK通知 Disconf-cient 模块。
 	- B4：与A2一样。唯一不同的是它只处理一个配置文件或者一个配置项，而事件A2则是处理所有配置文件和配置项。下同。
 	- B5：与A3一样。
-	- B6：基本与A4一样，区别是，这里还会将配置项的新值注入到配置项实体里。
+	- B6：基本与A4一样，区别是，这里还会将配置的新值注入到配置实体里。
 
 ### 完全版的设计 ###
 
@@ -44,14 +44,14 @@ Disconf-client详细设计文档
 	- A4：根据仓库里的配置文件、配置项，去 disconf-web 平台里下载配置数据。
 	- A5：将下载得到的配置数据值注入到仓库里。
 	- A6：根据仓库里的配置文件、配置项，去ZK上监控结点。
-	- A7：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置项的值注入到配置项实体里。
+	- A7：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
 - **更新配置事件B**：B1-B6是按顺序的事件。
 	- B1：管理员在 Disconf-web 平台上更新配置。
 	- B2：Disconf-web 平台发送配置更新消息给ZK指定的结点。
 	- B3：ZK通知 Disconf-cient 模块。
 	- B4：与A4一样。
 	- B5：与A5一样。
-	- B6：基本与A4一样，唯一的区别是，这里还会将配置项的新值注入到配置项实体里。
+	- B6：基本与A4一样，唯一的区别是，这里还会将配置的新值注入到配置实体里。
 - **主备机切换事件C**：C1-C7是按顺序的事件。
 	- C1：发生主机挂机事件。
 	- C2：ZK通知所有被影响到的备机。
@@ -60,7 +60,6 @@ Disconf-client详细设计文档
 	- C5：与A4一样。
 	- C6：与A5一样。
 	- C7：与A6一样。
-
 
 ## Disconf-client 的启动  ##
 
@@ -84,7 +83,7 @@ Disconf-client详细设计文档
 
 扫描按顺序做了以下几个事情：
 
-1. 初始化Disconf-client。
+1. 初始化Disconf-client自己的配置模块。
 2. 初始化下载模块fetcher。
 3. 初始化ZK Watch模块。
 4. 扫描用户类，整合分布式配置注解相关的静态类信息至配置仓库里。
@@ -99,7 +98,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 本次扫描按顺序做了以下几个事情：
 
 1. 将配置更新回调实例放到配置仓库里
-2. 为配置项实例注入值。
+2. 为配置实例注入值。
 
 ## 分布式配置的实现  ##
 
@@ -140,7 +139,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "redis.host", associateField = "host")
 	    public String getHost() {
 	        return host;
 	    }
@@ -154,7 +153,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "redis.port", associateField = "port")
 	    public int getPort() {
 	        return port;
 	    }
@@ -164,26 +163,22 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	    }
 	}
 
-对于此Java类，它必须是Spring托管的。通常情况下，会在applicationContext.xml文件里将配置文件里的值注入到此配置类里：
+对于此Java类，它必须是Spring托管的。通常情况下，会在 applicationContext.xml 文件里将配置文件里的值注入到此配置类里：
 
-	<bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
-	    <property name="host" value="${host}" />
-	    <property name="port" value="${port}" />
-	</bean>
+    <bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
+        <property name="host" value="${redis.host}" />
+        <property name="port" value="${redis.port}" />
+    </bean>
 
 此配置类必须标注为 @DisconfFile，标识它是一个分布式配置文件。且必须指定文件名。
 
-此配置类含有两个配置项，分别是host和port。这两个变量必须有 get/is 方法。且get/is方法名必须是符合JavaBean规范的。
+此配置类含有两个配置项，分别是host和port。这两个变量必须有 get 方法。且get方法名必须是符合JavaBean规范的。
 
-get/is方法规范是：
-
-如果是boolean变量，则前缀是is; 非boolean变量则前缀是get 
-
-我们通过在这两个变量的 get/is 方法上添加 @DisconfFileItem 注解来标注它是分布式配置文件里的配置项。
+我们通过在这两个变量的 get 方法上添加 @DisconfFileItem 注解来标注它是分布式配置文件里的配置项。必须指定name参数，表示配置文件里的KEY值。associateField值是可选的，表示此get方法相对应的域的名字。
 
 **Disconf-client优先启动，并从平台上下载配置文件：**
 
-应用程序启动时，当Spring容器扫描了所有Java Bean却还未初始化这些Bean时，disconf-client 模块会优先开始初始化（最高优先级）。它会将 配置文件名、配置项名记录在配置仓库里，然后就会去 disconf-web 平台下载配置文件至classpath目录下。并且，还会到ZK上生成相应的结点。
+应用程序启动时，当Spring容器扫描了所有Java Bean却还未初始化这些Bean时，disconf-client 模块会优先开始初始化（最高优先级）。它会将 配置文件名、配置项名记录在配置仓库里，并去 disconf-web 平台下载配置文件至classpath目录下。并且，还会到ZK上生成相应的结点。
 
 接着Spring开始初始化用户定义的SpringBean。由于配置文件已经被正确下载至Classpath路径下，因此，JavaBean的配置文件使用的是分布式配置文件，而非本地的配置文件。
 
@@ -241,11 +236,11 @@ disconf-client根据注解@DisconfUpdateService 以配置文件为Key，将回�
 
 **如何使用分布式配置文件类：**
 
-在上面我们说到，配置文件类中的配置项必须有 get/is 方法，并且必须有@DisconfFileItem注解。
+在上面我们说到，配置文件类中的配置项必须有 get 方法，并且必须有 @DisconfFileItem 注解。
 
-在 get/is 上面添加注解的原因就是为了做切面。
+在 get 上面添加注解的原因就是为了做切面。
 
-disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解的 get/is 方法，把所有此类请求都定向到用户程序的配置仓库中去获取。
+disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解的 get 方法，把所有此类请求都定向到用户程序的配置仓库中去获取。
 
 通过这种方式，我们可以实现统一的、集中式的在配置仓库里去获取配置文件数据。这是一种简洁的实现方式。
 
@@ -394,18 +389,9 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 值得注意的是，在第二种实现中，它的方法calcBaiFa() 时调用了 getMoneyInvest() 方法。 getMoneyInvest() 是配置项的get方法，它添加了@DisconfItem注解，表明它是一个配置项，并且会被切面拦截，moneyInvest的值会在配置仓库里获取。但是，可惜的是，SpringAOP是无法拦截"Call myself"方法的。也就是说getMoneyInvest()是无法被切面拦截到的。
 
-为了解决此问题，disconf-client 在对配置项注入时 与 配置文件的注入 略有不同。
+为了解决此问题，在实现中，我们不仅将它的值 注入到配置仓库中，而且还注入到配置项所在类的实例里。因此，在上面第二种实现中，虽然 getMoneyInvest()  方法无法被拦截，但是它返回的还是正确的分布式值的。
 
-配置文件中配置项的值，我们只能从配置仓库里获取。如果SpringAOP没有拦截到，则分布式配置失效了。
-
-而配置项，在实现中，我们不仅将它的值 注入到配置仓库中，而且还注入到配置项所在类的实例里。因此，在上面第二种实现中，虽然 getMoneyInvest()  方法无法被拦截，但是它返回的还是正确的分布式值的。
-
-总结一下，为什么 配置文件 和 配置项 的注入方式不同：
-
-- 配置文件通常有配置文件类，根据用户的编程习惯，它的get方法基本上不会有 “Call myself"的情况。因此，没有必要将值注入到配置文件类里。
-- 因为配置文件的读取存在“非一致性读”问题，因此配置文件的读取必须统一集中式的读取，不能分散的读取。因此，配置文件不建议将值注入到配置文件类里，因为这样会导致分散读。
-- 因为配置项总是单一的，因此它没有“非一致读”问题。因此将值注入到配置项里也是有理由的。
-- 根据用户的编程习惯，配置项的读取极有可能因为“Call myself"问题。因此，将值注入到配置项实例里是必须要完成的一件事。
+配置文件也一样，配置值亦会注入到配置文件类实体中。
 
 ### 非Spring编程的实现 ###
 
@@ -420,10 +406,8 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 当事件发生时，用户程序处理配置的方式是：
 
-1. 配置文件更新时，用户程序会去下载配置文件存储到本地，并存储到配置仓库。对于static变量，会注入到配置类中。
-对于使用单例实现方式，用户必须在回调函数中进行用户配置类的更新。
-2. 配置项更新时，用户程序会去获取配置项数据，并存储到配置中心数据库。对于static变量，会注入到配置类中。
-对于使用单例实现方式，用户必须在回调函数中进行用户配置类的更新。
+1. 配置文件更新时，系统会自动去下载配置文件存储到本地，并存储到配置仓库。对于static变量，系统会自动注入到配置类中。对于使用单例实现方式，用户必须在回调函数中进行用户配置类的更新。
+2. 配置项更新时，与配置文件更新一样。
 
 ## Zookeeper的目录存储结构 ##
 

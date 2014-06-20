@@ -6,10 +6,10 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 也许有一天，我们需要更新Redis的Host和Port配置数据。这种情况下，你有三种选择：
 
 1. 不使用Disconf。更改线上机器的配置文件 redis.properties，重启服务就可以了。
-2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 的方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要线上机器的配置文件。
+2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 的方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要更改线上机器的配置文件。
 3. 使用Disconf，采用本Tutorial方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。然后就好了。
 
-本教程就是阐述如何通过简单的配置和极简代码（只需几十行代码）实现第三步的功能。
+本教程就是阐述如何通过简单的配置和极简代码实现第三步的功能。
 
 ## 准备工作 ##
 
@@ -192,16 +192,16 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	2014-06-18 17:17:07,276 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
 	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - port=8309
+	                - redis.port=8309
 	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - host=10.48.57.42
+	                - redis.host=10.48.57.42
 	2014-06-18 17:17:07,418 [main] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
 
 这里显示，配置数据是：
 
-	host=10.48.57.42
-	port=8309
+	redis.host=10.48.57.42
+	redis.port=8309
 
 当发生配置更新时，LOG如下：
 
@@ -214,9 +214,9 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	2014-06-18 17:25:33,377 [main-EventThread] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
 	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - port=8310
+	                - redis.port=8310
 	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - host=10.48.57.42
+	                - redis.host=10.48.57.42
 	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
 	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
@@ -236,7 +236,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 可以看到，配置已经更新成
 
-	host=10.48.57.42
-	port=8310
+	redis.host=10.48.57.42
+	redis.port=8310
 
-并且，Redis实例也指向了新的端口。
+并且，SimpleRedisService中的jedis实体也被重新生成，指向了新的地址。
