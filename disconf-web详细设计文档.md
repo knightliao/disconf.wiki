@@ -3,21 +3,9 @@ Disconf-web详细设计文档
 
 本文档主要阐述了版本 Disconf-Web 的设计。
 
-## 架构方案 ##
+## 详细信息 ##
 
-- **后端**
-	- SpringMvc（3.1.2+)
-	- JDBC-Template
-	- Mysql
-	- RestFul API
-	- H2内存数据库测试方案/Junit/SpringTest
-- **前端**
-	- Jquery
-	- Bootstrap
-- **前后端接口**
-	- Ajax
-	- JSON
-	- RestFul API
+https://github.com/knightliao/disconf/tree/master/disconf/disconf-web
 
 ## 表结构设计 ##
 
