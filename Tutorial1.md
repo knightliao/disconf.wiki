@@ -22,10 +22,10 @@ Tutorial 1 分布式的配置文件
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
-	package com.baidu.disconf2.demo.config;
+	package com.baidu.disconf.demo.config;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfFile;
-	import com.baidu.disconf2.client.common.annotations.DisconfFileItem;
+	import com.baidu.disconf.client.common.annotations.DisconfFile;
+	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
 	
 	/**
 	 * Redis配置文件
@@ -80,7 +80,7 @@ Tutorial 1 分布式的配置文件
 3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记。
 4. 在applicationContext.xml里添加Bean定义：
 
-	    <bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
+	    <bean id="jedisConfig" class="com.baidu.disconf.demo.config.JedisConfig">
 	        <property name="host" value="${redis.host}" />
 	        <property name="port" value="${redis.port}" />
 	    </bean>
@@ -95,7 +95,7 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 
 我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的分布式配置文件类。完整类的实现代码如下：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
@@ -106,8 +106,8 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 	
 	import redis.clients.jedis.Jedis;
 	
-	import com.baidu.disconf2.demo.config.JedisConfig;
-	import com.baidu.disconf2.demo.utils.JedisUtil;
+	import com.baidu.disconf.demo.config.JedisConfig;
+	import com.baidu.disconf.demo.utils.JedisUtil;
 	
 	
 	/**
@@ -207,15 +207,15 @@ Disconf启动需要此文件，文件示例是：
 
 在applicationContext.xml里添加Bean定义：
 
-    <bean id="disconfMgrBean" class="com.baidu.disconf2.client.DisconfMgrBean"
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
         destroy-method="destory">
-        <property name="scanPackage" value="com.baidu.disconf2.demo" />
+        <property name="scanPackage" value="com.baidu.disconf.demo" />
     </bean>
-    <bean id="disconfMgrBean2" class="com.baidu.disconf2.client.DisconfMgrBeanSecond"
+    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
         init-method="init" destroy-method="destory">
     </bean>
 
-其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf2.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
+其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
 
 ## 完结 ##
 
@@ -232,45 +232,45 @@ Disconf启动需要此文件，文件示例是：
 
 相关的LOG日志如下：
 
-	2014-06-20 14:47:34,654 [main] INFO  com.baidu.disconf2.client.DisconfMgr
+	2014-06-20 14:47:34,654 [main] INFO  com.baidu.disconf.client.DisconfMgr
 	                - ******************************* DISCONF START FIRST SCAN *******************************
-	2014-06-20 14:47:34,658 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
+	2014-06-20 14:47:34,658 [main] INFO  com.baidu.disconf.client.config.ConfigMgr
 	                - --------------- LOAD CONFIG START ---------------
-	2014-06-20 14:47:34,677 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,677 [main] INFO  com.baidu.disconf.client.config.inner.DisInnerConfigHelper
 	                - SERVER conf_server_host: [127.0.0.1:8089, 127.0.0.1:8089]
-	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf.client.config.inner.DisInnerConfigHelper
 	                - SERVER version: 1_0_0_0
-	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf.client.config.inner.DisInnerConfigHelper
 	                - SERVER APP: disconf_demo
-	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf.client.config.inner.DisInnerConfigHelper
 	                - SERVER ENV: rd
-	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.inner.DisInnerConfigHelper
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf.client.config.inner.DisInnerConfigHelper
 	                - SERVER ENABLE_REMOTE_CONF: true
-	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf2.client.config.ConfigMgr
+	2014-06-20 14:47:34,678 [main] INFO  com.baidu.disconf.client.config.ConfigMgr
 	                - --------------- LOAD CONFIG END ---------------
-	2014-06-20 14:47:34,914 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-20 14:47:34,914 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
 	                - start to query url : http://127.0.0.1:8089/api/zoo/hosts
-	2014-06-20 14:47:35,343 [main] INFO  com.baidu.disconf2.client.fetcher.FetcherMgr
+	2014-06-20 14:47:35,343 [main] INFO  com.baidu.disconf.client.fetcher.FetcherMgr
 	                - remote server return: ValueVo [status=1, message=, value=10.48.57.42:8581,10.48.57.42:8582,10.48.57.42:8583]
-	2014-06-20 14:47:35,542 [main] INFO  com.baidu.disconf2.core.common.zookeeper.inner.ConnectionWatcher
+	2014-06-20 14:47:35,542 [main] INFO  com.baidu.disconf.core.common.zookeeper.inner.ConnectionWatcher
 	                - zookeeper: 10.48.57.42:8581,10.48.57.42:8582,10.48.57.42:8583 , connected.
 	2014-06-20 14:47:36,107 [main] INFO  org.reflections.Reflections
 	                - Reflections took 50 ms to scan 1 urls, producing 20 keys and 121 values 
-	2014-06-20 14:47:36,562 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-20 14:47:36,562 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
                 - ==============	start to process disconf file: redis.properties	=============================
-	2014-06-20 14:47:36,566 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-20 14:47:36,566 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-20 14:47:36,604 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-20 14:47:36,604 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-20 14:47:36,607 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-20 14:47:36,607 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.host=10.48.57.42
-	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-20 14:47:36,609 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.port=8310
-	2014-06-20 14:47:36,777 [main] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
+	2014-06-20 14:47:36,777 [main] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
-	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
                 - ==============	start to inject value to disconf file item instance: redis.properties
-	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf2.client.DisconfMgr
+	2014-06-20 14:47:37,747 [main] INFO  com.baidu.disconf.client.DisconfMgr
                 - ******************************* DISCONF END *******************************	

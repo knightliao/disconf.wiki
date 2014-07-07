@@ -28,11 +28,11 @@ Tutorial 3 分布式的配置项
 
 这里假设有一个金融系数类，它有一个折扣率变量。
 
-	package com.baidu.disconf2.demo.config;
+	package com.baidu.disconf.demo.config;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfFile;
-	import com.baidu.disconf2.client.common.annotations.DisconfFileItem;
-	import com.baidu.disconf2.client.common.annotations.DisconfItem;
+	import com.baidu.disconf.client.common.annotations.DisconfFile;
+	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+	import com.baidu.disconf.client.common.annotations.DisconfItem;
 	
 	/**
 	 * 金融系数文件
@@ -71,15 +71,15 @@ Tutorial 3 分布式的配置项
 
 撰写一个Service类，它使用 第二步里的 discountRate 变量，完整的类是：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfItem;
-	import com.baidu.disconf2.demo.config.Coefficients;
+	import com.baidu.disconf.client.common.annotations.DisconfItem;
+	import com.baidu.disconf.demo.config.Coefficients;
 	
 	/**
 	 * 
@@ -118,17 +118,17 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 假设，当此配置项被更新时，Redis也需要重新被reload，那么，你可以这样来改写 SimpleRedisServiceUpdateCallback 类，完整的代码如下：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf2.client.common.inter.IDisconfUpdate;
-	import com.baidu.disconf2.demo.config.Coefficients;
-	import com.baidu.disconf2.demo.config.JedisConfig;
+	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.demo.config.Coefficients;
+	import com.baidu.disconf.demo.config.JedisConfig;
 	
 	/**
 	 * 更新Redis配置时的回调函数
@@ -188,15 +188,15 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 完整的类是： 
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfItem;
-	import com.baidu.disconf2.demo.config.Coefficients;
+	import com.baidu.disconf.client.common.annotations.DisconfItem;
+	import com.baidu.disconf.demo.config.Coefficients;
 	
 	/**
 	 * 

@@ -37,7 +37,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 整个类的完整代码如下：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
@@ -48,8 +48,8 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	
 	import redis.clients.jedis.Jedis;
 	
-	import com.baidu.disconf2.demo.config.JedisConfig;
-	import com.baidu.disconf2.demo.utils.JedisUtil;
+	import com.baidu.disconf.demo.config.JedisConfig;
+	import com.baidu.disconf.demo.utils.JedisUtil;
 	
 	
 	/**
@@ -132,16 +132,16 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 当配置更新时，应用程序要得到通知。因此我们要写一个回调类来响应此“通知”。完整的类如下：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf2.client.common.inter.IDisconfUpdate;
-	import com.baidu.disconf2.demo.config.JedisConfig;
+	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.demo.config.JedisConfig;
 	
 	/**
 	 * 更新Redis配置时的回调函数
@@ -183,19 +183,19 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 系统启动时的日志与 Tutorial1 的LOG相同，下面是部分日志：
 
-	2014-06-18 17:17:07,260 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-18 17:17:07,260 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - ==============	start to process disconf file: redis.properties	=============================
-	2014-06-18 17:17:07,261 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-18 17:17:07,261 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:17:07,271 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-18 17:17:07,271 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:17:07,276 [main] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-18 17:17:07,276 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.port=8309
-	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.host=10.48.57.42
-	2014-06-18 17:17:07,418 [main] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
+	2014-06-18 17:17:07,418 [main] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
 
 这里显示，配置数据是：
@@ -205,33 +205,33 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 
 当发生配置更新时，LOG如下：
 
-	2014-06-18 17:25:33,334 [main-EventThread] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
+	2014-06-18 17:25:33,334 [main-EventThread] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
 	                - ============GOT UPDATE EVENT: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE)======================
-	2014-06-18 17:25:33,337 [main-EventThread] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-18 17:25:33,337 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:25:33,373 [main-EventThread] INFO  com.baidu.disconf2.client.fetcher.inner.restful.file.FetchConfFile
+	2014-06-18 17:25:33,373 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
 	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:25:33,377 [main-EventThread] INFO  com.baidu.disconf2.client.fetcher.inner.restful.RestfulMgr
+	2014-06-18 17:25:33,377 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
 	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.port=8310
-	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
+	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
 	                - redis.host=10.48.57.42
-	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf2.client.watch.inner.NodeWatcher
+	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
 	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
-	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf2.client.core.DisconfCoreMgr
-	                - start to call class com.baidu.disconf2.demo.service.SimpleRedisServiceUpdateCallback
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
+	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
+	                - start to call class com.baidu.disconf.demo.service.SimpleRedisServiceUpdateCallback
+	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
 	                - using disconf store value: (host , 10.48.57.42)
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
+	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
 	                - using disconf store value: (port , 8310)
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf2.demo.service.SimpleRedisService
+	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.demo.service.SimpleRedisService
 	                - start to change jedis hosts to: 10.48.57.42 : 8310
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
+	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
 	                - using disconf store value: (host , 10.48.57.42)
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf2.client.store.aspect.DisconfAspectJ
+	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
 	                - using disconf store value: (port , 8310)
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf2.demo.service.SimpleRedisService
+	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.demo.service.SimpleRedisService
 	                - change ok.
 
 可以看到，配置已经更新成

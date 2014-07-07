@@ -65,17 +65,17 @@ Disconf-client详细设计文档
 
 启动分成两步，由两个Bean来实现
 
-    <bean id="disconfMgrBean" class="com.baidu.disconf2.client.DisconfMgrBean"
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
         destroy-method="destory">
-        <property name="scanPackage" value="com.baidu.disconf2.demo" />
+        <property name="scanPackage" value="com.baidu.disconf.demo" />
     </bean>
-    <bean id="disconfMgrBean2" class="com.baidu.disconf2.client.DisconfMgrBeanSecond"
+    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
         init-method="init" destroy-method="destory">
     </bean>
 
-第一步由Bean com.baidu.disconf2.client.DisconfMgrBean 来控制。第二步由 com.baidu.disconf2.client.DisconfMgrBeanSecond 控制。
+第一步由Bean com.baidu.disconf.client.DisconfMgrBean 来控制。第二步由 com.baidu.disconf.client.DisconfMgrBeanSecond 控制。
 
-### com.baidu.disconf2.client.DisconfMgrBean ###
+### com.baidu.disconf.client.DisconfMgrBean ###
 
 此Bean实现了BeanFactoryPostProcessor和PriorityOrdered接口。它的Bean初始化Order是最高优先级的。
 
@@ -91,7 +91,7 @@ Disconf-client详细设计文档
 6. 配置文件和配置项的数据会注入到配置仓库里。
 7. 使用watch模块为所有配置关联ZK上的结点。
 
-### com.baidu.disconf2.client.DisconfMgrBeanSecond ###
+### com.baidu.disconf.client.DisconfMgrBeanSecond ###
 
 DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态数据。DisconfMgrBeanSecond Bean则是将一些动态的数据写到仓库里。
 
@@ -112,10 +112,10 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 对于配置文件，我们必须实现一个Java类来表示此 分布式配置文件。如：
 
-	package com.baidu.disconf2.demo.config;
+	package com.baidu.disconf.demo.config;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfFile;
-	import com.baidu.disconf2.client.common.annotations.DisconfFileItem;
+	import com.baidu.disconf.client.common.annotations.DisconfFile;
+	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
 	
 	/**
 	 * Redis配置文件
@@ -165,7 +165,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 对于此Java类，它必须是Spring托管的。通常情况下，会在 applicationContext.xml 文件里将配置文件里的值注入到此配置类里：
 
-    <bean id="jedisConfig" class="com.baidu.disconf2.demo.config.JedisConfig">
+    <bean id="jedisConfig" class="com.baidu.disconf.demo.config.JedisConfig">
         <property name="host" value="${redis.host}" />
         <property name="port" value="${redis.port}" />
     </bean>
@@ -188,16 +188,16 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 一个配置更新回调函数通常是这样撰写的：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf2.client.common.inter.IDisconfUpdate;
-	import com.baidu.disconf2.demo.config.JedisConfig;
+	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.demo.config.JedisConfig;
 	
 	/**
 	 * 更新Redis配置时的回调函数
@@ -250,11 +250,11 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 如以下是在一个配置文件类里添加配置项：
 
-	package com.baidu.disconf2.demo.config;
+	package com.baidu.disconf.demo.config;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfFile;
-	import com.baidu.disconf2.client.common.annotations.DisconfFileItem;
-	import com.baidu.disconf2.client.common.annotations.DisconfItem;
+	import com.baidu.disconf.client.common.annotations.DisconfFile;
+	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+	import com.baidu.disconf.client.common.annotations.DisconfItem;
 	
 	/**
 	 * 金融系数文件
@@ -317,15 +317,15 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 或者，我们也可以在一个Service类里添加配置项：
 
-	package com.baidu.disconf2.demo.service;
+	package com.baidu.disconf.demo.service;
 	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
 	import org.springframework.stereotype.Service;
 	
-	import com.baidu.disconf2.client.common.annotations.DisconfItem;
-	import com.baidu.disconf2.demo.config.Coefficients;
+	import com.baidu.disconf.client.common.annotations.DisconfItem;
+	import com.baidu.disconf.demo.config.Coefficients;
 	
 	/**
 	 * 金融宝服务，计算一天赚多少钱
