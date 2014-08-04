@@ -12,3 +12,4 @@
     - [Tutorial2](https://github.com/knightliao/disconf/wiki/Tutorial2)
     - [Tutorial3](https://github.com/knightliao/disconf/wiki/Tutorial3)
     - [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+    - [异常考虑](https://github.com/knightliao/disconf/wiki/%E5%BC%82%E5%B8%B8%E8%80%83%E8%99%91)
