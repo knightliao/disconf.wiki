@@ -61,6 +61,25 @@ Disconf-client详细设计文档
 	- C6：与A5一样。
 	- C7：与A6一样。
 
+## 类设计图 ##
+
+![](http://ww4.sinaimg.cn/mw1024/60c9620fgw1ej0ycv2fjbj21ao0u8441.jpg)
+
+**Disconf-client包括的大模块有：**
+
+- scan 配置扫描模块
+- core 配置核心处理模块
+	- fetch 配置抓取模块
+		- restful Web抓取模块
+	- watch 配置监控模块
+	- store 配置仓库模块
+
+**各个模块均采用以下设计模式来进设计：**
+
+- 各个模块均以接口的方式对外暴露，松耦合，强内聚
+- 各个模块均提供工厂类由其它模块来进行获取实例，实例的操纵方式均采用接口方式。
+- 对于配置文件和配置项，采用类扩展的方法来避免if else判断。
+
 ## Disconf-client 的启动  ##
 
 启动分成两步，由两个Bean来实现
@@ -197,6 +216,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	
 	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
 	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.demo.config.Coefficients;
 	import com.baidu.disconf.demo.config.JedisConfig;
 	
 	/**
@@ -206,7 +226,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	 * @version 2014-6-17
 	 */
 	@Service
-	@DisconfUpdateService(keys = { JedisConfig.filename })
+	@DisconfUpdateService(classes = { JedisConfig.class }, itemKeys = { Coefficients.key })
 	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
 	
 	    protected static final Logger LOGGER = LoggerFactory
@@ -222,6 +242,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	
 	        simpleRedisService.changeJedis();
 	    }
+	
 	}
 
 此类必须实现接口IDisconfUpdate，它可以不必是Java托管的。如果是SpringBean，则disconf-client会从Spring容器里获取此Bean。如果它不是SpringBean，disconf-client就会new一个实例出来。

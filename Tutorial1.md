@@ -228,7 +228,8 @@ Disconf启动需要此文件，文件示例是：
 	|----disconf    
 	        |----disconf_demo_1_0_0_0_rd    
 	                |----file       
-	                        |----redis.properties
+	                        |----redis.properties   "redis.host\u003d10.48.57.42\r\nredis.port\u003d8310"   20140804215429  20140804233253
+                                |----liaoqiqi49843_0_5e35ca8b-c16b-450e-a9cb-6d17d8c7b2f8       {"redis.host":"10.48.57.42","redis.port":8310}  20140804233208  20140804233253
 
 相关的LOG日志如下：
 
