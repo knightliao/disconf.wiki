@@ -472,18 +472,6 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
     <td width="50px">/api/getmasterinfo</td>
   </tr>
   <tr>
-    <td width="100px">conf_server_url_retry_times</td>
-    <td width="150px">获取远程配置 重试次数，默认是3次</td>
-    <td width="30px">否</td>
-    <td width="50px">3</td>
-  </tr>
-  <tr>
-    <td width="100px">conf_server_url_retry_sleep_seconds</td>
-    <td width="150px">获取远程配置 重试时休眠时间，默认是2秒 </td>
-    <td width="30px">否</td>
-    <td width="50px">2</td>
-  </tr>
-  <tr>
     <td width="100px">zookeeper_url_prefix</td>
     <td width="150px">zookeeper的前缀路径名  </td>
     <td width="30px">是</td>
