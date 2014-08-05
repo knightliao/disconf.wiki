@@ -141,6 +141,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	
 	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
 	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.demo.config.Coefficients;
 	import com.baidu.disconf.demo.config.JedisConfig;
 	
 	/**
@@ -150,7 +151,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	 * @version 2014-6-17
 	 */
 	@Service
-	@DisconfUpdateService(keys = { JedisConfig.filename })
+	@DisconfUpdateService(classes = { JedisConfig.class })
 	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
 	
 	    protected static final Logger LOGGER = LoggerFactory
@@ -169,10 +170,11 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	
 	}
 
+
 **具体步骤是：**
 
 1. 撰写此类，实现 IDisconfUpdate 接口。此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
-2. 添加 @DisconfUpdateService 注解，keys 值加上 JedisConfig.filename ，表示当 JedisConfig.filename 配置文件更新时，此回调类将会被调用。
+2. 添加 @DisconfUpdateService 注解，keys 值加上 JedisConfig.class ，表示当 JedisConfig.class 这个配置文件更新时，此回调类将会被调用。
 3. 在函数 reload() 里调用 SimpleRedisService 的 changeJedis() 方法
 
 ## 完结 ##
@@ -203,36 +205,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
 	redis.host=10.48.57.42
 	redis.port=8309
 
-当发生配置更新时，LOG如下：
-
-	2014-06-18 17:25:33,334 [main-EventThread] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
-	                - ============GOT UPDATE EVENT: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE)======================
-	2014-06-18 17:25:33,337 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
-	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:25:33,373 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
-	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:25:33,377 [main-EventThread] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
-	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - redis.port=8310
-	2014-06-18 17:25:33,379 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - redis.host=10.48.57.42
-	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
-	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
-	2014-06-18 17:25:33,520 [main-EventThread] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - start to call class com.baidu.disconf.demo.service.SimpleRedisServiceUpdateCallback
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (host , 10.48.57.42)
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (port , 8310)
-	2014-06-18 17:25:33,521 [main-EventThread] INFO  com.baidu.disconf.demo.service.SimpleRedisService
-	                - start to change jedis hosts to: 10.48.57.42 : 8310
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (host , 10.48.57.42)
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.client.store.aspect.DisconfAspectJ
-	                - using disconf store value: (port , 8310)
-	2014-06-18 17:25:33,522 [main-EventThread] INFO  com.baidu.disconf.demo.service.SimpleRedisService
-	                - change ok.
+当发生配置更新时，
 
 可以看到，配置已经更新成
 

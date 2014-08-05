@@ -30,6 +30,9 @@ Tutorial 3 分布式的配置项
 
 	package com.baidu.disconf.demo.config;
 	
+	import org.springframework.beans.factory.annotation.Value;
+	import org.springframework.stereotype.Service;
+	
 	import com.baidu.disconf.client.common.annotations.DisconfFile;
 	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
 	import com.baidu.disconf.client.common.annotations.DisconfItem;
@@ -39,12 +42,15 @@ Tutorial 3 分布式的配置项
 	 * 
 	 **/
 	@Service
+	@DisconfFile(filename = "coefficients.properties")
 	public class Coefficients {
 	
 	    public static final String key = "discountRate";
 	
-	    private Double discount = 1.0d;
+	    @Value(value = "2.0d")
+	    private Double discount;
 	
+
 	    /**
 	     * 折扣率，分布式配置
 	     * 
@@ -60,12 +66,14 @@ Tutorial 3 分布式的配置项
 	    }
 	}
 
+
 **具体步骤是：**
 
 1. 编写Coefficients类，添加域 discount
 2. 用Eclipse为域discount添加 get & set方法
 3. 为get方法添加注解 @DisconfItem(key = key) ，这里的key是分布式配置项的标识，这里是 discountRate
 4. 此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
+5. 可以使用@Value为它设置一个默认值。
 
 ### 第二步：使用此分布式配置项 ###
 
@@ -76,12 +84,14 @@ Tutorial 3 分布式的配置项
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.beans.factory.annotation.Value;
 	import org.springframework.stereotype.Service;
 	
 	import com.baidu.disconf.client.common.annotations.DisconfItem;
 	import com.baidu.disconf.demo.config.Coefficients;
 	
 	/**
+	 * 金融宝服务，计算一天赚多少钱
 	 * 
 	 * @author liaoqiqi
 	 * @version 2014-5-16
@@ -91,10 +101,9 @@ Tutorial 3 分布式的配置项
 	
 	    protected static final Logger LOGGER = LoggerFactory
 	            .getLogger(BaoBaoService.class);
-
-
-    	@Autowired
-    	private Coefficients coefficients;
+	
+	    @Autowired
+	    private Coefficients coefficients;
 	
 	    /**
 	     * 
@@ -102,8 +111,9 @@ Tutorial 3 分布式的配置项
 	     * @return
 	     */
 	    public double calcMoney() {
-	        return coefficients.getDiscount() * 10000;
+	        return 10000 * coefficients.getDiscount();
 	    }
+	
 	}
 
 calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正的money.
@@ -137,7 +147,7 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 	 * @version 2014-6-17
 	 */
 	@Service
-	@DisconfUpdateService(keys = { JedisConfig.filename, Coefficients.key })
+	@DisconfUpdateService(classes = { JedisConfig.class }, itemKeys = { Coefficients.key })
 	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
 	
 	    protected static final Logger LOGGER = LoggerFactory
@@ -156,7 +166,7 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 	
 	}
 
-这里通过为注解 @DisconfUpdateService 添加一个 key: Coefficients.key ，就实现了配置项更新的通知。怎么样？是不是很强大？
+这里通过为注解 @DisconfUpdateService 添加一个 itemKeys: Coefficients.key ，就实现了配置项更新的通知。怎么样？是不是很强大？
 
 ### 完结 ###
 

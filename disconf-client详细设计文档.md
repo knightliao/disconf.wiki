@@ -63,7 +63,9 @@ Disconf-client详细设计文档
 
 ## 类设计图 ##
 
-![](http://ww4.sinaimg.cn/mw1024/60c9620fgw1ej0ycv2fjbj21ao0u8441.jpg)
+![](http://ww4.sinaimg.cn/bmiddle/60c9620fgw1ej0ycv2fjbj21ao0u8441.jpg)
+
+[查看大图](http://ww4.sinaimg.cn/mw1024/60c9620fgw1ej0ycv2fjbj21ao0u8441.jpg)
 
 **Disconf-client包括的大模块有：**
 
@@ -94,7 +96,7 @@ Disconf-client详细设计文档
 
 第一步由Bean com.baidu.disconf.client.DisconfMgrBean 来控制。第二步由 com.baidu.disconf.client.DisconfMgrBeanSecond 控制。
 
-### com.baidu.disconf.client.DisconfMgrBean ###
+### 第一步：com.baidu.disconf.client.DisconfMgrBean ###
 
 此Bean实现了BeanFactoryPostProcessor和PriorityOrdered接口。它的Bean初始化Order是最高优先级的。
 
@@ -103,14 +105,20 @@ Disconf-client详细设计文档
 扫描按顺序做了以下几个事情：
 
 1. 初始化Disconf-client自己的配置模块。
-2. 初始化下载模块fetcher。
-3. 初始化ZK Watch模块。
+2. 初始化Scan模块。
+3. 初始化Core模块，并极联初始化Watch，Fetcher，Restful模块。
 4. 扫描用户类，整合分布式配置注解相关的静态类信息至配置仓库里。
-5. 使用下载模块fetcher从disconf-web平台上下载配置数据，配置文件下载到本地。
+5. 执行Core模块，从disconf-web平台上下载配置数据：配置文件下载到本地，配置项直接下载。
 6. 配置文件和配置项的数据会注入到配置仓库里。
 7. 使用watch模块为所有配置关联ZK上的结点。
 
-### com.baidu.disconf.client.DisconfMgrBeanSecond ###
+其中对配置的处理详细为：
+
+![](http://ww3.sinaimg.cn/bmiddle/60c9620fgw1ej1x5tfvzgj20pj141421.jpg)
+
+[查看大图](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ej1x5tfvzgj20pj141421.jpg)
+
+### 第二步：com.baidu.disconf.client.DisconfMgrBeanSecond ###
 
 DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态数据。DisconfMgrBeanSecond Bean则是将一些动态的数据写到仓库里。
 
@@ -118,6 +126,10 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 1. 将配置更新回调实例放到配置仓库里
 2. 为配置实例注入值。
+
+![](http://ww3.sinaimg.cn/bmiddle/60c9620fgw1ej1x5ve5w6j20pj11xwj4.jpg)
+
+[查看大图](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ej1x5ve5w6j20pj11xwj4.jpg)
 
 ## 分布式配置的实现  ##
 
@@ -133,6 +145,8 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 	package com.baidu.disconf.demo.config;
 	
+	import org.springframework.stereotype.Service;
+	
 	import com.baidu.disconf.client.common.annotations.DisconfFile;
 	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
 	
@@ -142,10 +156,9 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	 * @author liaoqiqi
 	 * @version 2014-6-17
 	 */
-	@DisconfFile(filename = JedisConfig.filename)
+	@Service
+	@DisconfFile(filename = "redis.properties")
 	public class JedisConfig {
-	
-	    public static final String filename = "redis.properties";
 	
 	    // 代表连接地址
 	    private String host;
@@ -182,12 +195,9 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	    }
 	}
 
-对于此Java类，它必须是Spring托管的。通常情况下，会在 applicationContext.xml 文件里将配置文件里的值注入到此配置类里：
+对于此Java类，它必须是Spring托管的。
 
-    <bean id="jedisConfig" class="com.baidu.disconf.demo.config.JedisConfig">
-        <property name="host" value="${redis.host}" />
-        <property name="port" value="${redis.port}" />
-    </bean>
+注意，此配置文件redis.properties最好放在Classpath目录下（最佳实践），这样当远程配置下载不到时，本地配置也能自动生效。
 
 此配置类必须标注为 @DisconfFile，标识它是一个分布式配置文件。且必须指定文件名。
 
@@ -247,7 +257,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 此类必须实现接口IDisconfUpdate，它可以不必是Java托管的。如果是SpringBean，则disconf-client会从Spring容器里获取此Bean。如果它不是SpringBean，disconf-client就会new一个实例出来。
 
-使用SpringBean来定义此类的好处是，我们可以使用@Autowired来使用其它SpringBean。比较方便些。
+使用SpringBean来定义此类的好处是，我们可以在此类中使用@Autowired来使用其它SpringBean。比较方便些。
 
 disconf-client根据注解@DisconfUpdateService 以配置文件为Key，将回调函数实例列表放在此Key的Map里。当配置文件更新时，这些回调函数实例就会被按顺序执行。
 
@@ -273,6 +283,9 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 	package com.baidu.disconf.demo.config;
 	
+	import org.springframework.beans.factory.annotation.Value;
+	import org.springframework.stereotype.Service;
+	
 	import com.baidu.disconf.client.common.annotations.DisconfFile;
 	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
 	import com.baidu.disconf.client.common.annotations.DisconfItem;
@@ -281,13 +294,14 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 	 * 金融系数文件
 	 * 
 	 **/
-	@DisconfFile(filename = Coefficients.filename)
+	@Service
+	@DisconfFile(filename = "coefficients.properties")
 	public class Coefficients {
 	
-	    public static final String filename = "coefficients.properties";
 	    public static final String key = "discountRate";
 	
-	    private Double discount = 1.0d;
+	    @Value(value = "2.0d")
+	    private Double discount;
 	
 	    private double baiFaCoe;
 	
@@ -298,7 +312,7 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "coe.baiFaCoe")
 	    public double getBaiFaCoe() {
 	        return baiFaCoe;
 	    }
@@ -312,7 +326,7 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 	     * 
 	     * @return
 	     */
-	    @DisconfFileItem
+	    @DisconfFileItem(name = "coe.yuErBaoCoe")
 	    public double getYuErBaoCoe() {
 	        return yuErBaoCoe;
 	    }
@@ -343,6 +357,7 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.beans.factory.annotation.Value;
 	import org.springframework.stereotype.Service;
 	
 	import com.baidu.disconf.client.common.annotations.DisconfItem;
@@ -362,7 +377,8 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 	
 	    public static final String key = "moneyInvest";
 	
-	    private Double moneyInvest = 1000d;
+	    @Value(value = "2000d")
+	    private Double moneyInvest;
 	
 	    @Autowired
 	    private Coefficients coefficients;
