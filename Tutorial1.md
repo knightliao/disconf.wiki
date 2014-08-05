@@ -1,4 +1,4 @@
-Tutorial 1 分布式的配置文件
+Tutorial 1 分布式的配置文件（最佳实践）
 =======
 
 这里以 disconf-demo 某个程序片段为例，详细介绍了一个 分布式的配置文件 的简单示例程序。
@@ -77,6 +77,7 @@ Tutorial 1 分布式的配置文件
 **具体步骤是：**
 
 1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名为 redis.properties 。
+2. 将redis.properties放在在项目的classpath目录下（最佳实践），这样当远程配置下载失败时，本地配置也可以生效。
 2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set方法。
 3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记。
 4. 标记它为Spring托管的类 （使用@Service），且 "scope" 都必须是singleton的。

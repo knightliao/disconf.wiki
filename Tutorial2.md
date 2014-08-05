@@ -1,4 +1,4 @@
-Tutorial 2 分布式的配置文件高级篇: 配置更新的通知
+Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实践）
 =======
 
 在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，此Reids的配置文件存储在分布式服务器 disconf-web 上。
