@@ -94,6 +94,8 @@ Disconf-client详细设计文档
         init-method="init" destroy-method="destory">
     </bean>
 
+这里 com.baidu.disconf.dem 是要扫描的类。
+
 第一步由Bean com.baidu.disconf.client.DisconfMgrBean 来控制。第二步由 com.baidu.disconf.client.DisconfMgrBeanSecond 控制。
 
 ### 第一步：com.baidu.disconf.client.DisconfMgrBean ###
