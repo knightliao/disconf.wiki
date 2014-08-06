@@ -90,79 +90,74 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 
 我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的分布式配置文件类。完整类的实现代码如下：
 
-	package com.baidu.disconf.demo.service;
-
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.DisposableBean;
-	import org.springframework.beans.factory.InitializingBean;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import redis.clients.jedis.Jedis;
-	
-	import com.baidu.disconf.demo.config.JedisConfig;
-	import com.baidu.disconf.demo.utils.JedisUtil;
-	
-	/**
-	 * 一个简单的Redis服务
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	public class SimpleRedisService implements InitializingBean, DisposableBean {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(SimpleRedisService.class);
-	
-	    // 代表
-	    private Jedis jedis = null;
-	
-	    @Autowired
-	    private JedisConfig jedisConfig;
-	
-	    /**
-	     * 关闭
-	     */
-	    public void destroy() throws Exception {
-	
-	        if (jedis != null) {
-	            jedis.disconnect();
-	        }
-	    }
-	
-	    /**
-	     * 进行连接
-	     */
-	    public void afterPropertiesSet() throws Exception {
-	
-	        jedis = JedisUtil.createJedis(jedisConfig.getHost(),
-	                jedisConfig.getPort());
-	    }
-	
-	    /**
-	     * 获取一个值
-	     * 
-	     * @param key
-	     * @return
-	     */
-	    public String getKey(String key) {
-	        if (jedis != null) {
-	            return jedis.get(key);
-	        }
-	
-	        return null;
-	    }
-	
-	    public Jedis getJedis() {
-	        return jedis;
-	    }
-	
-	    public void setJedis(Jedis jedis) {
-	        this.jedis = jedis;
-	    }
-	}
+    package com.baidu.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.DisposableBean;
+    import org.springframework.beans.factory.InitializingBean;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Service;
+    
+    import redis.clients.jedis.Jedis;
+    
+    import com.baidu.disconf.demo.config.JedisConfig;
+    import com.baidu.disconf.demo.utils.JedisUtil;
+    
+    /**
+     * 一个简单的Redis服务
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    public class SimpleRedisService implements InitializingBean, DisposableBean {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(SimpleRedisService.class);
+    
+        // jedis 实例
+        private Jedis jedis = null;
+    
+        /**
+         * 分布式配置
+         */
+        @Autowired
+        private JedisConfig jedisConfig;
+    
+        /**
+         * 关闭
+         */
+        public void destroy() throws Exception {
+    
+            if (jedis != null) {
+                jedis.disconnect();
+            }
+        }
+    
+        /**
+         * 进行连接
+         */
+        public void afterPropertiesSet() throws Exception {
+    
+            jedis = JedisUtil.createJedis(jedisConfig.getHost(),
+                    jedisConfig.getPort());
+        }
+    
+        /**
+         * 获取一个值
+         * 
+         * @param key
+         * @return
+         */
+        public String getKey(String key) {
+            if (jedis != null) {
+                return jedis.get(key);
+            }
+    
+            return null;
+        }
+    }
 
 
 **具体步骤是：**

@@ -38,7 +38,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 整个类的完整代码如下：
 
 	package com.baidu.disconf.demo.service;
-
+	
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.beans.factory.DisposableBean;
@@ -50,7 +50,6 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	
 	import com.baidu.disconf.demo.config.JedisConfig;
 	import com.baidu.disconf.demo.utils.JedisUtil;
-	
 	
 	/**
 	 * 一个简单的Redis服务
@@ -64,16 +63,18 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	    protected static final Logger LOGGER = LoggerFactory
 	            .getLogger(SimpleRedisService.class);
 	
-	    // 代表
+	    // jedis 实例
 	    private Jedis jedis = null;
 	
+	    /**
+	     * 分布式配置
+	     */
 	    @Autowired
 	    private JedisConfig jedisConfig;
 	
 	    /**
 	     * 关闭
 	     */
-	    @Override
 	    public void destroy() throws Exception {
 	
 	        if (jedis != null) {
@@ -84,7 +85,6 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	    /**
 	     * 进行连接
 	     */
-	    @Override
 	    public void afterPropertiesSet() throws Exception {
 	
 	        jedis = JedisUtil.createJedis(jedisConfig.getHost(),
@@ -118,15 +118,8 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	
 	        LOGGER.info("change ok.");
 	    }
-	
-	    public Jedis getJedis() {
-	        return jedis;
-	    }
-	
-	    public void setJedis(Jedis jedis) {
-	        this.jedis = jedis;
-	    }
 	}
+
 
 ## 第二步： 撰写配置更新回调类 ##
 
