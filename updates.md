@@ -1,6 +1,10 @@
 升级记录
 =======
 
+## 下一版本待发布（静请期待） ##
+
+- change log: 注入静态配置域时不再打印错误字段
+
 ## 2.6.9 ##
 
 - FixBug：找不到 disconf_sys.properties 
