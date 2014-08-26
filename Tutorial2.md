@@ -1,21 +1,21 @@
 Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实践）
 =======
 
-在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，此Reids的配置文件存储在分布式服务器 disconf-web 上。
+在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
 
 也许有一天，我们需要更新Redis的Host和Port配置数据。这种情况下，你有三种选择：
 
-1. 不使用Disconf。更改线上机器的配置文件 redis.properties，重启服务就可以了。
-2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 的方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要更改线上机器的配置文件。
-3. 使用Disconf，采用本Tutorial方案，更改 分布式服务器 disconf-web 上的 redis.properties 文件。然后就好了。
+1. 不使用Disconf（[Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里第一部分的使用方法）。那么你需要 更改线上机器的配置文件 redis.properties，重启服务就可以了。
+2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里第二部分的使用的方案。那么你需要 更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要更改线上机器的配置文件。
+3. 使用Disconf，采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里第二部分的使用的方案，并额外加上本Tutorial的方案，那么你 只需要 更改 分布式服务器 disconf-web 上的 redis.properties 文件。然后服务的配置自动生效。此过程无需要重新启动服务。
 
 本教程就是阐述如何通过简单的配置和极简代码实现第三步的功能。
 
 ## 准备工作 ##
 
-完成  [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1)  上的步骤。
+完成  [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1)  上第二部分方案里的步骤。
 
-## 第一步：修改 一个简单的Redis服务程序类 ##
+## 第一步：修改 SimpleRedisService，支持Redis重连接 ##
 
 在这里，我们这个类添加了一个方法，重新生成了一个Jedis对象，代码如下：
 
@@ -44,6 +44,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	import org.springframework.beans.factory.DisposableBean;
 	import org.springframework.beans.factory.InitializingBean;
 	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.context.annotation.Scope;
 	import org.springframework.stereotype.Service;
 	
 	import redis.clients.jedis.Jedis;
@@ -58,6 +59,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	 * @version 2014-6-17
 	 */
 	@Service
+	@Scope("singleton")
 	public class SimpleRedisService implements InitializingBean, DisposableBean {
 	
 	    protected static final Logger LOGGER = LoggerFactory
@@ -120,7 +122,6 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	    }
 	}
 
-
 ## 第二步： 撰写配置更新回调类 ##
 
 当配置更新时，应用程序要得到通知。因此我们要写一个回调类来响应此“通知”。完整的类如下：
@@ -144,6 +145,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	 * @version 2014-6-17
 	 */
 	@Service
+	@Scope("singleton")
 	@DisconfUpdateService(classes = { JedisConfig.class })
 	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
 	
@@ -174,35 +176,4 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 
 至此，支持配置更新的 分布式配置文件 的撰写就已经写完了。
 
-当用户在 disconf-web 上更新配置时，你的Redis就会指向新的地址。
-
-系统启动时的日志与 Tutorial1 的LOG相同，下面是部分日志：
-
-	2014-06-18 17:17:07,260 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - ==============	start to process disconf file: redis.properties	=============================
-	2014-06-18 17:17:07,261 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
-	                - start to download. From: http://127.0.0.1:8089/api/config/file?app=disconf_demo&env=rd&type=0&key=redis.properties&version=1_0_0_0 , TO: D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:17:07,271 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.file.FetchConfFile
-	                - download success!  D:\10_software\github\disconf\demo\disconf-demo\.\disconf\download\tmp\redis.properties
-	2014-06-18 17:17:07,276 [main] INFO  com.baidu.disconf.client.fetcher.inner.restful.RestfulMgr
-	                - Move to: D:\10_software\github\disconf\demo\disconf-demo\target\classes\redis.properties
-	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - redis.port=8309
-	2014-06-18 17:17:07,278 [main] INFO  com.baidu.disconf.client.core.DisconfCoreMgr
-	                - redis.host=10.48.57.42
-	2014-06-18 17:17:07,418 [main] INFO  com.baidu.disconf.client.watch.inner.NodeWatcher
-	                - monitor path: (/disconf/disconf_demo_1_0_0_0_rd/file/redis.properties,redis.properties,FILE) has been added!
-
-这里显示，配置数据是：
-
-	redis.host=10.48.57.42
-	redis.port=8309
-
-当发生配置更新时，
-
-可以看到，配置已经更新成
-
-	redis.host=10.48.57.42
-	redis.port=8310
-
-并且，SimpleRedisService中的jedis实体也被重新生成，指向了新的地址。
+当用户在 disconf-web 上更新配置时，你的服务里的Redis就会指向新的地址。

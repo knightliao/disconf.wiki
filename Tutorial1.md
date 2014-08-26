@@ -5,6 +5,22 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 假设，我们的应用程序使用了Redis服务，我们将使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
 
+Disconf是低侵入性的，也就是说，
+
+- 当开启Disconf时，
+	- 如果Disconf正常运行，则正常使用分布式配置
+	- 如果Disconf非正常运行，则使用本地配置
+- 当不开启Disconf时， 则使用本地配置
+
+由此可见，Disconf可以保证在Disconf失败时，原有程序能够按原有逻辑正确运行。
+
+**本教程将以两个部分来进行**，
+
+- 第一部分讲解正常情况下（不使用Disconf）的写法，这是我们以前常做的事情 。
+- 第二部分，会在第一部分的基础上，添加Disconf的支持。从这一部分，大家就可以看到Disconf的简洁性和低侵入性。并且，大家也可以看到关闭和开启Disconf，原有程序（第一部分）都可以正确Work。
+
+# 第一部分：一个简单普通的Redis程序 #
+
 ## 准备工作 ##
 
 在 分布式配置服务器 disconf-web 上添加 redis.properties 配置文件信息。
@@ -18,7 +34,237 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们需要把此文件放在项目的ClassPath路径下。
 
-## 第二步：撰写配置文件相应的分布式配置文件类 ##
+## 第二步：撰写配置文件相应的配置文件类 ##
+
+我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
+
+	package com.baidu.disconf.demo.config;
+	
+	import org.springframework.stereotype.Service;
+	
+	/**
+	 * Redis配置文件
+	 * 
+	 * @author liaoqiqi
+	 * @version 2014-6-17
+	 */
+	@Service
+	@Scope("singleton")
+	public class JedisConfig {
+	
+	    // 代表连接地址
+	    private String host;
+	
+	    // 代表连接port
+	    private int port;
+	
+	    /**
+	     * 地址
+	     * 
+	     * @return
+	     */
+	    public String getHost() {
+	        return host;
+	    }
+	
+	    public void setHost(String host) {
+	        this.host = host;
+	    }
+	
+	    /**
+	     * 端口
+	     * 
+	     * @return
+	     */
+	    public int getPort() {
+	        return port;
+	    }
+	
+	    public void setPort(int port) {
+	        this.port = port;
+	    }
+	}
+
+注意，这里的Get&Set方法均是Eclipse自动生成的。
+
+在applicationContext.xml 添加以下代码，目的是将配置值注入到此类中：
+
+    <bean id="propertyConfigurerForProject1"
+        class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="order" value="1" />
+        <property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE" />
+        <property name="ignoreResourceNotFound" value="true" />
+        <property name="ignoreUnresolvablePlaceholders" value="true" />
+        <property name="locations">
+            <list>
+                <value>classpath*:/redis.properties</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="jedisConfig" class="com.baidu.disconf.demo.config.JedisConfig">
+        <property name="host" value="${redis.host}" />
+        <property name="port" value="${redis.port}" />
+    </bean>
+
+## 第三步：一个简单的Redis服务程序 ##
+
+我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的配置文件类。完整类的实现代码如下：
+
+    package com.baidu.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.DisposableBean;
+    import org.springframework.beans.factory.InitializingBean;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Service;
+    
+    import redis.clients.jedis.Jedis;
+    
+    import com.baidu.disconf.demo.config.JedisConfig;
+    import com.baidu.disconf.demo.utils.JedisUtil;
+    
+    /**
+     * 一个简单的Redis服务
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+	@Scope("singleton")
+    public class SimpleRedisService implements InitializingBean, DisposableBean {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(SimpleRedisService.class);
+    
+        // jedis 实例
+        private Jedis jedis = null;
+    
+        /**
+         * 分布式配置
+         */
+        @Autowired
+        private JedisConfig jedisConfig;
+    
+        /**
+         * 关闭
+         */
+        public void destroy() throws Exception {
+    
+            if (jedis != null) {
+                jedis.disconnect();
+            }
+        }
+    
+        /**
+         * 进行连接
+         */
+        public void afterPropertiesSet() throws Exception {
+    
+            jedis = JedisUtil.createJedis(jedisConfig.getHost(),
+                    jedisConfig.getPort());
+        }
+    
+        /**
+         * 获取一个值
+         * 
+         * @param key
+         * @return
+         */
+        public String getKey(String key) {
+            if (jedis != null) {
+                return jedis.get(key);
+            }
+    
+            return null;
+        }
+    }
+
+
+**具体步骤是：**
+
+1. 此类实现了 InitializingBean, DisposableBean 两个接口，目的是在Bean初始化后进行Redis的连接。
+2. 为此类添加 @Service ，代表它是一个Bean。Spring托管的，且 "scope" 都必须是singleton的。
+
+## 第四步：使用SimpleRedisService ##
+
+使用起来非常简单, 示例如下：
+
+	package com.baidu.disconf.demo.task;
+	
+	import org.slf4j.Logger;
+	import org.slf4j.LoggerFactory;
+	import org.springframework.beans.factory.annotation.Autowired;
+	import org.springframework.stereotype.Service;
+	
+	import com.baidu.disconf.demo.config.JedisConfig;
+	import com.baidu.disconf.demo.service.SimpleRedisService;
+	
+	/**
+	 * 演示分布式配置文件、分布式配置的更新Demo
+	 * 
+	 * @author liaoqiqi
+	 * @version 2014-6-17
+	 */
+	@Service
+	public class DisconfDemoTask {
+	
+	    protected static final Logger LOGGER = LoggerFactory
+	            .getLogger(DisconfDemoTask.class);
+	
+	    @Autowired
+	    private SimpleRedisService simpleRedisService;
+	
+	    @Autowired
+	    private JedisConfig jedisConfig;
+	
+	    private static final String REDIS_KEY = "disconf_key";
+	
+	    /**
+	     * 
+	     */
+	    public int run() {
+	
+	        try {
+	
+	            while (true) {
+	
+	                Thread.sleep(5000);
+	
+	                LOGGER.info("redis( " + jedisConfig.getHost() + ","
+	                        + jedisConfig.getPort() + ")  get key: " + REDIS_KEY                       
+	
+	            }
+	
+	        } catch (Exception e) {
+	
+	            LOGGER.error(e.toString(), e);
+	        }
+	
+	        return 0;
+	    }
+	}
+
+
+
+# 第二部分：支持分布式配置（disconf）的简单Redis程序 #
+
+## 第一步：添加Disconf的支持 ##
+
+在applicationContext.xml里添加Bean定义：
+
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+        destroy-method="destory">
+        <property name="scanPackage" value="com.baidu.disconf.demo" />
+    </bean>
+    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
+        init-method="init" destroy-method="destory">
+    </bean>
+
+其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
+
+## 第二步：修改JedisConfig支持分布式配置 ##
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
@@ -86,99 +332,20 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很多问题。因此，建议加上 associateField 标记。
 
-## 第三步：一个简单的Redis服务程序：使用分布式配置文件 ##
-
-我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的分布式配置文件类。完整类的实现代码如下：
-
-    package com.baidu.disconf.demo.service;
-    
-    import org.slf4j.Logger;
-    import org.slf4j.LoggerFactory;
-    import org.springframework.beans.factory.DisposableBean;
-    import org.springframework.beans.factory.InitializingBean;
-    import org.springframework.beans.factory.annotation.Autowired;
-    import org.springframework.stereotype.Service;
-    
-    import redis.clients.jedis.Jedis;
-    
-    import com.baidu.disconf.demo.config.JedisConfig;
-    import com.baidu.disconf.demo.utils.JedisUtil;
-    
-    /**
-     * 一个简单的Redis服务
-     * 
-     * @author liaoqiqi
-     * @version 2014-6-17
-     */
-    @Service
-    public class SimpleRedisService implements InitializingBean, DisposableBean {
-    
-        protected static final Logger LOGGER = LoggerFactory
-                .getLogger(SimpleRedisService.class);
-    
-        // jedis 实例
-        private Jedis jedis = null;
-    
-        /**
-         * 分布式配置
-         */
-        @Autowired
-        private JedisConfig jedisConfig;
-    
-        /**
-         * 关闭
-         */
-        public void destroy() throws Exception {
-    
-            if (jedis != null) {
-                jedis.disconnect();
-            }
-        }
-    
-        /**
-         * 进行连接
-         */
-        public void afterPropertiesSet() throws Exception {
-    
-            jedis = JedisUtil.createJedis(jedisConfig.getHost(),
-                    jedisConfig.getPort());
-        }
-    
-        /**
-         * 获取一个值
-         * 
-         * @param key
-         * @return
-         */
-        public String getKey(String key) {
-            if (jedis != null) {
-                return jedis.get(key);
-            }
-    
-            return null;
-        }
-    }
-
-
-**具体步骤是：**
-
-1. 此类实现了 InitializingBean, DisposableBean 两个接口，目的是在Bean初始化后进行Redis的连接。
-2. 为此类添加 @Service ，代表它是一个Bean。Spring托管的，且 "scope" 都必须是singleton的。
-
-## 第四步：为SimpleRedisService添加Spring配置 ##
-
-
-
-## 第四步：使用Disconf ##
+## 第三步：添加 disconf.properties ##
 
 **准备disconf.properties文件：**
 
 Disconf启动需要此文件，文件示例是：
 
+	# 是否使用远程配置文件
+	# true(默认)会从远程获取配置 false则直接获取本地配置
+	enable.remote.conf=true
+	
 	#
 	# 配置服务器的 HOST,用逗号分隔  127.0.0.1:8000,127.0.0.1:8000
 	#
-	conf_server_host=127.0.0.1:8089
+	conf_server_host=10.46.152.32:8081
 	
 	# 版本, 请采用 X_X_X_X 格式 
 	version=1_0_0_0
@@ -189,11 +356,6 @@ Disconf启动需要此文件，文件示例是：
 	# 环境
 	env=rd
 	
-	# 是否使用远程配置文件
-	# true(默认)会从远程获取配置 false则直接获取本地配置
-	enable.remote.conf=true
-	
-	
 	# 获取远程配置 重试次数，默认是3次
 	conf_server_url_retry_times=1
 	# 获取远程配置 重试时休眠时间，默认是5秒
@@ -201,31 +363,22 @@ Disconf启动需要此文件，文件示例是：
 
 配置相关说明可参考：[https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
-**启动Disconf的方法：**
-
-在applicationContext.xml里添加Bean定义：
-
-    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-        destroy-method="destory">
-        <property name="scanPackage" value="com.baidu.disconf.demo" />
-    </bean>
-    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-        init-method="init" destroy-method="destory">
-    </bean>
-
-其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
-
 ## 完结 ##
 
 至此，分布式配置文件的撰写就已经写完了。
 
-如果你的 分布式配置服务器 disconf-web 平台存活着，那么 程序启动后，你的程序便会去 disconf-web 平台上请求最新配置文件。
+大家可以看到，只需要
 
-执行完毕后，Zookeeper上的组织方式是：
+- 在`applicationContext.xml`添加Disconf启动支持
+- 使用注解方式 修改配置类
+- 添加`disconf.properties`
 
-	|----disconf    
-	        |----disconf_demo_1_0_0_0_rd    
-	                |----file       
-	                        |----redis.properties   "redis.host\u003d10.48.57.42\r\nredis.port\u003d8310"   20140804215429  20140804233253
-                                |----liaoqiqi49843_0_5e35ca8b-c16b-450e-a9cb-6d17d8c7b2f8       {"redis.host":"10.48.57.42","redis.port":8310}  20140804233208  20140804233253
+就可以支持分布式配置了。
 
+并且，如果将 `disconf.properties` 中的 `enable.remote.conf` 设置为 `false`
+
+那么，分布式配置就会失效，退化为 使用本地配置方式（即第一部分的功能）。
+
+并且，如果 disconf-web无法正常服务（`conf_server_host=10.46.152.32:8081`），分布式配置也会失效，退化为 使用本地配置方式（即第一部分的功能）。
+
+# END #
