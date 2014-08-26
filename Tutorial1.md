@@ -1,7 +1,7 @@
 Tutorial 1 分布式的配置文件（最佳实践）
 =======
 
-这里以 disconf-demo 某个程序片段为例，详细介绍了一个 分布式的配置文件 的简单示例程序。
+这里以 disconf-demo 某个程序片段为例，详细介绍了一个 分布式配置文件 的简单示例程序。
 
 假设，我们的应用程序使用了Redis服务，我们将使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
 
@@ -78,8 +78,8 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名为 redis.properties 。
 2. 将redis.properties放在在项目的classpath目录下（最佳实践），这样当远程配置下载失败时，本地配置也可以生效。
-2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set方法。
-3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记。
+2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set 方法。
+3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记，这样就可以避免Eclipse生成的Get/Set方法不符合Java规范的问题。
 4. 标记它为Spring托管的类 （使用@Service），且 "scope" 都必须是singleton的。
 
 **注意：**
@@ -165,6 +165,10 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 1. 此类实现了 InitializingBean, DisposableBean 两个接口，目的是在Bean初始化后进行Redis的连接。
 2. 为此类添加 @Service ，代表它是一个Bean。Spring托管的，且 "scope" 都必须是singleton的。
 
+## 第四步：为SimpleRedisService添加Spring配置 ##
+
+
+
 ## 第四步：使用Disconf ##
 
 **准备disconf.properties文件：**
@@ -195,7 +199,7 @@ Disconf启动需要此文件，文件示例是：
 	# 获取远程配置 重试时休眠时间，默认是5秒
 	conf_server_url_retry_sleep_seconds=1
 
-配置相关说明可参考：https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
+配置相关说明可参考：[https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
 **启动Disconf的方法：**
 
