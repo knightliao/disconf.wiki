@@ -227,7 +227,7 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 	import org.springframework.stereotype.Service;
 	
 	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.client.common.update.IDisconfUpdate;
 	import com.baidu.disconf.demo.config.Coefficients;
 	import com.baidu.disconf.demo.config.JedisConfig;
 	

@@ -136,7 +136,7 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 	import org.springframework.stereotype.Service;
 	
 	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.client.common.update.IDisconfUpdate;
 	import com.baidu.disconf.demo.config.Coefficients;
 	import com.baidu.disconf.demo.config.JedisConfig;
 	

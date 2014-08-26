@@ -133,7 +133,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	import org.springframework.stereotype.Service;
 	
 	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.inter.IDisconfUpdate;
+	import com.baidu.disconf.client.common.update.IDisconfUpdate;
 	import com.baidu.disconf.demo.config.Coefficients;
 	import com.baidu.disconf.demo.config.JedisConfig;
 	
