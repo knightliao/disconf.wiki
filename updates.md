@@ -5,6 +5,7 @@
 
 - 对于不需要动态更新配置的配置文件：支持通过简单配置批量下载
 - fix bug: 配置里解析Integer（或类似非String）数据时出错
+- Zoo Preifix: client get this value from server, not from local config
 
 ## 2.6.11 & 2.6.12   ##
 
