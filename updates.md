@@ -5,6 +5,7 @@
 
 - 支持非注解方式（写在配置文件里）的配置文件统一化
 - fix bug: 静态配置文件无法动态更新的BUG
+- ZK session expire time enlarge from 5 to 30 seconds
 
 ## 2.6.13  ##
 
