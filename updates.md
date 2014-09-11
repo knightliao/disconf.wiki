@@ -6,7 +6,7 @@
 - 支持非注解方式（写在配置文件里）的配置文件统一化
 - fix bug: 静态配置文件无法动态更新的BUG
 - ZK session expire time enlarge from 5 to 30 seconds
-- disconf-web: 支持更便捷的ZK查询
+- disconf-web: 支持更便捷人性化的ZK查询
 - disconf-web: 配置文件的输入支持 直接文本输入
 - disconf-web: 支持配置文件下载
 - disconf-web: 全新Web主页
