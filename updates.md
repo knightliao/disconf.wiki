@@ -8,6 +8,7 @@
 - ZK session expire time enlarge from 5 to 30 seconds
 - disconf-web: 支持更便捷的ZK查询
 - disconf-web: 配置文件的输入支持 直接文本输入
+- disconf-web: 支持配置文件下载
 
 ## 2.6.13  ##
 
