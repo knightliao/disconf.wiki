@@ -3,6 +3,8 @@
 
 ## 下一版本 2.6.14 待发布（静请期待）  ##
 
+预计发布时间：2014年9月18日
+
 - 支持非注解方式（写在配置文件里）的配置文件统一化
 - fix bug: 静态配置文件无法动态更新的BUG
 - ZK session expire time enlarge from 5 to 30 seconds
@@ -11,7 +13,9 @@
 - disconf-web: 支持配置文件下载
 - disconf-web: 全新Web主页
 
-## 2.6.13  ##
+## 2.6.13 ## 
+
+发布于：2014年9月4日 
 
 - fix bug: 配置里解析Integer（或类似非String）数据时出错
 - Zoo Preifix: client get this value from server, not from local config
