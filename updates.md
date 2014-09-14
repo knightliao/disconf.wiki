@@ -11,6 +11,7 @@
 - disconf-web: 支持更便捷人性化的ZK查询
 - disconf-web: 配置文件的输入支持 直接文本输入+上传配置文件方式
 - disconf-web: 支持配置文件下载
+- disconf-web: 支持显示配置所影响的机器源，并提供配置数据校验工具
 - disconf-web: 全新Web主页
 
 ## 2.6.13 ## 
