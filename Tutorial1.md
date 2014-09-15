@@ -1,7 +1,7 @@
 Tutorial 1 分布式的配置文件（最佳实践）
 =======
 
-这里以 disconf-demo 某个程序片段为例，详细介绍了一个 分布式配置文件 的简单示例程序。
+这里以 disconf-demo/disconf-standalone-demo 某个程序片段为例，详细介绍了一个 分布式配置文件 的简单示例程序。
 
 假设，我们的应用程序使用了Redis服务，我们将使用Jedis来进行编程。编程时，我们需要Redis的Host和Port，通常情况下，我们会把这两个参数放在配置文件里。
 
@@ -347,12 +347,27 @@ Disconf启动需要此文件，文件示例是：
 	# 环境
 	env=rd
 	
+	# 忽略哪些分布式配置，用逗号分隔
+	ignore=
+	
 	# 获取远程配置 重试次数，默认是3次
 	conf_server_url_retry_times=1
 	# 获取远程配置 重试时休眠时间，默认是5秒
 	conf_server_url_retry_sleep_seconds=1
 
 配置相关说明可参考：[https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+
+注意：如果使用Disconf，则本地的配置文件`redis.properties`可以删除掉（也可以不删除掉，建议删除掉）。如果不使用Disconf，则需要此配置文件。
+
+## 第四步：在disconf-web上查看 ##
+
+可以看到已经有一个实例在使用redis.properties了。
+
+![](http://ww4.sinaimg.cn/mw1024/60c9620fgw1ekdf6ymx9yj20rc0ey0w3.jpg)
+
+点击查看它的详情，可以看到，确实是我的实例在使用它。
+
+![](http://ww1.sinaimg.cn/mw1024/60c9620fgw1ekdf8i229bj20rt0fotbt.jpg)
 
 ## 完结 ##
 
@@ -368,16 +383,20 @@ Disconf启动需要此文件，文件示例是：
 
 并且，如果将 `disconf.properties` 中的 `enable.remote.conf` 设置为 `false`
 
-那么，分布式配置就会失效，退化为 使用本地配置方式（即第一部分的功能）。
+那么，分布式配置就会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确实你本地留有相应的配置文件。）
 
-并且，如果 disconf-web无法正常服务（`conf_server_host=10.46.152.32:8081`），分布式配置也会失效，退化为 使用本地配置方式（即第一部分的功能）。
+并且，如果 disconf-web无法正常服务（`conf_server_host=10.46.152.32:8081`），分布式配置也会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确实你本地留有相应的配置文件）
 
 也就是说，Disconf是低侵入性的
 
 - 当开启Disconf时，
-    - 如果Disconf正常运行，则正常使用分布式配置
-    - 如果Disconf非正常运行，则使用本地配置(Disconf可以保证在Disconf失败时，原有程序能够按原有逻辑正确运行)
-- 当不开启Disconf时， 则使用本地配置
+    - 如果Disconf正常运行，则正常使用分布式配置。
+    - 如果Disconf非正常运行，则使用本地配置。(Disconf可以保证在Disconf失败时，原有程序能够按原有逻辑正确运行)
+- 当不开启Disconf时， 则使用本地配置。
+
+**注：**
+
+1. 只要是运行一次分布式程序成功，则本地就含有最全的配置文件。此时，如果再运行一次分布式程序，如果出现失败，则上一次下载成功的配置文件就会当成本地配置生效，程序成功启动。
 
 
 # END #
