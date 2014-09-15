@@ -1,23 +1,14 @@
-Tutorial 6 disconf-web 功能详解
+Tutorial 7 可自定义的部分托管的分布式配置
 =======
 
-## 主页 ##
+假设我们已经将所有配置文件和配置项都使用Disconf进行托管了。
 
-![](http://ww1.sinaimg.cn/mw1024/60c9620fgw1ekdfiw180rj20vt0gawfr.jpg)
+在多人开发情况下，可能会有一两个配置文件需要经常改动，且每个人的配置都不大一样，在这种情况下，当然希望此配置文件（或多个配置）均不要使用Disconf托管。
 
-## 登录页 ##
+Disconf考虑到了此种情况。举个实例，数据库配置文件，每个人的数据库可能不大一样，那么，你可以修改 disconf.properties ：
 
-可以使用 dancai   Asd123 进行登录。
+    # 忽略哪些分布式配置，用逗号分隔
+    ignore=jdbc-mysql.properties
 
-![](http://ww4.sinaimg.cn/mw1024/60c9620fgw1ekdfjkgbdcj20t70ie757.jpg)
-
-## 主界面 ##
-
-![](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ekdfkvdyjtj20t30ic0tn.jpg)
-
-左上角可以选择APP和环境，选择之后，就会在中间出现若干个版本，
-
-选择版本后，就会显示 APP、环境、版本 三个条件下的配置列表：
-
-![](http://ww2.sinaimg.cn/mw1024/60c9620fgw1ekdg8nmitcj215n0mewke.jpg)
+将此配置文件添加到ignore的列表里。这样，程序运行时，Disconf就会忽略托管此配置文件，而改为读取你本地的配置文件 jdbc-mysql.properties。
 

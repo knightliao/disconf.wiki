@@ -1,14 +1,18 @@
-Tutorial 7 可自定义的部分托管的分布式配置
+Tutorial 5 非注解式的分布式配置文件动态管理
 =======
 
-假设我们已经将所有配置文件和配置项都使用Disconf进行托管了。
+在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。它使用的是注解式的配置管理。
 
-在多人开发情况下，可能会有一两个配置文件需要经常改动，且每个人的配置都不大一样，在这种情况下，当然希望此配置文件（或多个配置）均不要使用Disconf托管。
+Disconf亦支持非注解式的分布式配置管理，方法就是在定义 com.baidu.disconf.client.DisconfMgrBean 时，添加fileList属性：
 
-Disconf考虑到了此种情况。举个实例，数据库配置文件，每个人的数据库可能不大一样，那么，你可以修改 disconf.properties ：
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+        destroy-method="destory">
+        <property name="scanPackage" value="com.baidu.disconf.demo" />
+        <property name="fileList">
+            <list>
+                <value>atomserverl.properties</value>
+            </list>
+        </property>
+    </bean>
 
-	# 忽略哪些分布式配置，用逗号分隔
-	ignore=jdbc-mysql.properties
-
-将此配置文件添加到ignore的列表里。这样，程序运行时，Disconf就会忽略托管此配置文件，而改为读取你本地的配置文件 jdbc-mysql.properties。
-
+该配置文件列表将被Disconf全部托管。实例启动时，这些配置文件将被下载，当配置更改时，实例亦能感知到，并重新下载这些配置。
