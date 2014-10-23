@@ -15,10 +15,10 @@
 发布于：2014年9月18日
 
 - disconf-client: 
-	- 支持非注解方式（托管式）的配置文件统一化（只支持.propertes格式)
+	- [支持非注解方式（托管式）的配置文件统一化（只支持.propertes格式)](https://github.com/knightliao/disconf/wiki/Tutorial5)
 	- fix bug: 静态配置文件无法动态更新的BUG
 	- ZK session expire time enlarge from 5 to 30 seconds
-	- 支持自定义过滤分布式配置
+	- [支持自定义过滤分布式配置](https://github.com/knightliao/disconf/wiki/Tutorial7)
 - disconf-web: 支持更便捷人性化的ZK查询
 	- 配置文件的输入支持 直接文本输入+上传配置文件方式
 	- 支持配置文件下载，批量下载
