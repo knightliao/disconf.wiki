@@ -1,14 +1,21 @@
 升级记录
 =======
 
-## 下一版本 2.6.15 待发布（敬请期待）  ##
+## 下一版本 2.6.16 待发布（敬请期待）  ##
 
-预计发布时间：2014年11月中
+预计发布时间：未定
 
 - disconf-client: 
-    - 非注解式（托管式）的配置文件添加，增加额外的定义方式。（dev版本完成）
-    - 非注解式（托管式）的配置文件支持xml（以前仅支持properties）格式。(dev版本完成）
-    - 配置文件支持 XML 格式。
+    - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
+    
+
+## 2.6.15 ##
+
+发布于：2014年11月7日
+
+- disconf-client: 
+    - [非注解式（托管式）的配置文件添加，增加额外的定义方式。](https://github.com/knightliao/disconf/wiki/Tutorial5)
+    - [非注解式（托管式）的配置文件支持xml（以前仅支持properties）格式。](https://github.com/knightliao/disconf/wiki/Tutorial5)
 
 ##  2.6.14 ##
 
