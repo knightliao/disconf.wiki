@@ -314,7 +314,6 @@ Tutorial 1 分布式的配置文件（最佳实践）
 **具体步骤是：**
 
 1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名为 redis.properties 。
-2. 将redis.properties放在在项目的classpath目录下（最佳实践），这样当远程配置下载失败时，本地配置也可以生效。
 2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set 方法。
 3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记，这样就可以避免Eclipse生成的Get/Set方法不符合Java规范的问题。
 4. 标记它为Spring托管的类 （使用@Service），且 "scope" 都必须是singleton的。
@@ -359,7 +358,21 @@ Disconf启动需要此文件，文件示例是：
 
 注意：如果使用Disconf，则本地的配置文件`redis.properties`可以删除掉（也可以不删除掉，建议删除掉）。如果不使用Disconf，则需要此配置文件。
 
-## 第四步：在disconf-web上查看 ##
+## 第四步：在disconf-web上上传配置文件（redis.properties） ##
+
+当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。那如何让disconf知道你的配置呢？答案是需要在disconf-web上传配置文件哦。
+
+点击主页面的新建配置文件按钮：
+
+![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9lv6e41ij20ss0a2jsg.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9lv6e41ij20ss0a2jsg.jpg)
+
+进入页面后就可以上传 配置文件了
+
+![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9m274khxj20qn0f8wfe.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9m274khxj20qn0f8wfe.jpg)
+
+## 第五步：在disconf-web上查看 ##
+
+你在第四步上传了配置文件 redis.properties ，那么 ，当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。
 
 可以看到已经有一个实例在使用redis.properties了。
 
