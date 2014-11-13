@@ -358,19 +358,19 @@ Disconf启动需要此文件，文件示例是：
 
 注意：如果使用Disconf，则本地的配置文件`redis.properties`可以删除掉（也可以不删除掉，建议删除掉）。如果不使用Disconf，则需要此配置文件。
 
-## 第四步：在disconf-web上上传配置文件（redis.properties） ##
+## 第四步：在`disconf-web`上上传配置文件（`redis.properties`） ##
 
 当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。那如何让disconf知道你的配置呢？答案是需要在disconf-web上传配置文件哦。
 
 点击主页面的新建配置文件按钮：
 
-![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9lv6e41ij20ss0a2jsg.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9lv6e41ij20ss0a2jsg.jpg)
+![http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mgdgkn8j20ti04x3za.jpg](http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mgdgkn8j20ti04x3za.jpg)
 
 进入页面后就可以上传 配置文件了
 
-![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9m274khxj20qn0f8wfe.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9m274khxj20qn0f8wfe.jpg)
+![http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg](http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg)
 
-## 第五步：在disconf-web上查看 ##
+## 第五步：在`disconf-web`上查看 ##
 
 你在第四步上传了配置文件 redis.properties ，那么 ，当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。
 
@@ -391,7 +391,7 @@ Disconf启动需要此文件，文件示例是：
 - 在`applicationContext.xml`添加Disconf启动支持
 - 使用注解方式 修改配置类
 - 添加`disconf.properties`
-- 在disconf-web上上传配置文件
+- 在`disconf-web`上上传配置文件
 
 就可以支持分布式配置了。
 
