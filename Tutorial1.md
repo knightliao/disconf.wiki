@@ -391,6 +391,7 @@ Disconf启动需要此文件，文件示例是：
 - 在`applicationContext.xml`添加Disconf启动支持
 - 使用注解方式 修改配置类
 - 添加`disconf.properties`
+- 在disconf-web上上传配置文件
 
 就可以支持分布式配置了。
 
