@@ -168,6 +168,16 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 这里通过为注解 @DisconfUpdateService 添加一个 itemKeys: Coefficients.key ，就实现了配置项更新的通知。怎么样？是不是很强大？
 
+### 第四步：在`disconf-web`上上传配置 ###
+
+上传方式是先在首页点击 新建配置项
+
+![http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mstdddrj20ts04ojru.jpg](http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mstdddrj20ts04ojru.jpg)
+
+然后新建就行啦
+
+![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9mutbw50j20q00fbdgk.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9mutbw50j20q00fbdgk.jpg)
+
 ### 完结 ###
 
 通过几行简单的配置，分布式配置项 就这样添加到你的应用程序里了。
@@ -252,6 +262,10 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 2. 为get方法添加 @DisconfItem 注解，并添加 key 为 moneyInvest
 3. 在函数 calcMoney() 里 调用本身类的 getMoneyInvest() 方法。
 4. 此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
+
+### 第二步：在`disconf-web`上上传配置 ###
+
+这里不再赘述。
 
 ### 完结 ###
 
