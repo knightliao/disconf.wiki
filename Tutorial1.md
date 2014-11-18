@@ -20,8 +20,8 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们需要一个 redis.properties 文件，里面含有 Host 和 Port。文件内容是：
 
-	redis.host=10.48.57.42
-	redis.port=8310
+    redis.host=10.48.57.42
+    redis.port=8310
 
 我们需要把此文件放在项目的ClassPath路径下。
 
@@ -29,52 +29,52 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
-	package com.baidu.disconf.demo.config;
-	
-	import org.springframework.stereotype.Service;
-	
-	/**
-	 * Redis配置文件
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@Scope("singleton")
-	public class JedisConfig {
-	
-	    // 代表连接地址
-	    private String host;
-	
-	    // 代表连接port
-	    private int port;
-	
-	    /**
-	     * 地址
-	     * 
-	     * @return
-	     */
-	    public String getHost() {
-	        return host;
-	    }
-	
-	    public void setHost(String host) {
-	        this.host = host;
-	    }
-	
-	    /**
-	     * 端口
-	     * 
-	     * @return
-	     */
-	    public int getPort() {
-	        return port;
-	    }
-	
-	    public void setPort(int port) {
-	        this.port = port;
-	    }
-	}
+    package com.baidu.disconf.demo.config;
+    
+    import org.springframework.stereotype.Service;
+    
+    /**
+     * Redis配置文件
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    public class JedisConfig {
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址
+         * 
+         * @return
+         */
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口
+         * 
+         * @return
+         */
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    }
 
 注意，这里的Get&Set方法均是Eclipse自动生成的。
 
@@ -123,7 +123,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
      * @version 2014-6-17
      */
     @Service
-	@Scope("singleton")
+    @Scope("singleton")
     public class SimpleRedisService implements InitializingBean, DisposableBean {
     
         protected static final Logger LOGGER = LoggerFactory
@@ -182,60 +182,60 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 使用起来非常简单, 示例如下：
 
-	package com.baidu.disconf.demo.task;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.demo.config.JedisConfig;
-	import com.baidu.disconf.demo.service.SimpleRedisService;
-	
-	/**
-	 * 演示分布式配置文件、分布式配置的更新Demo
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	public class DisconfDemoTask {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(DisconfDemoTask.class);
-	
-	    @Autowired
-	    private SimpleRedisService simpleRedisService;
-	
-	    @Autowired
-	    private JedisConfig jedisConfig;
-	
-	    private static final String REDIS_KEY = "disconf_key";
-	
-	    /**
-	     * 
-	     */
-	    public int run() {
-	
-	        try {
-	
-	            while (true) {
-	
-	                Thread.sleep(5000);
-	
-	                LOGGER.info("redis( " + jedisConfig.getHost() + ","
-	                        + jedisConfig.getPort() + ")  get key: " + REDIS_KEY                       
-	
-	            }
-	
-	        } catch (Exception e) {
-	
-	            LOGGER.error(e.toString(), e);
-	        }
-	
-	        return 0;
-	    }
-	}
+    package com.baidu.disconf.demo.task;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.demo.config.JedisConfig;
+    import com.baidu.disconf.demo.service.SimpleRedisService;
+    
+    /**
+     * 演示分布式配置文件、分布式配置的更新Demo
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    public class DisconfDemoTask {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(DisconfDemoTask.class);
+    
+        @Autowired
+        private SimpleRedisService simpleRedisService;
+    
+        @Autowired
+        private JedisConfig jedisConfig;
+    
+        private static final String REDIS_KEY = "disconf_key";
+    
+        /**
+         * 
+         */
+        public int run() {
+    
+            try {
+    
+                while (true) {
+    
+                    Thread.sleep(5000);
+    
+                    LOGGER.info("redis( " + jedisConfig.getHost() + ","
+                            + jedisConfig.getPort() + ")  get key: " + REDIS_KEY                       
+    
+                }
+    
+            } catch (Exception e) {
+    
+                LOGGER.error(e.toString(), e);
+            }
+    
+            return 0;
+        }
+    }
 
 
 
@@ -259,62 +259,61 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
-	package com.baidu.disconf.demo.config;
-	
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfFile;
-	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
-	
-	/**
-	 * Redis配置文件
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@DisconfFile(filename = "redis.properties")
-	public class JedisConfig {
-	
-	    // 代表连接地址
-	    private String host;
-	
-	    // 代表连接port
-	    private int port;
-	
-	    /**
-	     * 地址, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "redis.host", associateField = "host")
-	    public String getHost() {
-	        return host;
-	    }
-	
-	    public void setHost(String host) {
-	        this.host = host;
-	    }
-	
-	    /**
-	     * 端口, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "redis.port", associateField = "port")
-	    public int getPort() {
-	        return port;
-	    }
-	
-	    public void setPort(int port) {
-	        this.port = port;
-	    }
-	}
+    package com.baidu.disconf.demo.config;
+    
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfFile;
+    import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+    
+    /**
+     * Redis配置文件
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @DisconfFile(filename = "redis.properties")
+    public class JedisConfig {
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.host", associateField = "host")
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.port", associateField = "port")
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    }
 
 **具体步骤是：**
 
 1. 为这个类 JedisConfig 定义 @DisconfFile 注解，必须指定文件名为 redis.properties 。
-2. 将redis.properties放在在项目的classpath目录下（最佳实践），这样当远程配置下载失败时，本地配置也可以生效。
 2. 定义域 host port，分别表示Host和Port。并使用Eclipse为其自动生成 get&set 方法。
 3. 为这两个域的get方法上添加注解 @DisconfFileItem 。添加标记 name, 表示配置文件中的KEY名，这是必填的。标记associateField是可选的，它表示此get方法相关连的域的名字，如果此标记未填，则系统会自动分析get方法，猜测其相对应于域名。强烈建议添加associateField标记，这样就可以避免Eclipse生成的Get/Set方法不符合Java规范的问题。
 4. 标记它为Spring托管的类 （使用@Service），且 "scope" 都必须是singleton的。
@@ -329,37 +328,51 @@ Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很
 
 Disconf启动需要此文件，文件示例是：
 
-	# 是否使用远程配置文件
-	# true(默认)会从远程获取配置 false则直接获取本地配置
-	enable.remote.conf=true
-	
-	#
-	# 配置服务器的 HOST,用逗号分隔  127.0.0.1:8000,127.0.0.1:8000
-	#
-	conf_server_host=10.46.152.32:8081
-	
-	# 版本, 请采用 X_X_X_X 格式 
-	version=1_0_0_0
-	
-	# APP 请采用 产品线_服务名 格式 
-	app=disconf_demo
-	
-	# 环境
-	env=rd
-	
-	# 忽略哪些分布式配置，用逗号分隔
-	ignore=
-	
-	# 获取远程配置 重试次数，默认是3次
-	conf_server_url_retry_times=1
-	# 获取远程配置 重试时休眠时间，默认是5秒
-	conf_server_url_retry_sleep_seconds=1
+    # 是否使用远程配置文件
+    # true(默认)会从远程获取配置 false则直接获取本地配置
+    enable.remote.conf=true
+    
+    #
+    # 配置服务器的 HOST,用逗号分隔  127.0.0.1:8000,127.0.0.1:8000
+    #
+    conf_server_host=10.46.152.32:8081
+    
+    # 版本, 请采用 X_X_X_X 格式 
+    version=1_0_0_0
+    
+    # APP 请采用 产品线_服务名 格式 
+    app=disconf_demo
+    
+    # 环境
+    env=rd
+    
+    # 忽略哪些分布式配置，用逗号分隔
+    ignore=
+    
+    # 获取远程配置 重试次数，默认是3次
+    conf_server_url_retry_times=1
+    # 获取远程配置 重试时休眠时间，默认是5秒
+    conf_server_url_retry_sleep_seconds=1
 
 配置相关说明可参考：[https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
 注意：如果使用Disconf，则本地的配置文件`redis.properties`可以删除掉（也可以不删除掉，建议删除掉）。如果不使用Disconf，则需要此配置文件。
 
-## 第四步：在disconf-web上查看 ##
+## 第四步：在`disconf-web`上上传配置文件（`redis.properties`） ##
+
+当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。那如何让disconf知道你的配置呢？答案是需要在disconf-web上传配置文件哦。
+
+点击主页面的新建配置文件按钮：
+
+![http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mgdgkn8j20ti04x3za.jpg](http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mgdgkn8j20ti04x3za.jpg)
+
+进入页面后就可以上传 配置文件了
+
+![http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg](http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg)
+
+## 第五步：在`disconf-web`上查看 ##
+
+你在第四步上传了配置文件 redis.properties ，那么 ，当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。
 
 可以看到已经有一个实例在使用redis.properties了。
 
@@ -378,6 +391,7 @@ Disconf启动需要此文件，文件示例是：
 - 在`applicationContext.xml`添加Disconf启动支持
 - 使用注解方式 修改配置类
 - 添加`disconf.properties`
+- 在`disconf-web`上上传配置文件
 
 就可以支持分布式配置了。
 

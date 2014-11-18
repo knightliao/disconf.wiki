@@ -9,7 +9,42 @@ TutorialSummary 分布式配置系统功能概述
 
     @Service
     @DisconfFile(filename = "redis.properties")
-    public class JedisConfig
+    public class JedisConfig {
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.host", associateField = "host")
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.port", associateField = "port")
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    }
 
 [https://github.com/knightliao/disconf/wiki/Tutorial1](https://github.com/knightliao/disconf/wiki/Tutorial1)
 
@@ -81,9 +116,16 @@ TutorialSummary 分布式配置系统功能概述
 
 [https://github.com/knightliao/disconf/wiki/Tutorial7](https://github.com/knightliao/disconf/wiki/Tutorial7)
 
+## 强大的WEB配置平台控制 ##
 
+在WEB配置平台上，您可以
 
+- 上传、更新 您的配置文件、配置项，并且实现动态推送。
+- 批量下载配置文件，查看ZK上部署情况
+- 查看 此配置的影响范围： 哪些机器在使用，各机器上的配置内容各是什么，并且自动校验 一致性。
+- 自动化校验配置一致性。
 
+![](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ekdeid28pmj20rc0fkdj9.jpg)
 
 
 

@@ -7,18 +7,21 @@ Disconf亦支持非注解式的分布式配置管理，下面定义一下概念�
 
 - 非注解式（托管式）：配置文件没有相应的配置注解类，此配置文件不会被注入到配置类中。disconf只是简单的对其进行“托管”。启动时下载配置文件；配置文件变化时，负责动态推送。
 
-使用方法就是在定义 com.baidu.disconf.client.DisconfMgrBean 时，添加fileList属性：
+使用方法就是在你的applicationContext.xml里添加以下一段代码：
 
-    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-        destroy-method="destory">
-        <property name="scanPackage" value="com.baidu.disconf.demo" />
-        <property name="fileList">
+    <!-- 托管的配置文件 disconf只负责推送 不会注入到代码里 -->
+    <bean id="disconfMgrJustHostFileBean2"
+        class="com.baidu.disconf.client.mybeans.DisconfMgrJustHostFileBean">
+        <property name="justHostFiles">
             <list>
-                <value>atomserverl.properties</value>
+                <value>atomserverm_slave.properties</value>
+                <value>testXml.xml</value>
             </list>
         </property>
     </bean>
 
 该配置文件列表将被Disconf全部托管。实例启动时，这些配置文件将被下载，当配置更改时，实例亦能感知到，并重新下载这些配置。
+
+目前支持 properties & XML 两种配置文件的托管。
 
 注意：这些配置文件没有相应的配置文件类。

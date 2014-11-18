@@ -28,43 +28,43 @@ Disconf支持配置项(配置项是指 一个类的某个域变量)的分布式�
 
 这里假设有一个金融系数类，它有一个折扣率变量。
 
-	package com.baidu.disconf.demo.config;
-	
-	import org.springframework.beans.factory.annotation.Value;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfFile;
-	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	
-	/**
-	 * 金融系数文件
-	 * 
-	 **/
-	@Service
-	@DisconfFile(filename = "coefficients.properties")
-	public class Coefficients {
-	
-	    public static final String key = "discountRate";
-	
-	    @Value(value = "2.0d")
-	    private Double discount;
-	
+    package com.baidu.disconf.demo.config;
+    
+    import org.springframework.beans.factory.annotation.Value;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfFile;
+    import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    
+    /**
+     * 金融系数文件
+     * 
+     **/
+    @Service
+    @DisconfFile(filename = "coefficients.properties")
+    public class Coefficients {
+    
+        public static final String key = "discountRate";
+    
+        @Value(value = "2.0d")
+        private Double discount;
+    
 
-	    /**
-	     * 折扣率，分布式配置
-	     * 
-	     * @return
-	     */
-	    @DisconfItem(key = key)
-	    public Double getDiscount() {
-	        return discount;
-	    }
-	
-	    public void setDiscount(Double discount) {
-	        this.discount = discount;
-	    }
-	}
+        /**
+         * 折扣率，分布式配置
+         * 
+         * @return
+         */
+        @DisconfItem(key = key)
+        public Double getDiscount() {
+            return discount;
+        }
+    
+        public void setDiscount(Double discount) {
+            this.discount = discount;
+        }
+    }
 
 
 **具体步骤是：**
@@ -79,42 +79,42 @@ Disconf支持配置项(配置项是指 一个类的某个域变量)的分布式�
 
 撰写一个Service类，它使用 第二步里的 discountRate 变量，完整的类是：
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.beans.factory.annotation.Value;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	import com.baidu.disconf.demo.config.Coefficients;
-	
-	/**
-	 * 金融宝服务，计算一天赚多少钱
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-5-16
-	 */
-	@Service
-	public class BaoBaoService {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(BaoBaoService.class);
-	
-	    @Autowired
-	    private Coefficients coefficients;
-	
-	    /**
-	     * 
-	     * 
-	     * @return
-	     */
-	    public double calcMoney() {
-	        return 10000 * coefficients.getDiscount();
-	    }
-	
-	}
+    package com.baidu.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.beans.factory.annotation.Value;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    import com.baidu.disconf.demo.config.Coefficients;
+    
+    /**
+     * 金融宝服务，计算一天赚多少钱
+     * 
+     * @author liaoqiqi
+     * @version 2014-5-16
+     */
+    @Service
+    public class BaoBaoService {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(BaoBaoService.class);
+    
+        @Autowired
+        private Coefficients coefficients;
+    
+        /**
+         * 
+         * 
+         * @return
+         */
+        public double calcMoney() {
+            return 10000 * coefficients.getDiscount();
+        }
+    
+    }
 
 calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正的money.
 
@@ -128,45 +128,55 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 假设，当此配置项被更新时，Redis也需要重新被reload，那么，你可以这样来改写 SimpleRedisServiceUpdateCallback 类，完整的代码如下：
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.update.IDisconfUpdate;
-	import com.baidu.disconf.demo.config.Coefficients;
-	import com.baidu.disconf.demo.config.JedisConfig;
-	
-	/**
-	 * 更新Redis配置时的回调函数
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@DisconfUpdateService(classes = { JedisConfig.class }, itemKeys = { Coefficients.key })
-	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(SimpleRedisServiceUpdateCallback.class);
-	
-	    @Autowired
-	    private SimpleRedisService simpleRedisService;
-	
-	    /**
-	     * 
-	     */
-	    public void reload() throws Exception {
-	
-	        simpleRedisService.changeJedis();
-	    }
-	
-	}
+    package com.baidu.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+    import com.baidu.disconf.client.common.update.IDisconfUpdate;
+    import com.baidu.disconf.demo.config.Coefficients;
+    import com.baidu.disconf.demo.config.JedisConfig;
+    
+    /**
+     * 更新Redis配置时的回调函数
+     * 
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @DisconfUpdateService(classes = { JedisConfig.class }, itemKeys = { Coefficients.key })
+    public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(SimpleRedisServiceUpdateCallback.class);
+    
+        @Autowired
+        private SimpleRedisService simpleRedisService;
+    
+        /**
+         * 
+         */
+        public void reload() throws Exception {
+    
+            simpleRedisService.changeJedis();
+        }
+    
+    }
 
 这里通过为注解 @DisconfUpdateService 添加一个 itemKeys: Coefficients.key ，就实现了配置项更新的通知。怎么样？是不是很强大？
+
+### 第四步：在`disconf-web`上上传配置 ###
+
+上传方式是先在首页点击 新建配置项
+
+![http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mstdddrj20ts04ojru.jpg](http://ww3.sinaimg.cn/mw1024/60c9620fjw1em9mstdddrj20ts04ojru.jpg)
+
+然后新建就行啦
+
+![http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9mutbw50j20q00fbdgk.jpg](http://ww4.sinaimg.cn/mw1024/60c9620fjw1em9mutbw50j20q00fbdgk.jpg)
 
 ### 完结 ###
 
@@ -190,61 +200,61 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 完整的类是： 
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	import com.baidu.disconf.demo.config.Coefficients;
-	
-	/**
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-5-16
-	 */
-	@Service
-	public class BaoBaoService {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(BaoBaoService.class);
-	
-	    public static final String key = "moneyInvest";
-	
-	    private Double moneyInvest = 1000d;
-	
-	    @Autowired
-	    private Coefficients coefficients;
-	
-	    /**
-	     * 
-	     * @return
-	     */
-	    public double calcMoney() {
-	        return coefficients.getDiscount()
-	                * getMoneyInvest();
-	    }
-	
-	    /**
-	     * 投资的钱，分布式配置 <br/>
-	     * <br/>
-	     * 这里切面无法生效，因为SpringAOP不支持。<br/>
-	     * 但是这里还是正确的，因为我们会将值注入到Bean的值里.
-	     * 
-	     * @return
-	     */
-	    @DisconfItem(key = key)
-	    public Double getMoneyInvest() {
-	        return moneyInvest;
-	    }
-	
-	    public void setMoneyInvest(Double moneyInvest) {
-	        this.moneyInvest = moneyInvest;
-	    }
-	
-	}
+    package com.baidu.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    import com.baidu.disconf.demo.config.Coefficients;
+    
+    /**
+     * 
+     * @author liaoqiqi
+     * @version 2014-5-16
+     */
+    @Service
+    public class BaoBaoService {
+    
+        protected static final Logger LOGGER = LoggerFactory
+                .getLogger(BaoBaoService.class);
+    
+        public static final String key = "moneyInvest";
+    
+        private Double moneyInvest = 1000d;
+    
+        @Autowired
+        private Coefficients coefficients;
+    
+        /**
+         * 
+         * @return
+         */
+        public double calcMoney() {
+            return coefficients.getDiscount()
+                    * getMoneyInvest();
+        }
+    
+        /**
+         * 投资的钱，分布式配置 <br/>
+         * <br/>
+         * 这里切面无法生效，因为SpringAOP不支持。<br/>
+         * 但是这里还是正确的，因为我们会将值注入到Bean的值里.
+         * 
+         * @return
+         */
+        @DisconfItem(key = key)
+        public Double getMoneyInvest() {
+            return moneyInvest;
+        }
+    
+        public void setMoneyInvest(Double moneyInvest) {
+            this.moneyInvest = moneyInvest;
+        }
+    
+    }
 
 **具体实现步骤是：**
 
@@ -252,6 +262,10 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 2. 为get方法添加 @DisconfItem 注解，并添加 key 为 moneyInvest
 3. 在函数 calcMoney() 里 调用本身类的 getMoneyInvest() 方法。
 4. 此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
+
+### 第二步：在`disconf-web`上上传配置 ###
+
+这里不再赘述。
 
 ### 完结 ###
 

@@ -1,14 +1,25 @@
 升级记录
 =======
 
-## 下一版本 2.6.15 待发布（敬请期待）  ##
+## 下一版本 2.6.16 待发布（敬请期待）  ##
 
-预计发布时间：2014年11月中
+预计发布时间：未定
 
 - disconf-client: 
-    - 非注解式（托管式）的配置文件添加，增加额外的定义方式。（dev版本完成）
-    - 非注解式（托管式）的配置文件支持xml（以前仅支持properties）格式。(dev版本完成）
-    - 配置文件支持 XML 格式。
+    - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
+    - fix zookeeper session expired error: 当ZK集群不可用时，disconf-client可以自动重连，并保证配置watch信息不丢失。
+- disconf-web:
+    - 支持自校验报警系统
+    - 支持配置继承与重载
+    - 支持修改配置时记录历史版本
+
+## 2.6.15 ##
+
+发布于：2014年11月7日
+
+- disconf-client: 
+    - [非注解式（托管式）的配置文件添加，增加额外的定义方式。原有的方式（2.6.14版本）的方式亦兼容，但不推荐使用。](https://github.com/knightliao/disconf/wiki/Tutorial5)
+    - [非注解式（托管式）的配置文件额外支持xml（以前仅支持properties）格式。](https://github.com/knightliao/disconf/wiki/Tutorial5)
 
 ##  2.6.14 ##
 
