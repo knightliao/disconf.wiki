@@ -7,6 +7,7 @@
 
 - disconf-client: 
     - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
+    - fix zookeeper session expired error: 当ZK集群不可用时，保证配置watch信息不丢失。
 - disconf-web:
     - 支持自校验报警系统
     - 支持配置继承与重载
