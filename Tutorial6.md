@@ -51,7 +51,7 @@ Tutorial 6 disconf-web 功能详解
 
 - 系统可以自动监控 所有实例与 配置中心的值 是否一致，如果不一致，就会报警（app表里的 email 字段）
 
-![http://ww1.sinaimg.cn/bmiddle/60c9620fgw1emyvhj84a4j20sq07awfc.jpg](http://ww1.sinaimg.cn/bmiddle/60c9620fgw1emyvhj84a4j20sq07awfc.jpg)
+![http://ww1.sinaimg.cn/mw1024/60c9620fgw1emyvhj84a4j20sq07awfc.jpg](http://ww1.sinaimg.cn/mw1024/60c9620fgw1emyvhj84a4j20sq07awfc.jpg)
 
 
 
