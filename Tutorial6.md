@@ -45,9 +45,14 @@ Tutorial 6 disconf-web 功能详解
 
 - 当新建或修改配置时，会有邮件提醒（app表里的 email 字段）
 
+![http://ww3.sinaimg.cn/mw1024/60c9620fgw1emyv9b06rpj20r40c475i.jpg](http://ww3.sinaimg.cn/mw1024/60c9620fgw1emyv9b06rpj20r40c475i.jpg)
+
 ### 自动提醒功能
 
 - 系统可以自动监控 所有实例与 配置中心的值 是否一致，如果不一致，就会报警（app表里的 email 字段）
+
+![http://ww1.sinaimg.cn/bmiddle/60c9620fgw1emyvhj84a4j20sq07awfc.jpg](http://ww1.sinaimg.cn/bmiddle/60c9620fgw1emyvhj84a4j20sq07awfc.jpg)
+
 
 
 
