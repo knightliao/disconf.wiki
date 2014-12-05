@@ -14,7 +14,7 @@ Disconf亦支持非注解式的分布式配置管理，下面定义一下概念�
         class="com.baidu.disconf.client.mybeans.DisconfMgrJustHostFileBean">
         <property name="justHostFiles">
             <list>
-                <value>atomserverm_slave.properties</value>
+                <value>myserver_slave.properties</value>
                 <value>testXml.xml</value>
             </list>
         </property>
