@@ -20,8 +20,8 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们需要一个 redis.properties 文件，里面含有 Host 和 Port。文件内容是：
 
-    redis.host=10.48.57.42
-    redis.port=8310
+    redis.host=127.0.0.1
+    redis.port=6379
 
 我们需要把此文件放在项目的ClassPath路径下。
 
