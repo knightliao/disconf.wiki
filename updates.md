@@ -10,9 +10,8 @@
 - disconf-web:
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
+    - 支持界面修改邮箱和可以控制的APP列表（重点支持）
     
-
-
 ## 2.6.16  ##
 
 发布于：2014年12月3日
@@ -20,10 +19,10 @@
 - disconf-client: 
     - fix zookeeper session expired error: 当ZK集群不可用时，disconf-client可以自动重连，并保证配置watch信息不丢失。
 - disconf-web:
-    - 主页配置获取、ZK监控情况改成ajax请求（为了避免主页载入数据太多）
-    - 支持新建、修改任何配置时发送邮件通知
-    - 支持多用户对多APP的权限控制
-    - 支持定时校验中心的配置 和 多客户端配置的一致性
+    - [主页配置获取、ZK监控情况改成ajax请求（为了避免主页载入数据太多）](https://github.com/knightliao/disconf/wiki/Tutorial6)
+    - [支持新建、修改任何配置时发送邮件通知](https://github.com/knightliao/disconf/wiki/Tutorial6)
+    - [支持多用户对多APP的权限控制](https://github.com/knightliao/disconf/wiki/Tutorial6)
+    - [支持定时校验中心的配置 和 多客户端配置的一致性](https://github.com/knightliao/disconf/wiki/Tutorial6)
 
 ## 2.6.15 ##
 
