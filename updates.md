@@ -8,6 +8,7 @@
 - disconf-client: 
     - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
     - FIX BUG: 同一台机器多个实例使用同一个classpath下的并发设置配置文件BUG（非常重要）
+    - FIX BUG: disconf store use 'get' （非常重要）
 - disconf-web:
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
