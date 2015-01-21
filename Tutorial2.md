@@ -146,7 +146,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 	 */
 	@Service
 	@Scope("singleton")
-	@DisconfUpdateService(classes = { JedisConfig.class })
+	@DisconfUpdateService(classes = { JedisConfig.class }) // 这里或者写成 @DisconfUpdateService(confFileKeys = { "redis.properties" })
 	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
 	
 	    protected static final Logger LOGGER = LoggerFactory
@@ -169,7 +169,7 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 **具体步骤是：**
 
 1. 撰写此类，实现 IDisconfUpdate 接口。此类必须是JavaBean，Spring托管的，且 "scope" 都必须是singleton的。
-2. 添加 @DisconfUpdateService 注解，keys 值加上 JedisConfig.class ，表示当 JedisConfig.class 这个配置文件更新时，此回调类将会被调用。
+2. 添加 @DisconfUpdateService 注解，classes 值加上 JedisConfig.class ，表示当 JedisConfig.class 这个配置文件更新时，此回调类将会被调用。或者，使用 confFileKeys 也可以。
 3. 在函数 reload() 里调用 SimpleRedisService 的 changeJedis() 方法
 
 ## 完结 ##

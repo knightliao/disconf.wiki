@@ -16,12 +16,13 @@ Disconf亦支持非注解式的分布式配置管理，下面定义一下概念�
             <list>
                 <value>myserver_slave.properties</value>
                 <value>testXml.xml</value>
+                <value>testJson.json</value>
             </list>
         </property>
     </bean>
 
-该配置文件列表将被Disconf全部托管。实例启动时，这些配置文件将被下载，当配置更改时，实例亦能感知到，并重新下载这些配置。
+该配置文件列表将被Disconf全部托管。实例启动时，这些配置文件将被下载，当配置更改时，实例亦能感知到，并重新下载这些配置，并且自动调用回调函数。
 
-目前支持 properties & XML 两种配置文件的托管。
+目前支持 任意类型的 配置文件的托管。
 
 注意：这些配置文件没有相应的配置文件类。

@@ -54,7 +54,7 @@ TutorialSummary 分布式配置系统功能概述
 
     @Service
     @Scope("singleton")
-    @DisconfUpdateService(classes = { JedisConfig.class })
+    @DisconfUpdateService(classes = { JedisConfig.class }) // 这里或者写成 @DisconfUpdateService(confFileKeys = { "redis.properties" })
     public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate 
 
 [https://github.com/knightliao/disconf/wiki/Tutorial2](https://github.com/knightliao/disconf/wiki/Tutorial2)
@@ -92,7 +92,7 @@ TutorialSummary 分布式配置系统功能概述
 
 如果你的配置文件只是希望集中式管理+更新动态更新，**并不想注入到代码里**，可以选择此功能。
 
-值得说的是，此种方式支持 .xml 格式配置文件。
+值得说的是，此种方式支持 任意类型 格式配置文件。
 
     <!-- 托管的配置文件 disconf只负责推送 不会注入到代码里 -->
     <bean id="disconfMgrJustHostFileBean2"
@@ -101,6 +101,7 @@ TutorialSummary 分布式配置系统功能概述
             <list>
                 <value>atomserverm_slave.properties</value>
                 <value>testXml.xml</value>
+                <value>testJson.json</value>
             </list>
         </property>
     </bean>

@@ -8,6 +8,8 @@
 - disconf-client: 
     - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
     - 支持非注解方式使用disconf
+    - [支持任意文件的配置托管（待发布）](https://github.com/knightliao/disconf/wiki/Tutorial5)
+    - [回调时支持以配置key作为key（待发布）](https://github.com/knightliao/disconf/wiki/Tutorial2)
 - disconf-web:
     - 支持角色系统【普通，管理员，只读管理员】(已支持)
     - 当配置文件里面含有unicode时，支持显示成UTF8 (已支持)
