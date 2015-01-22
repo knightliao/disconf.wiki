@@ -1,21 +1,26 @@
 升级记录
 =======
 
-## 下一版本 2.6.19 待发布（敬请期待）  ##
+## 下一版本 2.6.20 待发布（敬请期待）  ##
 
 发布于：待定
 
 - disconf-client: 
-    - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容。
-    - 支持非注解方式使用disconf
-    - [支持任意文件的配置托管（待发布）](https://github.com/knightliao/disconf/wiki/Tutorial5)
-    - [回调时支持以配置key作为key（待发布）](https://github.com/knightliao/disconf/wiki/Tutorial2)
+    - 配置文件支持 XML 格式。使用者可以自定义XML处理函数来获取配置内容（先不支持）
+    - 支持非注解方式(XML)使用disconf（重点支持）
 - disconf-web:
-    - 支持角色系统【普通，管理员，只读管理员】(已支持)
-    - 当配置文件里面含有unicode时，支持显示成UTF8 (已支持)
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
+
+## 2.6.19  ##
+
+发布于：2015年1月22日
+    - [支持任意文件的配置托管](https://github.com/knightliao/disconf/wiki/Tutorial5)
+    - [回调时支持以配置key作为key](https://github.com/knightliao/disconf/wiki/Tutorial2)
+- disconf-web:
+    - 支持角色系统【普通，管理员，只读管理员】
+    - 当配置文件里面含有unicode时，支持显示成UTF8
 
 ## 2.6.18  ##
 
