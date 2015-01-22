@@ -16,6 +16,8 @@
 ## 2.6.19  ##
 
 发布于：2015年1月22日
+
+- disconf-client: 
     - [支持任意文件的配置托管](https://github.com/knightliao/disconf/wiki/Tutorial5)
     - [回调时支持以配置key作为key](https://github.com/knightliao/disconf/wiki/Tutorial2)
 - disconf-web:
