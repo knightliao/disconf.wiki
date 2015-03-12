@@ -346,6 +346,9 @@ Disconf启动需要此文件，文件示例是：
     # 环境
     env=rd
     
+    # debug
+    debug=true
+    
     # 忽略哪些分布式配置，用逗号分隔
     ignore=
     
