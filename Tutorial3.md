@@ -1,7 +1,7 @@
-Tutorial 3 分布式的配置项（最佳实践）
+Tutorial 3 注解式分布式的配置项（最佳实践）
 =======
 
-在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
+在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用注解式的分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
 
 那如果你的配置只是一个变量，不是配置文件，怎么办？还能实现分布式配置吗？
 
@@ -20,22 +20,17 @@ Disconf支持配置项(配置项是指 一个类的某个域变量)的分布式�
 
 ## 配置类里的配置项 ##
 
-### 准备 ###
-
-在 分布式配置服务器 disconf-web 上添加 discountRate 配置项值。
-
 ### 第一步：撰写 配置项类 ###
 
 这里假设有一个金融系数类，它有一个折扣率变量。
 
-    package com.baidu.disconf.demo.config;
-    
+    package com.example.disconf.demo.config;
     import org.springframework.beans.factory.annotation.Value;
     import org.springframework.stereotype.Service;
-    
     import com.baidu.disconf.client.common.annotations.DisconfFile;
     import com.baidu.disconf.client.common.annotations.DisconfFileItem;
     import com.baidu.disconf.client.common.annotations.DisconfItem;
+
     
     /**
      * 金融系数文件
@@ -79,7 +74,7 @@ Disconf支持配置项(配置项是指 一个类的某个域变量)的分布式�
 
 撰写一个Service类，它使用 第二步里的 discountRate 变量，完整的类是：
 
-    package com.baidu.disconf.demo.service;
+    package com.example.disconf.demo.service;
     
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
@@ -88,8 +83,8 @@ Disconf支持配置项(配置项是指 一个类的某个域变量)的分布式�
     import org.springframework.stereotype.Service;
     
     import com.baidu.disconf.client.common.annotations.DisconfItem;
-    import com.baidu.disconf.demo.config.Coefficients;
-    
+    import com.example.disconf.demo.config.Coefficients;
+ 
     /**
      * 金融宝服务，计算一天赚多少钱
      * 
@@ -128,7 +123,7 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 假设，当此配置项被更新时，Redis也需要重新被reload，那么，你可以这样来改写 SimpleRedisServiceUpdateCallback 类，完整的代码如下：
 
-    package com.baidu.disconf.demo.service;
+    package com.example.disconf.demo.service.callbacks;
     
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
@@ -137,8 +132,8 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
     
     import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
     import com.baidu.disconf.client.common.update.IDisconfUpdate;
-    import com.baidu.disconf.demo.config.Coefficients;
-    import com.baidu.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.config.Coefficients;
+    import com.example.disconf.demo.config.JedisConfig;
     
     /**
      * 更新Redis配置时的回调函数
@@ -200,15 +195,16 @@ calcMoney()会调用 coefficients.getDiscount() 获取折扣率 来计算 真正
 
 完整的类是： 
 
-    package com.baidu.disconf.demo.service;
+    package com.example.disconf.demo.service;
     
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
     import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.beans.factory.annotation.Value;
     import org.springframework.stereotype.Service;
     
     import com.baidu.disconf.client.common.annotations.DisconfItem;
-    import com.baidu.disconf.demo.config.Coefficients;
+    import com.example.disconf.demo.config.Coefficients;
     
     /**
      * 

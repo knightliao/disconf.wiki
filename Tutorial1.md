@@ -1,4 +1,4 @@
-Tutorial 1 分布式的配置文件（最佳实践）
+Tutorial 1 注解式分布式的配置文件（最佳实践）
 =======
 
 这里以 disconf-demo/disconf-standalone-demo 某个程序片段为例，详细介绍了一个 分布式配置文件 的简单示例程序。
@@ -8,13 +8,11 @@ Tutorial 1 分布式的配置文件（最佳实践）
 **本教程将以两个部分来进行**，
 
 - 第一部分讲解正常情况下（不使用Disconf）的写法，这是我们以前常做的事情 。
-- 第二部分，会在第一部分的基础上，添加Disconf的支持。从这一部分，大家就可以看到Disconf的简洁性和低侵入性。并且，大家也可以看到关闭和开启Disconf，原有程序（第一部分）都可以正确Work。
+- 第二部分，会在第一部分的基础上，添加Disconf的支持。从这一部分，大家就可以看到Disconf的简洁性和低侵入性。
+并且，大家也可以看到关闭和开启Disconf，原有程序（第一部分）都可以正确Work。
 
 # 第一部分：一个简单普通的Redis程序 #
 
-## 准备工作 ##
-
-在 分布式配置服务器 disconf-web 上添加 redis.properties 配置文件信息。
 
 ## 第一步：准备一个配置文件 redis.properties ##
 
@@ -29,7 +27,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
-    package com.baidu.disconf.demo.config;
+    package com.example.disconf.demo.config;
     
     import org.springframework.stereotype.Service;
     
@@ -93,7 +91,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
         </property>
     </bean>
 
-    <bean id="jedisConfig" class="com.baidu.disconf.demo.config.JedisConfig">
+    <bean id="jedisConfig" class="com.example.disconf.demo.config.JedisConfig">
         <property name="host" value="${redis.host}" />
         <property name="port" value="${redis.port}" />
     </bean>
@@ -102,7 +100,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 我们的初衷是使用Redis服务。因此，我们需要撰写一个连接Redis的Service类，它使用的是第二步里的配置文件类。完整类的实现代码如下：
 
-    package com.baidu.disconf.demo.service;
+    package com.example.disconf.demo.service;
     
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
@@ -113,8 +111,8 @@ Tutorial 1 分布式的配置文件（最佳实践）
     
     import redis.clients.jedis.Jedis;
     
-    import com.baidu.disconf.demo.config.JedisConfig;
-    import com.baidu.disconf.demo.utils.JedisUtil;
+    import com.example.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.utils.JedisUtil;
     
     /**
      * 一个简单的Redis服务
@@ -182,15 +180,14 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 使用起来非常简单, 示例如下：
 
-    package com.baidu.disconf.demo.task;
+    package com.example.disconf.demo.task;
     
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
     import org.springframework.beans.factory.annotation.Autowired;
     import org.springframework.stereotype.Service;
-    
-    import com.baidu.disconf.demo.config.JedisConfig;
-    import com.baidu.disconf.demo.service.SimpleRedisService;
+    import com.example.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.service.SimpleRedisService;
     
     /**
      * 演示分布式配置文件、分布式配置的更新Demo
@@ -245,22 +242,39 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 在applicationContext.xml里添加Bean定义：
 
+    <!-- 使用disconf必须添加以下配置 -->
     <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-        destroy-method="destory">
-        <property name="scanPackage" value="com.baidu.disconf.demo" />
+          destroy-method="destory">
+        <property name="scanPackage" value="com.example.disconf.demo"/>
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-        init-method="init" destroy-method="destory">
+          init-method="init" destroy-method="destory">
     </bean>
 
-其中这里，我们定义 属性“scanPackage” 的值是 com.baidu.disconf.demo。这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
+其中这里，我们定义 属性“scanPackage” 的值是 com.example.disconf.demo。
+这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
 
-## 第二步：修改JedisConfig支持分布式配置 ##
+## 第二步 项目准备
+
+###修改扫描类
+
+你的项目的扫描类是com.example，为了支持disconf，因此，必须添加扫描类 com.baidu ，如：
+
+    <context:component-scan base-package="com.baidu,com.example"/>
+
+###支持 cglib aop
+
+使你的项目支持 cglib的aop
+
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+## 第三步：修改JedisConfig支持分布式配置 ##
 
 我们撰写一个类JedisConfig，它与 redis.properties 相对应。整个类的完整代码如下：
 
-    package com.baidu.disconf.demo.config;
+    package com.example.disconf.demo.config;
     
+    import org.springframework.context.annotation.Scope;
     import org.springframework.stereotype.Service;
     
     import com.baidu.disconf.client.common.annotations.DisconfFile;
@@ -268,11 +282,12 @@ Tutorial 1 分布式的配置文件（最佳实践）
     
     /**
      * Redis配置文件
-     * 
+     *
      * @author liaoqiqi
      * @version 2014-6-17
      */
     @Service
+    @Scope("singleton")
     @DisconfFile(filename = "redis.properties")
     public class JedisConfig {
     
@@ -284,7 +299,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
     
         /**
          * 地址, 分布式文件配置
-         * 
+         *
          * @return
          */
         @DisconfFileItem(name = "redis.host", associateField = "host")
@@ -298,7 +313,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
     
         /**
          * 端口, 分布式文件配置
-         * 
+         *
          * @return
          */
         @DisconfFileItem(name = "redis.port", associateField = "port")
@@ -322,7 +337,7 @@ Tutorial 1 分布式的配置文件（最佳实践）
 
 Eclipse自动生成的get方法，可能与Java的规范不同。这会导致很多问题。因此，建议加上 associateField 标记。
 
-## 第三步：添加 disconf.properties ##
+## 第四步：添加 disconf.properties ##
 
 **准备disconf.properties文件：**
 
@@ -361,7 +376,7 @@ Disconf启动需要此文件，文件示例是：
 
 注意：如果使用Disconf，则本地的配置文件`redis.properties`可以删除掉（也可以不删除掉，建议删除掉）。如果不使用Disconf，则需要此配置文件。
 
-## 第四步：在`disconf-web`上上传配置文件（`redis.properties`） ##
+## 第五步：在`disconf-web`上上传配置文件（`redis.properties`） ##
 
 当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。那如何让disconf知道你的配置呢？答案是需要在disconf-web上传配置文件哦。
 
@@ -373,9 +388,9 @@ Disconf启动需要此文件，文件示例是：
 
 ![http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg](http://ww1.sinaimg.cn/mw1024/60c9620fjw1em9mkivysij20q20fk0tm.jpg)
 
-## 第五步：在`disconf-web`上查看 ##
+## 第六步：在`disconf-web`上查看 ##
 
-你在第四步上传了配置文件 redis.properties ，那么 ，当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。
+你在第五步上传了配置文件 redis.properties ，那么 ，当你的程序启动时，disconf就会帮忙你的程序去获取配置文件。
 
 可以看到已经有一个实例在使用redis.properties了。
 
@@ -388,6 +403,8 @@ Disconf启动需要此文件，文件示例是：
 ## 完结 ##
 
 至此，分布式配置文件的撰写就已经写完了。
+
+### 使用方便
 
 大家可以看到，第一次使用时，需要
 
@@ -403,13 +420,15 @@ Disconf启动需要此文件，文件示例是：
 
 就可以支持分布式配置了。
 
+### 强兼容性
+
 并且，如果将 `disconf.properties` 中的 `enable.remote.conf` 设置为 `false`
 
 那么，分布式配置就会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确认你本地留有相应的配置文件。）
 
-并且，如果 disconf-web无法正常服务（`conf_server_host=10.46.152.32:8081`），分布式配置也会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确认你本地留有相应的配置文件）
+并且，如果 disconf-web无法正常服务（`conf_server_host=127.0.0.1:8080`），分布式配置也会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确认你本地留有相应的配置文件）
 
-也就是说，Disconf是低侵入性的
+也就是说，Disconf是具有兼容性的
 
 - 当开启Disconf时，
     - 如果Disconf正常运行，则正常使用分布式配置。

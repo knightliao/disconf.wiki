@@ -1,44 +1,44 @@
-Tutorial 4 分布式静态配置文件和静态配置项（最佳实践）
+Tutorial 4 注解式分布式静态配置文件和静态配置项（最佳实践）
 =======
 
 ## 配置类 ##
 
 ### 定义 ###
 
-	package com.baidu.disconf.demo.config;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfFile;
-	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
-	
-	/**
-	 * 静态 配置文件 示例
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@DisconfFile(filename = "static.properties")
-	public class StaticConfig {
-	
-	    private static int staticVar;
-	
-	    @DisconfFileItem(name = "staticVar", associateField = "staticVar")
-	    public static int getStaticVar() {
-	        return staticVar;
-	    }
-	
-	    public static void setStaticVar(int staticVar) {
-	        StaticConfig.staticVar = staticVar;
-	    }
-	
-	}
+    package com.example.disconf.demo.config;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfFile;
+    import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+    
+    /**
+     * 静态 配置文件 示例
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @DisconfFile(filename = "static.properties")
+    public class StaticConfig {
+    
+        private static int staticVar;
+    
+        @DisconfFileItem(name = "staticVar", associateField = "staticVar")
+        public static int getStaticVar() {
+            return staticVar;
+        }
+    
+        public static void setStaticVar(int staticVar) {
+            StaticConfig.staticVar = staticVar;
+        }
+    
+    }
 
 ### 使用 ###
      
-	package com.baidu.disconf.demo.service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	import com.baidu.disconf.demo.config.StaticConfig;
-	
+    package com.example.disconf.demo.service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    import com.example.disconf.demo.config.StaticConfig;
+    
 	/**
 	 * 使用静态配置文件的示例<br/>
 	 * Plus <br/>
@@ -59,15 +59,6 @@ Tutorial 4 分布式静态配置文件和静态配置项（最佳实践）
 	
 	        return StaticConfig.getStaticVar();
 	    }
-	
-	    @DisconfItem(key = "staticItem")
-	    public static int getStaticItem() {
-	        return staticItem;
-	    }
-	
-	    public static void setStaticItem(int staticItem) {
-	        SimpleStaticService.staticItem = staticItem;
-	    }
 	}
 
 和
@@ -79,11 +70,11 @@ Tutorial 4 分布式静态配置文件和静态配置项（最佳实践）
 
 ###定义####
 
-	package com.baidu.disconf.demo.service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	import com.baidu.disconf.demo.config.StaticConfig;
-	
+    package com.example.disconf.demo.service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    import com.example.disconf.demo.config.StaticConfig;
+
 	/**
 	 * 使用静态配置文件的示例<br/>
 	 * Plus <br/>

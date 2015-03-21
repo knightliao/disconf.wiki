@@ -1,9 +1,9 @@
-Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实践）
+Tutorial 2 注解式分布式的配置文件高级篇: 配置更新的通知（最佳实践）
 =======
 
 在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
 
-也许有一天，我们需要更新Redis的Host和Port配置数据。这种情况下，你有三种选择：
+也许有一天，我们需要更新Redis的Host和Port配置数据。由于 redis是根据配置生成的实例，因此，这种情况下，你有三种选择：
 
 1. 不使用Disconf（[Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里第一部分的使用方法）。那么你需要 更改线上机器的配置文件 redis.properties，重启服务就可以了。
 2. 使用Disconf, 采用 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里第二部分的使用的方案。那么你需要 更改 分布式服务器 disconf-web 上的 redis.properties 文件。 然后重启服务就可以了。和第一种方法的区别在于，不需要更改线上机器的配置文件。
@@ -37,134 +37,131 @@ Tutorial 2 分布式的配置文件高级篇: 配置更新的通知（最佳实�
 
 整个类的完整代码如下：
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.DisposableBean;
-	import org.springframework.beans.factory.InitializingBean;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.context.annotation.Scope;
-	import org.springframework.stereotype.Service;
-	
-	import redis.clients.jedis.Jedis;
-	
-	import com.baidu.disconf.demo.config.JedisConfig;
-	import com.baidu.disconf.demo.utils.JedisUtil;
-	
-	/**
-	 * 一个简单的Redis服务
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@Scope("singleton")
-	public class SimpleRedisService implements InitializingBean, DisposableBean {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(SimpleRedisService.class);
-	
-	    // jedis 实例
-	    private Jedis jedis = null;
-	
-	    /**
-	     * 分布式配置
-	     */
-	    @Autowired
-	    private JedisConfig jedisConfig;
-	
-	    /**
-	     * 关闭
-	     */
-	    public void destroy() throws Exception {
-	
-	        if (jedis != null) {
-	            jedis.disconnect();
-	        }
-	    }
-	
-	    /**
-	     * 进行连接
-	     */
-	    public void afterPropertiesSet() throws Exception {
-	
-	        jedis = JedisUtil.createJedis(jedisConfig.getHost(),
-	                jedisConfig.getPort());
-	    }
-	
-	    /**
-	     * 获取一个值
-	     * 
-	     * @param key
-	     * @return
-	     */
-	    public String getKey(String key) {
-	        if (jedis != null) {
-	            return jedis.get(key);
-	        }
-	
-	        return null;
-	    }
-	
-	    /**
-	     * 更改Jedis
-	     */
-	    public void changeJedis() {
-	
-	        LOGGER.info("start to change jedis hosts to: " + jedisConfig.getHost()
-	                + " : " + jedisConfig.getPort());
-	
-	        jedis = JedisUtil.createJedis(jedisConfig.getHost(),
-	                jedisConfig.getPort());
-	
-	        LOGGER.info("change ok.");
-	    }
-	}
+    package com.example.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.DisposableBean;
+    import org.springframework.beans.factory.InitializingBean;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.context.annotation.Scope;
+    import org.springframework.stereotype.Service;
+    
+    import com.example.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.utils.JedisUtil;
+    
+    import redis.clients.jedis.Jedis;
+    
+    /**
+     * 一个简单的Redis服务
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    public class SimpleRedisService implements InitializingBean, DisposableBean {
+    
+        protected static final Logger LOGGER = LoggerFactory.getLogger(SimpleRedisService.class);
+    
+        // jedis 实例
+        private Jedis jedis = null;
+    
+        /**
+         * 分布式配置
+         */
+        @Autowired
+        private JedisConfig jedisConfig;
+    
+        /**
+         * 关闭
+         */
+        public void destroy() throws Exception {
+    
+            if (jedis != null) {
+                jedis.disconnect();
+            }
+        }
+    
+        /**
+         * 进行连接
+         */
+        public void afterPropertiesSet() throws Exception {
+    
+            jedis = JedisUtil.createJedis(jedisConfig.getHost(), jedisConfig.getPort());
+        }
+    
+        /**
+         * 获取一个值
+         *
+         * @param key
+         *
+         * @return
+         */
+        public String getKey(String key) {
+            if (jedis != null) {
+                return jedis.get(key);
+            }
+    
+            return null;
+        }
+    
+        /**
+         * 更改Jedis
+         */
+        public void changeJedis() {
+    
+            LOGGER.info("start to change jedis hosts to: " + jedisConfig.getHost() + " : " + jedisConfig.getPort());
+    
+            jedis = JedisUtil.createJedis(jedisConfig.getHost(), jedisConfig.getPort());
+    
+            LOGGER.info("change ok.");
+        }
+    }
 
 ## 第二步： 撰写配置更新回调类 ##
 
 当配置更新时，应用程序要得到通知。因此我们要写一个回调类来响应此“通知”。完整的类如下：
 
-	package com.baidu.disconf.demo.service;
-
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.update.IDisconfUpdate;
-	import com.baidu.disconf.demo.config.Coefficients;
-	import com.baidu.disconf.demo.config.JedisConfig;
-	
-	/**
-	 * 更新Redis配置时的回调函数
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@Scope("singleton")
-	@DisconfUpdateService(classes = { JedisConfig.class }) // 这里或者写成 @DisconfUpdateService(confFileKeys = { "redis.properties" })
-	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(SimpleRedisServiceUpdateCallback.class);
-	
-	    @Autowired
-	    private SimpleRedisService simpleRedisService;
-	
-	    /**
-	     * 
-	     */
-	    public void reload() throws Exception {
-	
-	        simpleRedisService.changeJedis();
-	    }
-	
-	}
-
+    package com.example.disconf.demo.service.callbacks;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.context.annotation.Scope;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+    import com.baidu.disconf.client.common.update.IDisconfUpdate;
+    import com.example.disconf.demo.config.Coefficients;
+    import com.example.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.service.SimpleRedisService;
+    
+    /**
+     * 更新Redis配置时的回调函数
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    @DisconfUpdateService(classes = {JedisConfig.class}, itemKeys = {Coefficients.key})
+    public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
+    
+        protected static final Logger LOGGER = LoggerFactory.getLogger(SimpleRedisServiceUpdateCallback.class);
+    
+        @Autowired
+        private SimpleRedisService simpleRedisService;
+    
+        /**
+         *
+         */
+        public void reload() throws Exception {
+    
+            simpleRedisService.changeJedis();
+        }
+    
+    }
 
 **具体步骤是：**
 
