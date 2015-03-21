@@ -59,6 +59,41 @@ TutorialSummary 分布式配置系统功能概述
 
 [https://github.com/knightliao/disconf/wiki/Tutorial2](https://github.com/knightliao/disconf/wiki/Tutorial2)
 
+## 支持基于XML的配置文件托管 ##
+
+除了支持基于注解式的配置文件，我们还支持 基于XML无代码侵入式的：
+
+（properties文件更新时数据自动同步，非properties文件需要写回调来支持数据自动同步）
+
+    <bean id="configproperties"
+          class="com.baidu.disconf.client.addons.properties.ReloadablePropertiesFactoryBean">
+        <property name="locations">
+            <list>
+                <value>classpath:/autoconfig.properties</value>
+                <value>classpath:/autoconfig2.properties</value>
+                <value>classpath:/myserver_slave.properties</value>
+                <value>classpath:/testJson.json</value>
+                <value>classpath:/testXml2.xml</value>
+                <value>myserver.properties</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="propertyConfigurer"
+          class="com.baidu.disconf.client.addons.properties.ReloadingPropertyPlaceholderConfigurer">
+        <property name="propertiesArray">
+            <list>
+                <ref bean="configproperties"/>
+            </list>
+        </property>
+    </bean>
+    
+    <bean id="autoService" class="com.example.disconf.demo.service.AutoService">
+        <property name="auto" value="#{auto=100}"/>
+    </bean>
+
+[https://github.com/knightliao/disconf/wiki/Tutorial8](https://github.com/knightliao/disconf/wiki/Tutorial8)
+
 ## 支持配置项 ##
 
 变量亦支持分布式配置哦
@@ -88,7 +123,7 @@ TutorialSummary 分布式配置系统功能概述
 
 [https://github.com/knightliao/disconf/wiki/Tutorial4](https://github.com/knightliao/disconf/wiki/Tutorial4)
 
-## 支持非注解简单托管配置文件 ##
+## 支持非注解简单托管配置文件(已废弃，不推荐) ##
 
 如果你的配置文件只是希望集中式管理+更新动态更新，**并不想注入到代码里**，可以选择此功能。
 

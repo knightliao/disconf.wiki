@@ -96,6 +96,8 @@ Tutorial 8 基于XML的分布式配置文件管理
         <property name="auto2" value="#{auto2=100}"/>
     </bean>
     
+注意，这里变量的结构是使用 `#{}` 格式
+    
 ## 完结
 
 当在disconf-web中对 4个properties文件中的任何一个文件更新时，所有 使用这些配置文件的java bean都将自动重新注入。无需重启程序。
