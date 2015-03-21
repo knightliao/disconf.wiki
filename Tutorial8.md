@@ -1,0 +1,108 @@
+Tutorial 8 基于XML的分布式配置文件管理 
+=======
+
+在 [Tutorial1](https://github.com/knightliao/disconf/wiki/Tutorial1) [Tutorial2](https://github.com/knightliao/disconf/wiki/Tutorial2) [Tutorial3](https://github.com/knightliao/disconf/wiki/Tutorial3) [Tutorial4](https://github.com/knightliao/disconf/wiki/Tutorial4)  里 讲到使用 注解式的分布式配置，它的特点是 
+
+- 优点：
+    - 支持.properties配置文件
+    - 支持配置项
+    - 通过撰写配置类，代码结构清晰
+    - 配置更新时，自动注入
+    - 支持并发时配置更新统一生效
+    - 无额外的XML配置
+    - 代码风格 简单易懂
+- 缺点：
+    - 需要撰写配置类，代码侵入
+
+在 [Tutorial5](https://github.com/knightliao/disconf/wiki/Tutorial5) 里讲解了非注解式的分布式配置文件动态管理。它的特点是
+
+- 优点：
+    - 支持任意类型的配置文件
+    - 无代码侵入
+- 缺点：
+    - 需要在xml定义 java bean
+    - 配置更新时无法自动注入java bean里。你可以写回调函数来支持自动注入。
+    
+在本教程里，将讲解一种基于XML的分布式配置文件管理，它是[Tutorial5](https://github.com/knightliao/disconf/wiki/Tutorial5)方式的一种增强，它的特点是：
+
+- 优点：
+    - 支持任意类型的配置文件
+    - 对于.properties配置文件，配置更新时，自动注入
+    - 无代码侵入
+    - 适合于旧项目的迁移
+- 缺点：
+    - 需要在xml定义 java bean
+    - 非.properties配置更新时无法自动注入java bean里，你可以写回调函数来支持自动注入。
+    
+在这里将以 disconf-standalone-demo中的 demo为例，讲解如何实现 无代码侵入的分布式配置
+
+## 第一步：上传配置文件
+
+上传 autoconfig.properties 至 disconf-web里
+
+## 第二步：修改配置文件
+
+添加 基本的 disconf支持
+
+    <context:component-scan base-package="com.baidu,com.example"/>
+
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+    <!-- 使用disconf必须添加以下配置 -->
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+          destroy-method="destory">
+        <property name="scanPackage" value="com.example.disconf.demo"/>
+    </bean>
+    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
+          init-method="init" destroy-method="destory">
+    </bean>
+
+特别的，添加 需要进行托管的 配置文件：
+
+    <!-- 使用托管方式的disconf配置(无代码侵入, 配置更改会自动reload)-->
+    <bean id="configproperties"
+          class="com.baidu.disconf.client.addons.properties.ReloadablePropertiesFactoryBean">
+        <property name="locations">
+            <list>
+                <value>classpath:/autoconfig.properties</value>
+                <value>classpath:/autoconfig2.properties</value>
+                <value>classpath:/myserver_slave.properties</value>
+                <value>classpath:/testJson.json</value>
+                <value>classpath:/testXml2.xml</value>
+                <value>myserver.properties</value>
+            </list>
+        </property>
+    </bean>
+    
+    <bean id="propertyConfigurer"
+          class="com.baidu.disconf.client.addons.properties.ReloadingPropertyPlaceholderConfigurer">
+        <property name="propertiesArray">
+            <list>
+                <ref bean="configproperties"/>
+            </list>
+        </property>
+    </bean>
+
+在这里，添加了 6个配置文件，其中有4个.properties， 2个非properties文件
+
+## 添加需要配置的java bean
+
+
+    <bean id="autoService" class="com.example.disconf.demo.service.AutoService">
+        <property name="auto" value="#{auto=100}"/>
+    </bean>
+
+    <bean id="autoService2" class="com.example.disconf.demo.service.AutoService2">
+        <property name="auto2" value="#{auto2=100}"/>
+    </bean>
+    
+## 完结
+
+当在disconf-web中对 4个properties文件中的任何一个文件更新时，所有 使用这些配置文件的java bean都将自动重新注入。无需重启程序。
+
+非properties文件，则需要重启程序才可以支持。当然你可以写回调函数来支持自动注入。
+
+
+
+
+
