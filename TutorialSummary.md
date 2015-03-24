@@ -63,9 +63,9 @@ TutorialSummary 分布式配置系统功能概述
 
 除了支持基于注解式的配置文件，我们还支持 基于XML无代码侵入式的：
 
-（properties文件更新时数据自动同步，非properties文件需要写回调来支持数据自动同步）
+（properties文件更新时数据自动同步reload，非properties文件需要写回调来支持数据自动同步）
 
-    <bean id="configproperties"
+    <bean id="configproperties_disconf"
           class="com.baidu.disconf.client.addons.properties.ReloadablePropertiesFactoryBean">
         <property name="locations">
             <list>
@@ -83,7 +83,7 @@ TutorialSummary 分布式配置系统功能概述
           class="com.baidu.disconf.client.addons.properties.ReloadingPropertyPlaceholderConfigurer">
         <property name="propertiesArray">
             <list>
-                <ref bean="configproperties"/>
+                <ref bean="configproperties_disconf"/>
             </list>
         </property>
     </bean>
@@ -123,7 +123,7 @@ TutorialSummary 分布式配置系统功能概述
 
 [https://github.com/knightliao/disconf/wiki/Tutorial4](https://github.com/knightliao/disconf/wiki/Tutorial4)
 
-## 支持非注解简单托管配置文件(已废弃，不推荐) ##
+## 支持非注解简单托管配置文件 ##
 
 如果你的配置文件只是希望集中式管理+更新动态更新，**并不想注入到代码里**，可以选择此功能。
 

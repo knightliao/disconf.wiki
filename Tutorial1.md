@@ -238,6 +238,30 @@ Tutorial 1 注解式分布式的配置文件（最佳实践）
 
 # 第二部分：支持分布式配置（disconf）的简单Redis程序 #
 
+## 准备##
+
+注意：本部分是在上一部分的基础上进行修改。
+
+因此，在applicationContext.xml 也需要有以下代码：
+
+    <bean id="propertyConfigurerForProject1"
+        class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="order" value="1" />
+        <property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE" />
+        <property name="ignoreResourceNotFound" value="true" />
+        <property name="ignoreUnresolvablePlaceholders" value="true" />
+        <property name="locations">
+            <list>
+                <value>classpath*:/redis.properties</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="jedisConfig" class="com.example.disconf.demo.config.JedisConfig">
+        <property name="host" value="${redis.host}" />
+        <property name="port" value="${redis.port}" />
+    </bean>
+
 ## 第一步：添加Disconf的支持 ##
 
 在applicationContext.xml里添加Bean定义：

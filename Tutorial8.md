@@ -27,7 +27,7 @@ Tutorial 8 基于XML的分布式配置文件管理
 
 - 优点：
     - 支持任意类型的配置文件
-    - 对于.properties配置文件，配置更新时，自动注入
+    - 对于.properties配置文件，配置更新时，自动注入reload
     - 无代码侵入
     - 适合于旧项目的迁移
 - 缺点：
@@ -60,7 +60,7 @@ Tutorial 8 基于XML的分布式配置文件管理
 特别的，添加 需要进行托管的 配置文件：
 
     <!-- 使用托管方式的disconf配置(无代码侵入, 配置更改会自动reload)-->
-    <bean id="configproperties"
+    <bean id="configproperties_disconf"
           class="com.baidu.disconf.client.addons.properties.ReloadablePropertiesFactoryBean">
         <property name="locations">
             <list>
@@ -78,7 +78,7 @@ Tutorial 8 基于XML的分布式配置文件管理
           class="com.baidu.disconf.client.addons.properties.ReloadingPropertyPlaceholderConfigurer">
         <property name="propertiesArray">
             <list>
-                <ref bean="configproperties"/>
+                <ref bean="configproperties_disconf"/>
             </list>
         </property>
     </bean>
@@ -89,22 +89,20 @@ Tutorial 8 基于XML的分布式配置文件管理
 
 
     <bean id="autoService" class="com.example.disconf.demo.service.AutoService">
-        <property name="auto" value="#{auto=100}"/>
+        <property name="auto" value="${auto=100}"/>
     </bean>
 
     <bean id="autoService2" class="com.example.disconf.demo.service.AutoService2">
-        <property name="auto2" value="#{auto2=100}"/>
+        <property name="auto2" value="${auto2=100}"/>
     </bean>
     
-注意，这里变量的结构是使用 `#{}` 格式
+java bean 与 传统的 spring 写法没有任何区别
     
 ## 完结
 
 当在disconf-web中对 4个properties文件中的任何一个文件更新时，所有 使用这些配置文件的java bean都将自动重新注入。无需重启程序。
 
 非properties文件，则需要重启程序才可以支持。当然你可以写回调函数来支持自动注入。
-
-
 
 
 
