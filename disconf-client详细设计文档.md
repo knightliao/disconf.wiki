@@ -1,24 +1,25 @@
 Disconf-client详细设计文档
 =======
 
-本文档主要阐述了版本 Disconf-Client 的设计。
+本文档主要阐述了版本 Disconf-Client 的设计。、
 
 ## 程序运行流程图 ##
 
 ### 版本2.0的设计 ###
 
-![](http://ww1.sinaimg.cn/bmiddle/60c9620fgw1ehirpv9hp6j20s20lgmzt.jpg)
+![](http://ww3.sinaimg.cn/bmiddle/60c9620fjw1eqi7tnuic8j20l50g7acs.jpg)
 
-[点击查看大图 ](http://ww1.sinaimg.cn/mw1024/60c9620fgw1ehirpv9hp6j20s20lgmzt.jpg)
+[点击查看大图 ](http://ww3.sinaimg.cn/mw1024/60c9620fjw1eqi7tnuic8j20l50g7acs.jpg)
 
 **运行流程详细介绍：**
 
 - **启动事件A**：A1-A5是按顺序的事件。
 	- A1：扫描静态注解类数据，并注入到配置仓库里。
-	- A2：根据仓库里的配置文件、配置项，去 disconf-web 平台里下载配置数据。
+	- A2：根据仓库里的配置文件、配置项，到 disconf-web 平台里下载配置数据。
 	- A3：将下载得到的配置数据值注入到仓库里。
 	- A4：根据仓库里的配置文件、配置项，去ZK上监控结点。
-	- A5：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
+	- A5：根据XML配置定义，到 disconf-web 平台里下载配置文件，放在仓库里，并监控ZK结点。
+	- A6：A1-A5均是处理静态类数据。A6是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
 - **更新配置事件B**：B1-B6是按顺序的事件。
 	- B1：管理员在 Disconf-web 平台上更新配置。
 	- B2：Disconf-web 平台发送配置更新消息给ZK指定的结点。
@@ -29,9 +30,9 @@ Disconf-client详细设计文档
 
 ### 完全版的设计 ###
 
-![](http://ww3.sinaimg.cn/bmiddle/60c9620fgw1ehisahqqfrj20s20ml41l.jpg)
+![](http://ww3.sinaimg.cn/bmiddle/60c9620fjw1eqi86u36xuj20l50h2tby.jpg)
 
-[点击查看大图 ](http://ww3.sinaimg.cn/mw1024/60c9620fgw1ehisahqqfrj20s20ml41l.jpg)
+[点击查看大图 ](http://ww3.sinaimg.cn/mw1024/60c9620fjw1eqi86u36xuj20l50h2tby.jpg)
 
 **运行流程详细介绍：**
 
@@ -39,12 +40,12 @@ Disconf-client详细设计文档
 
 - **启动事件A**：A1-A7是按顺序的事件。
 	- A1：从 disconf-web 平台 获取主备机数量。
-	- A2：进行主备机竞争。
 	- A3：扫描静态注解类数据，并注入到配置仓库里。
-	- A4：根据仓库里的配置文件、配置项，去 disconf-web 平台里下载配置数据。
+	- A4+A2：根据仓库里的配置文件、配置项，去 disconf-web 平台里下载配置数据。这里会有主备竞争
 	- A5：将下载得到的配置数据值注入到仓库里。
 	- A6：根据仓库里的配置文件、配置项，去ZK上监控结点。
-	- A7：A1-A4均是处理静态类数据。A5是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
+    - A7+A2：根据XML配置定义，到 disconf-web 平台里下载配置文件，放在仓库里，并监控ZK结点。这里会有主备竞争。
+	- A8：A1-A6均是处理静态类数据。A7是处理动态类数据，包括：实例化配置的回调函数类；将配置的值注入到配置实体里。
 - **更新配置事件B**：B1-B6是按顺序的事件。
 	- B1：管理员在 Disconf-web 平台上更新配置。
 	- B2：Disconf-web 平台发送配置更新消息给ZK指定的结点。
@@ -71,10 +72,10 @@ Disconf-client详细设计文档
 
 - scan 配置扫描模块
 - core 配置核心处理模块
-	- fetch 配置抓取模块
-		- restful Web抓取模块
-	- watch 配置监控模块
-	- store 配置仓库模块
+- fetch 配置抓取模块
+- watch 配置监控模块
+- store 配置仓库模块
+- addons 配置reload模块
 
 **各个模块均采用以下设计模式来进设计：**
 
@@ -139,67 +140,70 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 由于目前版本只支持 Spring编程方式，因此，以下均只阐述Spring编程下的实现方式。
 
-### 分布式配置文件的实现 ###
+### 注解式实现 ###
+
+#### 分布式配置文件的实现 ####
 
 **定义分布式配置文件类**
 
 对于配置文件，我们必须实现一个Java类来表示此 分布式配置文件。如：
 
-	package com.baidu.disconf.demo.config;
-	
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfFile;
-	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
-	
-	/**
-	 * Redis配置文件
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@DisconfFile(filename = "redis.properties")
-	public class JedisConfig {
-	
-	    // 代表连接地址
-	    private String host;
-	
-	    // 代表连接port
-	    private int port;
-	
-	    /**
-	     * 地址, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "redis.host", associateField = "host")
-	    public String getHost() {
-	        return host;
-	    }
-	
-	    public void setHost(String host) {
-	        this.host = host;
-	    }
-	
-	    /**
-	     * 端口, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "redis.port", associateField = "port")
-	    public int getPort() {
-	        return port;
-	    }
-	
-	    public void setPort(int port) {
-	        this.port = port;
-	    }
-	}
+    package com.example.disconf.demo.config;
+    
+    import org.springframework.context.annotation.Scope;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfFile;
+    import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+    
+    /**
+     * Redis配置文件
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    @DisconfFile(filename = "redis.properties")
+    public class JedisConfig {
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "redis.host", associateField = "host")
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "redis.port", associateField = "port")
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    }
 
-对于此Java类，它必须是Spring托管的。
 
-注意，此配置文件redis.properties最好放在Classpath目录下（最佳实践），这样当远程配置下载不到时，本地配置也能自动生效。
+对于此Java类，它必须是Spring托管的。此配置文件是redis.properties。
 
 此配置类必须标注为 @DisconfFile，标识它是一个分布式配置文件。且必须指定文件名。
 
@@ -219,43 +223,45 @@ DisconfMgrBean的扫描主要是静态数据的初始化，并未涉及到动态
 
 一个配置更新回调函数通常是这样撰写的：
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
-	import com.baidu.disconf.client.common.update.IDisconfUpdate;
-	import com.baidu.disconf.demo.config.Coefficients;
-	import com.baidu.disconf.demo.config.JedisConfig;
-	
-	/**
-	 * 更新Redis配置时的回调函数
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-6-17
-	 */
-	@Service
-	@DisconfUpdateService(classes = { JedisConfig.class }, itemKeys = { Coefficients.key })
-	public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(SimpleRedisServiceUpdateCallback.class);
-	
-	    @Autowired
-	    private SimpleRedisService simpleRedisService;
-	
-	    /**
-	     * 
-	     */
-	    public void reload() throws Exception {
-	
-	        simpleRedisService.changeJedis();
-	    }
-	
-	}
+    package com.example.disconf.demo.service.callbacks;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.context.annotation.Scope;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfUpdateService;
+    import com.baidu.disconf.client.common.update.IDisconfUpdate;
+    import com.example.disconf.demo.config.Coefficients;
+    import com.example.disconf.demo.config.JedisConfig;
+    import com.example.disconf.demo.service.SimpleRedisService;
+    
+    /**
+     * 更新Redis配置时的回调函数
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    @DisconfUpdateService(classes = {JedisConfig.class}, itemKeys = {Coefficients.key})
+    public class SimpleRedisServiceUpdateCallback implements IDisconfUpdate {
+    
+        protected static final Logger LOGGER = LoggerFactory.getLogger(SimpleRedisServiceUpdateCallback.class);
+    
+        @Autowired
+        private SimpleRedisService simpleRedisService;
+    
+        /**
+         *
+         */
+        public void reload() throws Exception {
+    
+            simpleRedisService.changeJedis();
+        }
+    
+    }
 
 此类必须实现接口IDisconfUpdate，它可以不必是Java托管的。如果是SpringBean，则disconf-client会从Spring容器里获取此Bean。如果它不是SpringBean，disconf-client就会new一个实例出来。
 
@@ -277,152 +283,148 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 通过这种方式，我们可以实现统一的、集中式的在配置仓库里去获取配置文件数据。这是一种简洁的实现方式。
 
-### 分布式配置项的实现 ###
+#### 分布式配置项的实现 ####
 
 配置项相对于配置文件，比较灵活。我们可以在任何SpringBean里添加配置项。
 
 如以下是在一个配置文件类里添加配置项：
 
-	package com.baidu.disconf.demo.config;
-	
-	import org.springframework.beans.factory.annotation.Value;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfFile;
-	import com.baidu.disconf.client.common.annotations.DisconfFileItem;
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	
-	/**
-	 * 金融系数文件
-	 * 
-	 **/
-	@Service
-	@DisconfFile(filename = "coefficients.properties")
-	public class Coefficients {
-	
-	    public static final String key = "discountRate";
-	
-	    @Value(value = "2.0d")
-	    private Double discount;
-	
-	    private double baiFaCoe;
-	
-	    private double yuErBaoCoe;
-	
-	    /**
-	     * 阿里余额宝的系数, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "coe.baiFaCoe")
-	    public double getBaiFaCoe() {
-	        return baiFaCoe;
-	    }
-	
-	    public void setBaiFaCoe(double baiFaCoe) {
-	        this.baiFaCoe = baiFaCoe;
-	    }
-	
-	    /**
-	     * 百度百发的系数, 分布式文件配置
-	     * 
-	     * @return
-	     */
-	    @DisconfFileItem(name = "coe.yuErBaoCoe")
-	    public double getYuErBaoCoe() {
-	        return yuErBaoCoe;
-	    }
-	
-	    public void setYuErBaoCoe(double yuErBaoCoe) {
-	        this.yuErBaoCoe = yuErBaoCoe;
-	    }
-	
-	    /**
-	     * 折扣率，分布式配置
-	     * 
-	     * @return
-	     */
-	    @DisconfItem(key = key)
-	    public Double getDiscount() {
-	        return discount;
-	    }
-	
-	    public void setDiscount(Double discount) {
-	        this.discount = discount;
-	    }
-	}
+    package com.example.disconf.demo.config;
+    
+    import org.springframework.beans.factory.annotation.Value;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfFile;
+    import com.baidu.disconf.client.common.annotations.DisconfFileItem;
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    
+    /**
+     * 金融系数文件
+     */
+    @Service
+    @DisconfFile(filename = "coefficients.properties")
+    public class Coefficients {
+    
+        public static final String key = "discountRate";
+    
+        @Value(value = "2.0d")
+        private Double discount;
+    
+        private double baiFaCoe;
+    
+        private double yuErBaoCoe;
+    
+        /**
+         * 阿里余额宝的系数, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "coe.baiFaCoe")
+        public double getBaiFaCoe() {
+            return baiFaCoe;
+        }
+    
+        public void setBaiFaCoe(double baiFaCoe) {
+            this.baiFaCoe = baiFaCoe;
+        }
+    
+        /**
+         * 百发的系数, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "coe.yuErBaoCoe")
+        public double getYuErBaoCoe() {
+            return yuErBaoCoe;
+        }
+    
+        public void setYuErBaoCoe(double yuErBaoCoe) {
+            this.yuErBaoCoe = yuErBaoCoe;
+        }
+    
+        /**
+         * 折扣率，分布式配置
+         *
+         * @return
+         */
+        @DisconfItem(key = key)
+        public Double getDiscount() {
+            return discount;
+        }
+    
+        public void setDiscount(Double discount) {
+            this.discount = discount;
+        }
+    }
 
 或者，我们也可以在一个Service类里添加配置项：
 
-	package com.baidu.disconf.demo.service;
-	
-	import org.slf4j.Logger;
-	import org.slf4j.LoggerFactory;
-	import org.springframework.beans.factory.annotation.Autowired;
-	import org.springframework.beans.factory.annotation.Value;
-	import org.springframework.stereotype.Service;
-	
-	import com.baidu.disconf.client.common.annotations.DisconfItem;
-	import com.baidu.disconf.demo.config.Coefficients;
-	
-	/**
-	 * 金融宝服务，计算一天赚多少钱
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-5-16
-	 */
-	@Service
-	public class BaoBaoService {
-	
-	    protected static final Logger LOGGER = LoggerFactory
-	            .getLogger(BaoBaoService.class);
-	
-	    public static final String key = "moneyInvest";
-	
-	    @Value(value = "2000d")
-	    private Double moneyInvest;
-	
-	    @Autowired
-	    private Coefficients coefficients;
-	
-	    /**
-	     * 计算百发一天赚多少钱
-	     * 
-	     * @return
-	     */
-	    public double calcBaiFa() {
-	        return coefficients.getBaiFaCoe() * coefficients.getDiscount()
-	                * getMoneyInvest();
-	    }
-	
-	    /**
-	     * k 计算余额宝一天赚多少钱
-	     * 
-	     * @return
-	     */
-	    public double calcYuErBao() {
-	        return coefficients.getYuErBaoCoe() * coefficients.getDiscount()
-	                * getMoneyInvest();
-	    }
-	
-	    /**
-	     * 投资的钱，分布式配置 <br/>
-	     * <br/>
-	     * 这里切面无法生效，因为SpringAOP不支持。<br/>
-	     * 但是这里还是正确的，因为我们会将值注入到Bean的值里.
-	     * 
-	     * @return
-	     */
-	    @DisconfItem(key = key)
-	    public Double getMoneyInvest() {
-	        return moneyInvest;
-	    }
-	
-	    public void setMoneyInvest(Double moneyInvest) {
-	        this.moneyInvest = moneyInvest;
-	    }
-	
-	}
+    package com.example.disconf.demo.service;
+    
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.beans.factory.annotation.Value;
+    import org.springframework.stereotype.Service;
+    
+    import com.baidu.disconf.client.common.annotations.DisconfItem;
+    import com.example.disconf.demo.config.Coefficients;
+    
+    /**
+     * 金融宝服务，计算一天赚多少钱
+     *
+     * @author liaoqiqi
+     * @version 2014-5-16
+     */
+    @Service
+    public class BaoBaoService {
+    
+        protected static final Logger LOGGER = LoggerFactory.getLogger(BaoBaoService.class);
+    
+        public static final String key = "moneyInvest";
+    
+        @Value(value = "2000d")
+        private Double moneyInvest;
+    
+        @Autowired
+        private Coefficients coefficients;
+    
+        /**
+         * 计算百发一天赚多少钱
+         *
+         * @return
+         */
+        public double calcBaiFa() {
+            return coefficients.getBaiFaCoe() * coefficients.getDiscount() * getMoneyInvest();
+        }
+    
+        /**
+         * k 计算余额宝一天赚多少钱
+         *
+         * @return
+         */
+        public double calcYuErBao() {
+            return coefficients.getYuErBaoCoe() * coefficients.getDiscount() * getMoneyInvest();
+        }
+    
+        /**
+         * 投资的钱，分布式配置 <br/>
+         * <br/>
+         * 这里切面无法生效，因为SpringAOP不支持。<br/>
+         * 但是这里还是正确的，因为我们会将值注入到Bean的值里.
+         *
+         * @return
+         */
+        @DisconfItem(key = key)
+        public Double getMoneyInvest() {
+            return moneyInvest;
+        }
+    
+        public void setMoneyInvest(Double moneyInvest) {
+            this.moneyInvest = moneyInvest;
+        }
+    }
+
 
 采用哪种方式，由用户选择。
 
@@ -432,7 +434,7 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 
 配置文件也一样，配置值亦会注入到配置文件类实体中。
 
-### 非Spring编程的实现 ###
+#### 非Spring编程的实现 ####
 
 在非Spring方式下，无法使用AOP切面编程，因此无法统一的拦截配置数据请求。
 
@@ -448,7 +450,7 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 1. 配置文件更新时，系统会自动去下载配置文件存储到本地，并存储到配置仓库。对于static变量，系统会自动注入到配置类中。对于使用单例实现方式，用户必须在回调函数中进行用户配置类的更新。
 2. 配置项更新时，与配置文件更新一样。
 
-## Zookeeper的目录存储结构 ##
+#### Zookeeper的目录存储结构 ####
 
 	|----disconf  
 	        |----app1_version1_env1        
@@ -461,6 +463,27 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
 							|----conf2.properties	
 					|----item
 							|----key2
+
+### 基于XML的实现
+
+虽然注解式编程简单、直观，易维护，但是，它是具有一定的代码侵入性的。
+disconf考虑到有些用户不想写代码，只想通过XML配置（可能是在旧项目中使用disconf）来实现分布式配置的需求。因此，disconf亦实现了基于XML分布式的实现方式。
+
+#### ReloadablePropertiesFactoryBean实现了配置文件的disconf托管  
+
+ReloadablePropertiesFactoryBean继承了PropertiesFactoryBean类，它主要做到：
+
+- 托管配置文件至disconf仓库，并下载至本地。
+- 解析配置数据传递到 ReloadingPropertyPlaceholderConfigurer
+
+#### ReloadingPropertyPlaceholderConfigurer实现了配置数据至Bean的映射
+
+ReloadingPropertyPlaceholderConfigurer继承自Spring的配置类PropertyPlaceholderConfigurer，它会在Spring启动时将配置数据与Bean做映射，以便在检查到配置文件更改时，可以实现Bean相关域值的自动注入。
+
+#### ReloadConfigurationMonitor 定时校验配置是否更新
+
+它是一个Timer类，定时校验配置是否有更改，进而促发 ReloadingPropertyPlaceholderConfigurer 类来分析要对哪些 Bean实例进行重新注入。
+
 
 ## 系统配置 ##
 
@@ -513,5 +536,8 @@ disconf-cient使用Spring AOP拦截 系统里所有含有@DisconfFileItem注解�
         
 [局限性和注意事项](https://github.com/knightliao/disconf/wiki/%E5%B1%80%E9%99%90%E6%80%A7%E5%92%8C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
 
+## 异构系统主备控制实现
+
+disconf将会为所有配置提供主备功能的开关，对于一个配置，多台实例机器可以进行竞争成为主机（使用主配置），竞争失败的实例将会成为备机（使用备配置）。基于zookeeper提供的分布式一致性锁，可以非常容易的达到此目的。
 
 	  	
