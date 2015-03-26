@@ -75,8 +75,6 @@ disconf是一套完整的基于zookeeper的分布式配置统一解决方案。
 
 ![](http://ww3.sinaimg.cn/bmiddle/60c9620fjw1eqj81no7shj20l50h2q65.jpg)
 
-[点击查看大图 ](http://ww3.sinaimg.cn/mw1024/60c9620fjw1eqj81no7shj20l50h2q65.jpg
-
 **运行流程详细介绍：**
 
 与2.0版本的主要区别是支持了：主备分配功能/主备切换事件。
