@@ -161,7 +161,17 @@ disconf-web提供了前后端分离的web架构，具体可见：
 
 #### 基于XML配置disconf实现
 
+本实现提供了无任何代码侵入方式的分布式配置。
 
+ReloadablePropertiesFactoryBean继承了Spring Properties文件的PropertiesFactoryBean类，管理所有当配置更新时要进行reload的配置文件。对于被管理的每一个配置文件，都会通过 配置仓库容器模块、扫描模块、下载模块、watch模块 进行配置获取至配置仓库里。
+
+ReloadingPropertyPlaceholderConfigurer继承了Spring Bean配置值控制类PropertyPlaceholderConfigurer。在第一次扫描spring bean里，disconf会记录配置文件的配置与哪些bean有关联。
+
+ReloadConfigurationMonitor是一个定时任务，定时check本地配置文件是否有更新。
+
+当配置中心的配置被更新时，配置文件会被下载至实例本地，ReloadConfigurationMonitor即会监控到此行为，并且通知 ReloadingPropertyPlaceholderConfigurer 对相关的bean类进行值更新。
+
+特别的，此种方式无法解决并发情况下配置统一生效的问题。
 
 #### 主备分配实现
 
