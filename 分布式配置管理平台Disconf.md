@@ -112,7 +112,12 @@ disconf-web提供了前后端分离的web架构，具体可见：
 
 #### 注解式disconf实现
 
+
+
 #### 基于XML配置disconf实现
+
+
+#### 主备分配实现
 
 
 ## Comparisons
@@ -160,6 +165,12 @@ disconf-web提供了前后端分离的web架构，具体可见：
 	<td width="150px">在使用配置文件的基础上，提供了注解式和基于XML的两种编程模型</td>
     <td width="150px">无</td>
   </tr>  
+  <tr>
+    <td width="100px"><b>并发性<b/></td>
+    <td width="150px">多条配置要同时生效时，无法解决并发同时生效的问题</td>
+	<td width="150px">基于注解式的配置，可以解决并发性问题</td>
+    <td width="150px">无</td>
+  </tr>  
 </table>
 
 ## Reference
@@ -168,4 +179,6 @@ disconf-web提供了前后端分离的web架构，具体可见：
 2. 淘宝diamod实现：[http://code.taobao.org/p/diamond/src/](http://code.taobao.org/p/diamond/src/), 2012
 3. [百度BJF配置中心](http://wiki.babel.baidu.com/twiki/bin/view/Main/CAP-CC#%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%831.0%E5%BF%AB%E9%80%9F%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.pptx), 2014
 4. disconf github: [https://github.com/knightliao/disconf](https://github.com/knightliao/disconf), 2014
+5. [淘宝分布式配置管理服务Diamond](http://codemacro.com/2014/10/12/diamond/)
+6. [zooKeeper和Diamond有什么不同](http://jm-blog.aliapp.com/?p=2561) 
 
