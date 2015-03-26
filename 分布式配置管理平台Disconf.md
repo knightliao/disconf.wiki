@@ -112,13 +112,60 @@ disconf-web提供了前后端分离的web架构，具体可见：
 
 #### 注解式disconf实现
 
+本实现会涉及到 配置仓库容器模块、扫描模块、下载模块、watch模块，
 
+![http://ww1.sinaimg.cn/bmiddle/60c9620fjw1eqj9zzgc7yj20b20pn41v.jpg](http://ww1.sinaimg.cn/bmiddle/60c9620fjw1eqj9zzgc7yj20b20pn41v.jpg)
+
+使用AOP拦截的一个好处是可以比较轻松的实现配置控制，比如并发环境下的配置统一生效。关于这方面的讨论可以见[这里](https://github.com/knightliao/disconf/wiki/%E7%BB%86%E8%8A%82%E8%AE%A8%E8%AE%BA)。
+
+特别地，本方式提供的编程模式非常简单，例如使用以下配置类的程序在使用它时，可以直接@Autowired进来进行调用，使用它时就和平常使用普通的JavaBean一样，但其实它已经分布式化了。配置更新时，配置类亦会自动更新。
+    
+    @Service
+    @DisconfFile(filename = "redis.properties")
+    public class JedisConfig {
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.host", associateField = "host")
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口, 分布式文件配置
+         * 
+         * @return
+         */
+        @DisconfFileItem(name = "redis.port", associateField = "port")
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    }
 
 #### 基于XML配置disconf实现
 
 
+
 #### 主备分配实现
 
+在实现中，为每个配置提供主备选择的概念。用户实例在获取配置前需要先进行全局唯一性竞争才能得到配置值。在这里，我们采用基于zookeeper的全局唯一性锁来实现。
 
 ## Comparisons
 
@@ -181,4 +228,5 @@ disconf-web提供了前后端分离的web架构，具体可见：
 4. disconf github: [https://github.com/knightliao/disconf](https://github.com/knightliao/disconf), 2014
 5. [淘宝分布式配置管理服务Diamond](http://codemacro.com/2014/10/12/diamond/)
 6. [zooKeeper和Diamond有什么不同](http://jm-blog.aliapp.com/?p=2561) 
+7. [diamond专题（一）-- 简介和快速使用](http://jm-blog.aliapp.com/?p=1588)
 
