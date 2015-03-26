@@ -41,7 +41,11 @@ disconf是一套完整的基于zookeeper的分布式配置统一解决方案。
 
 ### 架构设计
 
-disconf的模块架构图是：
+**disconf服务集群模式**：
+
+![](http://ww1.sinaimg.cn/bmiddle/60c9620fgw1ehi7wwkdtoj20nw0fz0uh.jpg)
+
+**disconf的模块架构图**：
 
 ![](http://ww1.sinaimg.cn/bmiddle/60c9620fjw1eqi7cnhjp0j20e4097wfq.jpg)
 
@@ -106,18 +110,57 @@ disconf-web提供了前后端分离的web架构，具体可见：
 
 本部分会重点介绍disconf-client的实现方式。
 
-#### disconf-client模块实现
+#### 注解式disconf实现
 
-##### 注解式disconf实现
-
-##### 基于XML配置disconf实现
-
-#### disconf-web模块实现
+#### 基于XML配置disconf实现
 
 
 ## Comparisons
 
-
+<table border="0" cellspacing="0" cellpadding="0">
+  <tr>
+   <th width="100px"></th>
+   <th width="100px">淘宝Diamond[2]</th>
+   <th width="150px">Disconf</th>
+   <th width="150px">比较</th>
+  </tr>
+  <tr>
+    <td width="100px"><b>数据持久性<b/></td>
+    <td width="150px">存储在mysql上</td>
+    <td width="150px">存储在mysql上</td>
+	<td width="150px">都持久化到数据库里，都易于管理</td>
+  </tr>
+  <tr>
+    <td width="100px"><b>推拉模型<b/></td>
+    <td width="150px">拉模型，每隔15s拉一次全量数据</td>
+	<td width="150px">基于Zookeeper的推模型，实时推送</td>
+    <td width="150px">disconf基于分布式的Zookeeper来实时推送，不断是在稳定性、实效性、易用性上均优于diamond</td>
+   </tr>
+   <tr>
+    <td width="100px"><b>配置读写<b/></td>
+    <td width="150px">支持实例对配置读写。支持某台实例写配置数据，并广播到其它实例上</td>
+	<td width="150px">只支持实例对配置读。通过在disconf-web上更新配置到达到广播写到所有应用实例</td>
+    <td width="150px">从目前的应用场景来看，实例对配置的写需求不是那么明显。disconf支持的中心化广播方案可能会与人性思考更加相似。</td>
+  </tr>
+  <tr>
+    <td width="100px"><b>容灾<b/></td>
+    <td width="150px">多级容灾模式，配置数据会dump在本地，避免中心服务挂机时无法使用</td>
+	<td width="150px">多级容灾模式，优先读取本地配置文件。</td>
+    <td width="150px">双方均支持在中心服务挂机时配置实例仍然可以使用</td>
+  </tr>
+  <tr>
+    <td width="100px"><b>配置数据模型<b/></td>
+    <td width="150px">只支持KV结构的数据，非配置文件模式</td>
+	<td width="150px">支持传统的配置文件模式（配置文件），亦支持KV结构数据(配置项)</td>
+    <td width="150px">使用配置文件的编程方式可能与程序员的编程习惯更为相似，更易于接受和使用。</td>
+  </tr>  
+  <tr>
+    <td width="100px"><b>编程模型<b/></td>
+    <td width="150px">需要将配置文件拆成多个配置项，没有明显的编程模型</td>
+	<td width="150px">在使用配置文件的基础上，提供了注解式和基于XML的两种编程模型</td>
+    <td width="150px">无</td>
+  </tr>  
+</table>
 
 ## Reference
 
