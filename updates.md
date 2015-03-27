@@ -17,7 +17,7 @@
 发布于：2015年3月27日
 
 - disconf-client: 
-    - 支持基于XML配置的，无任何代码侵入的 分布式配置
+    - [支持基于XML配置的，无任何代码侵入的 分布式配置](https://github.com/knightliao/disconf/wiki/Tutorial8)
 
 ## 2.6.19  ##
 
