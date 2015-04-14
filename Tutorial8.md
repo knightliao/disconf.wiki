@@ -76,6 +76,8 @@ Tutorial 8 基于XML的分布式配置文件管理
     
     <bean id="propertyConfigurer"
           class="com.baidu.disconf.client.addons.properties.ReloadingPropertyPlaceholderConfigurer">
+        <property name="ignoreResourceNotFound" value="true" />
+        <property name="ignoreUnresolvablePlaceholders" value="true" />
         <property name="propertiesArray">
             <list>
                 <ref bean="configproperties_disconf"/>
