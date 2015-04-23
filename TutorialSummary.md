@@ -123,23 +123,33 @@ TutorialSummary 分布式配置系统功能概述
 
 [https://github.com/knightliao/disconf/wiki/Tutorial4](https://github.com/knightliao/disconf/wiki/Tutorial4)
 
-## 支持非注解简单托管配置文件 ##
+## 支持基于XML的配置文件托管: 不会自动reload ##
 
-如果你的配置文件只是希望集中式管理+更新动态更新，**并不想注入到代码里**，可以选择此功能。
+与 **支持基于XML的配置文件托管** 相对应，只是不会在配置文件更改时，不会自动reload到java bean里。
 
 值得说的是，此种方式支持 任意类型 格式配置文件。
 
-    <!-- 托管的配置文件 disconf只负责推送 不会注入到代码里 -->
-    <bean id="disconfMgrJustHostFileBean2"
-        class="com.baidu.disconf.client.mybeans.DisconfMgrJustHostFileBean">
-        <property name="justHostFiles">
+    <!-- 使用托管方式的disconf配置(无代码侵入, 配置更改不会自动reload)-->
+    <bean id="configproperties_no_reloadable_disconf"
+          class="com.baidu.disconf.client.addons.properties.ReloadablePropertiesFactoryBean">
+        <property name="locations">
             <list>
-                <value>atomserverm_slave.properties</value>
-                <value>testXml.xml</value>
-                <value>testJson.json</value>
+                <value>myserver.properties</value>
             </list>
         </property>
     </bean>
+
+    <bean id="propertyConfigurerForProject1"
+          class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="ignoreResourceNotFound" value="true"/>
+        <property name="ignoreUnresolvablePlaceholders" value="true"/>
+        <property name="propertiesArray">
+            <list>
+                <ref bean="configproperties_no_reloadable_disconf"/>
+            </list>
+        </property>
+    </bean>
+
 
 [https://github.com/knightliao/disconf/wiki/Tutorial5](https://github.com/knightliao/disconf/wiki/Tutorial5)
 
