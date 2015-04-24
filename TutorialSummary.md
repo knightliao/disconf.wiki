@@ -89,7 +89,7 @@ TutorialSummary 分布式配置系统功能概述
     </bean>
     
     <bean id="autoService" class="com.example.disconf.demo.service.AutoService">
-        <property name="auto" value="#{auto=100}"/>
+        <property name="auto" value="${auto=100}"/>
     </bean>
 
 [https://github.com/knightliao/disconf/wiki/Tutorial8](https://github.com/knightliao/disconf/wiki/Tutorial8)
