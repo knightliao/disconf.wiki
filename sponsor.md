@@ -1,4 +1,10 @@
 
+## 联系我
+
+- weibo: http://weibo.com/knightliao
+- wechat: knightliao
+
+
 ## 赞助
 
 有支持，有动力 ：）
