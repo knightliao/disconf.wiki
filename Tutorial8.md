@@ -66,10 +66,6 @@ Tutorial 8 基于XML的分布式配置文件管理
             <list>
                 <value>classpath:/autoconfig.properties</value>
                 <value>classpath:/autoconfig2.properties</value>
-                <value>classpath:/myserver_slave.properties</value>
-                <value>classpath:/testJson.json</value>
-                <value>classpath:/testXml2.xml</value>
-                <value>myserver.properties</value>
             </list>
         </property>
     </bean>
