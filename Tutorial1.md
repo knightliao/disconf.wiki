@@ -254,6 +254,13 @@ Tutorial 1 注解式分布式的配置文件（最佳实践）
 其中这里，我们定义 属性“scanPackage” 的值是 com.example.disconf.demo。
 这里需要填上你的项目的Package名。这与Spring的auto scan包名功能一样。
 
+另外，从2.6.23起，这里的 `scanPackage` 属性支持扫描多包，逗号分隔，例如：
+
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+          destroy-method="destroy">
+        <property name="scanPackage" value="com.example.disconf.demo,com.example.disconf.demo2"/>
+    </bean>
+
 ## 第二步 项目准备
 
 ###修改扫描类

@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 下一版本 2.6.23 待发布（敬请期待）  ##
+## 下一版本 2.6.24 待发布（敬请期待）  ##
 
 发布于：待定
 
@@ -11,6 +11,19 @@
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
+
+## 2.6.23 ##
+
+发布于：
+
+- disconf-client: 
+    - 增加功能：scanPackage 增加扫描多包功能，逗号分隔，例如：
+    
+            <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+                  destroy-method="destroy">
+                <property name="scanPackage" value="com.example.disconf.demo,com.example.disconf.demo2"/>
+            </bean>
+
 
 ## 2.6.22 ##
 
