@@ -1,7 +1,7 @@
 
 ## 联系我
 
-- weibo: http://weibo.com/knightliao
+- weibo: [http://weibo.com/knightliao](http://weibo.com/knightliao)
 - wechat: knightliao
 
 
