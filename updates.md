@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 下一版本 2.6.25 待发布（敬请期待）  ##
+## 下一版本 2.6.26 待发布（敬请期待）  ##
 
 发布于：待定
 
@@ -16,7 +16,14 @@
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
-    
+
+## 下一版本 2.6.25 待发布（敬请期待）  ##
+
+发布于：待定
+
+- disconf-client: 
+    - 实现真正意义上的统一上线包：disconf-client的 app,env,version 均支持 使用命令行参数传入方式 [link](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+    - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 
     
 ## 2.6.24  ##
 
