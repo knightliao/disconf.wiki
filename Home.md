@@ -2,6 +2,7 @@
 
 ## 索引 ##
 
+- [更新日志](https://github.com/knightliao/disconf/wiki/updates) 
 - 文章
     - [分布式配置管理平台Disconf](https://github.com/knightliao/disconf/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0Disconf)
 - 详细设计
