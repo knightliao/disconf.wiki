@@ -22,8 +22,8 @@
 发布于：待定
 
 - disconf-client: 
-    - 实现真正意义上的统一上线包：disconf-client的 app,env,version 均支持 使用命令行参数传入方式 [link](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
-    - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 
+    - 实现真正意义上的统一上线包：disconf-client的 app,env,version 均支持 使用命令行参数传入方式 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
+    - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
     
 ## 2.6.24  ##
 
@@ -43,7 +43,6 @@
                   destroy-method="destroy">
                 <property name="scanPackage" value="com.example.disconf.demo,com.example.disconf.demo2"/>
             </bean>
-
 
 ## 2.6.22 ##
 
