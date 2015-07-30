@@ -1,7 +1,8 @@
 Tutorial 2 注解式分布式的配置文件高级篇: 配置更新的通知（最佳实践）
 =======
 
-在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
+在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 
+我们实现了一个简单的Redis服务程序，它使用分布式配置进行管理，此Redis的配置文件存储在分布式服务器 disconf-web 上。
 
 也许有一天，我们需要更新Redis的Host和Port配置数据。由于 redis是根据配置生成的实例，因此，这种情况下，你有三种选择：
 

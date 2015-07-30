@@ -1,7 +1,8 @@
 Tutorial 3 注解式分布式的配置项（最佳实践）
 =======
 
-在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 我们实现了一个简单的Redis服务程序，它使用注解式的分布式配置进行管理，此Reids的配置文件存储在分布式服务器 disconf-web 上。
+在 [Tutorial 1](https://github.com/knightliao/disconf/wiki/Tutorial1) 里, 
+我们实现了一个简单的Redis服务程序，它使用注解式的分布式配置进行管理，此Redis的配置文件存储在分布式服务器 disconf-web 上。
 
 那如果你的配置只是一个变量，不是配置文件，怎么办？还能实现分布式配置吗？
 
