@@ -10,6 +10,6 @@ Tutorial 10 实现一个配置更新下载器agent
 
 ### 解决方法
 
-可以修改一下 disconf-demos/disconf-standalone-demo 这个项目，让其变成一个 长驻进程，并指定  `[user_define_download_dir](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)` 这个配置到你想指定的路径。
+可以修改一下 disconf-demos/disconf-standalone-demo 这个项目，让其变成一个 长驻进程，并指定  [user_define_download_dir](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) 这个配置到你想指定的路径。
 
 done.
