@@ -170,6 +170,64 @@ Tutorial 2 注解式分布式的配置文件高级篇: 配置更新的通知（�
 2. 添加 @DisconfUpdateService 注解，classes 值加上 JedisConfig.class ，表示当 JedisConfig.class 这个配置文件更新时，此回调类将会被调用。或者，使用 confFileKeys 也可以。
 3. 在函数 reload() 里调用 SimpleRedisService 的 changeJedis() 方法
 
+### 回调类与配置类放在一起
+
+如果你觉得写两个类太累，在某些场景下，则可以将回调与配置类放在一起的。
+
+    /**
+     * Redis配置文件
+     *
+     * @author liaoqiqi
+     * @version 2014-6-17
+     */
+    @Service
+    @Scope("singleton")
+    @DisconfFile(filename = "redis.properties")
+    @DisconfUpdateService(classes = {JedisConfig.class})
+    public class JedisConfig implements IDisconfUpdate {
+    
+        protected static final Logger LOGGER = LoggerFactory.getLogger(JedisConfig.class);
+    
+        // 代表连接地址
+        private String host;
+    
+        // 代表连接port
+        private int port;
+    
+        /**
+         * 地址, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "redis.host", associateField = "host")
+        public String getHost() {
+            return host;
+        }
+    
+        public void setHost(String host) {
+            this.host = host;
+        }
+    
+        /**
+         * 端口, 分布式文件配置
+         *
+         * @return
+         */
+        @DisconfFileItem(name = "redis.port", associateField = "port")
+        public int getPort() {
+            return port;
+        }
+    
+        public void setPort(int port) {
+            this.port = port;
+        }
+    
+        @Override
+        public void reload() throws Exception {
+            LOGGER.info("host: " + host);
+        }
+    }
+
 ## 完结 ##
 
 至此，支持配置更新的 分布式配置文件 的撰写就已经写完了。
