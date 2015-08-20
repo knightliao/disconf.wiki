@@ -17,13 +17,17 @@
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
 
-## 下一版本 2.6.25 待发布（敬请期待）  ##
+## 2.6.25  ##
 
-发布于：待定
+发布于：2015年8月20日
 
 - disconf-client: 
     - 实现真正意义上的统一上线包：disconf-client的 app,env,version 均支持 使用命令行参数传入方式 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
     - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
+    - fix bugs
+- disconf-demos 
+    - [disconf-spring-boot-demo](https://github
+    .com/knightliao/disconf/tree/dev/disconf-demos/disconf-spring-boot-demo): 使用disconf的spring-boot demo程序,更少的配置
     
 ## 2.6.24  ##
 
