@@ -27,7 +27,7 @@
     - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 [配置说明](https://github
     .com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
 - disconf-web:
-    - app下拉页面bug修复
+    - 新建配置时 app下拉页面被截断bug修复 https://github.com/knightliao/disconf/issues/22
 
 ## 2.6.25  ##
 
