@@ -13,15 +13,16 @@ Tutorial 9 实现真正意义上的统一上线包
 
 真正的解决方法是，使用 java 命令行参数
 
-目前 disconf 已经支持。
+目前 disconf 已经支持 `disconf.properties` 中所有配置项 通过参数传入方式 启动。
 
-具体可参见： [link](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+支持的配置项具体可参见： [link](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
 这样的话，未来大家只要通过 Java 参数 就可以 动态的改变启动的 app/env/version
 
 #### standalone 启动示例
 
     java  -Denv=rd \
+        -Dconf_server_host=127.0.0.1:8000 \
         -Dlogback.configurationFile=logback.xml \
         -Dlog4j.configuration=file:log4j.properties \
         -Djava.ext.dirs=lib \

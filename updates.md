@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 下一版本 2.6.26 待发布（敬请期待）  ##
+## 下一版本 2.6.27 待发布（敬请期待）  ##
 
 发布于：待定
 
@@ -17,13 +17,24 @@
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
+    
+## 下一版本 2.6.26 待发布（敬请期待）  ##
+
+发布于：待定
+
+- disconf-client: 
+    - 使用编程式的配置获取方式
+    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 [配置说明](https://github
+    .com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
+- disconf-web:
+    - app下拉页面bug修复
 
 ## 2.6.25  ##
 
 发布于：2015年8月20日
 
 - disconf-client: 
-    - 实现真正意义上的统一上线包：disconf-client的 app,env,version 均支持 使用命令行参数传入方式 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
+    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 app,env,version 均支持 环境变量方式（命令行）参数传入方式 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
     - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
     - fix bugs
 - disconf-demos 
