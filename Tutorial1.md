@@ -431,7 +431,7 @@ Disconf启动需要此文件，文件示例是：
 
 ### 强兼容性
 
-并且，如果将 `disconf.properties` 中的 `enable.remote.conf` 设置为 `false`
+并且，如果将 `disconf.disconf.properties` 中的 `enable.remote.conf` 设置为 `false`
 
 那么，分布式配置就会失效，退化为 使用本地配置方式（即第一部分的功能）。（如果是这种情况，你必须确认你本地留有相应的配置文件。
 一般来说，只要成功跑过一次基于disconf的程序，那么classpath目录下就会有此程序的所有相应配置文件。）

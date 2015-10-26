@@ -9,7 +9,7 @@ Tutorial 7 可自定义的部分托管的分布式配置
 Disconf考虑到了此种情况。举个实例，数据库配置文件，每个人的数据库可能不大一样，那么，你可以修改 disconf.properties ：
 
     # 忽略哪些分布式配置，用逗号分隔
-    ignore=jdbc-mysql.properties
+    disconf.ignore=jdbc-mysql.properties
 
 将此配置文件添加到ignore的列表里。这样，程序运行时，Disconf就会忽略托管此配置文件，而改为读取你本地的配置文件 jdbc-mysql.properties。
 

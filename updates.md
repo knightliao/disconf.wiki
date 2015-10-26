@@ -26,6 +26,8 @@
     - 使用编程式的配置获取方式
     - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 [配置说明](https://github
     .com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
+    - (重要)更新disconf.properties中所有配置项，均加上前缀 "disconf."(此升级具有兼容性，原有配置亦可以运行，但推荐升级) [配置说明](https://github
+    .com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) 
 - disconf-web:
     - 新建配置时 app下拉页面被截断bug修复 https://github.com/knightliao/disconf/issues/22
 
