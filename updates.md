@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 下一版本 2.6.27 待发布（敬请期待）  ##
+## 下一版本 2.6.28 待发布（敬请期待）  ##
 
 发布于：待定
 
@@ -17,13 +17,21 @@
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
+   
+## 2.6.27 ##
+
+发布于：2015年10月26日
+
+- disconf-client: 
+    - fix bean order 问题
+- disconf-web:
+    - fix 上传文件（使用贴文本方式）的version无法指定的bug 
     
 ## 2.6.26 ##
 
 发布于：2015年10月26日
 
 - disconf-client: 
-    - 使用编程式的配置获取方式
     - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 [配置说明](https://github
     .com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
     - (重要)更新disconf.properties中所有配置项，均加上前缀 "disconf."(此升级具有兼容性，原有配置亦可以运行，但推荐升级) [配置说明](https://github
