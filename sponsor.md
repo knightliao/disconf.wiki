@@ -5,8 +5,8 @@
 - wechat: knightliao
 
 
-## 赞助
+## 赏
 
-有支持，有动力 ：）
+如果您觉得disconf不错，可以资助作者:
 
 ![http://ww3.sinaimg.cn/bmiddle/60c9620fjw1ergyopdbxpj207i07iaag.jpg](http://ww3.sinaimg.cn/bmiddle/60c9620fjw1ergyopdbxpj207i07iaag.jpg)
