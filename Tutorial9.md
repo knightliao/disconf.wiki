@@ -22,13 +22,13 @@ Tutorial 9 实现真正意义上的统一上线包
 #### standalone 启动示例
 
     java  -Ddisconf.env=rd \
-        -Dconf_server_host=127.0.0.1:8000 \
+        -Ddisconf.conf_server_host=127.0.0.1:8000 \
         -Dlogback.configurationFile=logback.xml \
         -Dlog4j.configuration=file:log4j.properties \
         -Djava.ext.dirs=lib \
         -Xms1g -Xmx2g -cp ampq-logback-client-0.0.1-SNAPSHOT.jar \
         com.github.knightliao.consumer.ConsumerMain >/dev/null 2>&1 &
         
-这里表示使用 env=rd 
+这里表示使用 disconf.env=rd 
 
 #### tomcat 启动示例
