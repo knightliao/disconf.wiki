@@ -517,12 +517,6 @@ ReloadingPropertyPlaceholderConfigurer继承自Spring的配置类PropertyPlaceho
     <td width="50px">/disconfserver2</td>
   </tr>
   <tr>
-    <td width="100px">enable_local_download_dir_in_class_path</td>
-    <td width="150px">下载的文件会被迁移到classpath根路径下，强烈建议将此选项置为 true(默认是true)  </td>
-    <td width="30px">否</td>
-    <td width="50px">true</td>
-  </tr>
-  <tr>
     <td width="100px">local_dowload_dir</td>
     <td width="150px">下载文件夹, 远程文件下载后会放在这里</td>
     <td width="30px">是</td>
