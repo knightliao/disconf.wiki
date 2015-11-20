@@ -31,6 +31,8 @@
     - 支持spring-boot jar包识别方式 参见：https://github.com/knightliao/disconf-demos-java/tree/master/disconf-spring-boot-demo
     - 修复bug:
         - 在高于spring-bean3.1.2版本中出现基于XML配置的配置文件无法reload
+    - 使 disconf.enable_local_download_dir_in_class_path 该配置用户可以自行配置：
+        - https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
 - 精减依赖项
    
 ## 2.6.27 ##
