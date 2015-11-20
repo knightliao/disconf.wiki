@@ -28,8 +28,7 @@
 
 - disconf-client: 
     - 每个配置文件的路径支持个性化指定，不一定非是classpath 
-        - https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD
-        %E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA
+        - https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA
     - 支持spring-boot jar包识别方式 参见：https://github.com/knightliao/disconf-demos-java/tree/master/disconf-spring-boot-demo
     - 修复bug:
         - 在高于spring-bean3.1.2版本中出现基于XML配置的配置文件无法reload
