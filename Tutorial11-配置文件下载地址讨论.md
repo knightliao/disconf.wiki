@@ -15,6 +15,6 @@ Tutorial 11 配置文件下载地址讨论
 
 注： 
 
-1. 如果不作任何配置的改变，默认情况下，会下载到 disconf.user_define_download_dir 目录下 和 classpath 两个目录下。
+1. 如果不作任何配置的改变，默认情况下，会下载到 disconf.user_define_download_dir 目录 和 classpath 两个目录下。
 2. 配置说明看这里 https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
 
