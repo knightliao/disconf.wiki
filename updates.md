@@ -28,6 +28,26 @@
 
 - disconf-client: 
     - 每个配置文件的路径支持个性化指定，不一定非是classpath
+        - 例如
+        
+            /**
+             */
+            @Service
+            @DisconfFile(filename = "code.properties", copy2TargetDirPath = "disconf")
+            public class CodeConfig {
+            
+                private String codeError = "";
+            
+                @DisconfFileItem(name = "syserror.paramtype", associateField = "codeError")
+                public String getCodeError() {
+                    return codeError;
+                }
+            
+                public void setCodeError(String codeError) {
+                    this.codeError = codeError;
+                }
+            }
+
     - 支持spring-boot jar包识别方式 参见：https://github.com/knightliao/disconf-demos-java/tree/master/disconf-spring-boot-demo
     - 修复bug:
         - 在高于spring-bean3.1.2版本中出现基于XML配置的配置文件无法reload
