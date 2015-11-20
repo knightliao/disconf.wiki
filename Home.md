@@ -29,5 +29,5 @@
     - [注意事项](https://github.com/knightliao/disconf/wiki/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
     - [Zookeeper异常考虑](https://github.com/knightliao/disconf/wiki/Zookeeper%E5%BC%82%E5%B8%B8%E8%80%83%E8%99%91)
 - demos
-     - [Tutorial disconf与dubbo的集成 demo](https://github.com/knightliao/disconf/tree/master/disconf-demos/disconf-standalone-dubbo-demo)
+     - [Tutorial disconf与dubbo的集成 demo](https://github.com/knightliao/disconf-demos-java/tree/master/disconf-standalone-dubbo-demo)
 
