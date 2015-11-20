@@ -5,7 +5,7 @@ Tutorial 11 配置文件下载地址讨论
 
 从disconf下载的配置文件都放到哪里去了？
 
-### 按以下顺序进行判断
+### 解决：按以下顺序进行判断
 
 - 一定会下载到 disconf.user_define_download_dir 目录下(使用此方法可以方便的构造一个下载器 https://github.com/knightliao/disconf/wiki/Tutorial10 )
 - 如果 disconf.enable_local_download_dir_in_class_path 为true(默认值), 则会执行以下判断：
