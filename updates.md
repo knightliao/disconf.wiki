@@ -14,6 +14,17 @@
     - 分布式配置项的使用方式更改（重点支持）
     - 精减库依赖（重点支持）: 采用java自带的http下载
     - 提供接口可以个性化编程式的获取任何配置数据（重点支持）
+    - 将不再强制要求spring依赖, 将disconf-client分离成 非spring包 + spring包 两个包（重点支持）
+    - 不再需要将`com.baidu`加入扫描包了(待发布)
+    
+        原来的方式
+        
+            <context:component-scan base-package="com.baidu,com.example"/>
+        
+        现在的
+        
+            <context:component-scan base-package="com.example"/>
+
 - disconf-client-py:
     - 支持python的客户端
 - disconf-web:
