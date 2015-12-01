@@ -269,7 +269,7 @@ Tutorial 1 注解式分布式的配置文件（最佳实践）
 
     <context:component-scan base-package="com.baidu,com.example"/>
 
-注：从版本`2.6.29`开始，不再需要扫描包`com.baidu`了，扫描自己的包即可。即：
+注：从版本`2.6.30`开始，不再需要扫描包`com.baidu`了，扫描自己的包即可。即：
 
     <context:component-scan base-package="com.example"/>
 
