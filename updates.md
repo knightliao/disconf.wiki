@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 下一版本 2.6.29 待发布（敬请期待）  ##
+## 下一版本 2.6.30 待发布（敬请期待）  ##
 
 发布于：待定
 
@@ -15,15 +15,6 @@
     - 精减库依赖（重点支持）: 采用java自带的http下载
     - 提供接口可以个性化编程式的获取任何配置数据（重点支持）
     - 将不再强制要求spring依赖, 将disconf-client分离成 非spring包 + spring包 两个包（重点支持）
-    - 不再需要将`com.baidu`加入扫描包了(待发布)
-    
-        原来的方式
-        
-            <context:component-scan base-package="com.baidu,com.example"/>
-        
-        现在的
-        
-            <context:component-scan base-package="com.example"/>
 
 - disconf-client-py:
     - 支持python的客户端
@@ -33,6 +24,21 @@
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录，初步选定使用git。（重点支持）
+    
+## 2.6.29   ##
+
+发布于：2015年12月1日
+
+- disconf-client: 
+    - 不再需要将`com.baidu`加入扫描包了(待发布)
+    
+        原来的方式
+        
+            <context:component-scan base-package="com.baidu,com.example"/>
+        
+        现在的
+        
+            <context:component-scan base-package="com.example"/>
 
 ## 2.6.28 ##
 

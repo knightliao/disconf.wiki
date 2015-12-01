@@ -57,6 +57,21 @@ Tutorial 8 基于XML的分布式配置文件管理
           init-method="init" destroy-method="destory">
     </bean>
 
+注：从版本`2.6.29`开始，不再需要扫描包`com.baidu`了，扫描自己的包即可。即：
+
+    <context:component-scan base-package="com.example"/>
+    
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+
+    <!-- 使用disconf必须添加以下配置 -->
+    <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
+          destroy-method="destory">
+        <property name="scanPackage" value="com.example.disconf.demo"/>
+    </bean>
+    <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
+          init-method="init" destroy-method="destory">
+    </bean>
+
 特别的，添加 需要进行托管的 配置文件：
 
     <!-- 使用托管方式的disconf配置(无代码侵入, 配置更改会自动reload)-->
