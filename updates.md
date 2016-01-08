@@ -30,7 +30,8 @@
 - disconf-client: 
     - 精减库依赖,去掉使用jersey库,避免库冲突: 改采用简单的httpclient下载
 - disconf-web:
-    - 支持历史操作记录第一期，支持数据库记录。参考 https://github.com/knightliao/disconf/blob/master/disconf-web/sql/201512/20151225.sql
+    - 支持历史操作记录第一期，支持数据库记录。
+        - 需要更新SQL: https://github.com/knightliao/disconf/blob/master/disconf-web/sql/201512/20151225.sql
     
 ## 2.6.30  ##
 
