@@ -23,14 +23,14 @@
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录第二期，使用git。（重点支持）
 
-## 2.6.31 准发布 ##
+## 2.6.31 ##
 
 发布于：2016月1月8日
 
 - disconf-client: 
-    - 精减库依赖,去掉使用jersey库（重点支持）: 采用httpclient下载
+    - 精减库依赖,去掉使用jersey库,避免库冲突: 改采用简单的httpclient下载
 - disconf-web:
-    - 支持历史操作记录第一期，支持数据库记录。
+    - 支持历史操作记录第一期，支持数据库记录。参考 https://github.com/knightliao/disconf/blob/master/disconf-web/sql/201512/20151225.sql
     
 ## 2.6.30  ##
 
