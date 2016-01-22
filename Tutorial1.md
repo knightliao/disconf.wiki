@@ -244,11 +244,11 @@ Tutorial 1 注解式分布式的配置文件（最佳实践）
 
     <!-- 使用disconf必须添加以下配置 -->
     <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-          destroy-method="destory">
+          destroy-method="destroy">
         <property name="scanPackage" value="com.example.disconf.demo"/>
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-          init-method="init" destroy-method="destory">
+          init-method="init" destroy-method="destroy">
     </bean>
 
 其中这里，我们定义 属性“scanPackage” 的值是 com.example.disconf.demo。

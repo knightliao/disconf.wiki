@@ -50,11 +50,11 @@ Tutorial 8 基于XML的分布式配置文件管理
 
     <!-- 使用disconf必须添加以下配置 -->
     <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-          destroy-method="destory">
+          destroy-method="destroy">
         <property name="scanPackage" value="com.example.disconf.demo"/>
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-          init-method="init" destroy-method="destory">
+          init-method="init" destroy-method="destroy">
     </bean>
 
 注：从版本`2.6.30`开始，不再需要扫描包`com.baidu`了，扫描自己的包即可。即：
@@ -65,11 +65,11 @@ Tutorial 8 基于XML的分布式配置文件管理
 
     <!-- 使用disconf必须添加以下配置 -->
     <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-          destroy-method="destory">
+          destroy-method="destroy">
         <property name="scanPackage" value="com.example.disconf.demo"/>
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-          init-method="init" destroy-method="destory">
+          init-method="init" destroy-method="destroy">
     </bean>
 
 特别的，添加 需要进行托管的 配置文件：

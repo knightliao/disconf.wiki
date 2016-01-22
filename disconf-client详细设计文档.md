@@ -86,11 +86,11 @@ Disconf-client详细设计文档
 启动分成两步，由两个Bean来实现
 
     <bean id="disconfMgrBean" class="com.baidu.disconf.client.DisconfMgrBean"
-        destroy-method="destory">
+        destroy-method="destroy">
         <property name="scanPackage" value="com.baidu.disconf.demo" />
     </bean>
     <bean id="disconfMgrBean2" class="com.baidu.disconf.client.DisconfMgrBeanSecond"
-        init-method="init" destroy-method="destory">
+        init-method="init" destroy-method="destroy">
     </bean>
 
 这里 com.baidu.disconf.dem 是要扫描的类。
