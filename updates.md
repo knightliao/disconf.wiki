@@ -29,7 +29,7 @@
 暂定发布于：2016月3月25日
 
 - disconf-client: 
-    - 增加统一的回调类 来处理更新配置通知（https://github.com/knightliao/disconf/issues/67）
+    - 增加统一的回调类 来处理更新配置通知（方便大家在这里自由控制更新逻辑）（https://github.com/knightliao/disconf/issues/67）
     - 注入配置到实例时，优先使用set方法（方便大家在这里写自己逻辑代码），其次才是反射注入。
 
 ## 2.6.31 ##
