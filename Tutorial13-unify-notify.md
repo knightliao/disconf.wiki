@@ -1,11 +1,11 @@
-Tutorial 13 增加统一的回调类 灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）
+Tutorial 13 增加统一的回调类 (unify-notify模式) 灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）
 =======
 
 ### 目的
 
 当 任意的 配置文件 或 配置项 得到更新时，此类 就会被调用。
 
-它与 https://github.com/knightliao/disconf/wiki/Tutorial2 不一样，不需要注解，不需要必须指定变更地象。更加freely. 
+它与 https://github.com/knightliao/disconf/wiki/Tutorial2 不一样，不需要注解，不需要必须指定变更地象。更加freely，方便大家在这里统一的、自由的控制更新逻辑. 
 
 ### 示例项目
 

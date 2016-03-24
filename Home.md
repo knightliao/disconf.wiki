@@ -26,7 +26,8 @@
     - [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
     - [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
     - [Tutorial 11 配置文件下载地址讨论](https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA)
-    - [Tutorial 13 增加统一的回调类 灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）](https://github.com/knightliao/disconf/wiki/Tutorial13-%E7%BB%9F%E4%B8%80%E7%9A%84%E5%9B%9E%E8%B0%83%E7%B1%BB%E7%81%B5%E6%B4%BB%E5%A4%84%E7%90%86%E6%9B%B4%E6%96%B0%E9%85%8D%E7%BD%AE%E9%80%9A%E7%9F%A5)
+    - [Tutorial 13 增加统一的回调类 灵活处理更新配置通知, unify-notify模式（方便大家在这里自由控制更新逻辑）](https://github.com/knightliao/disconf/wiki/Tutorial13-unify-notify)
+    - [Tutorial 14 配置更新时的另种bean通知机制]
     - [异常考虑](https://github.com/knightliao/disconf/wiki/%E5%BC%82%E5%B8%B8%E8%80%83%E8%99%91)
     - [局限性和注意事项](https://github.com/knightliao/disconf/wiki/%E5%B1%80%E9%99%90%E6%80%A7%E5%92%8C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
     - [注意事项](https://github.com/knightliao/disconf/wiki/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
