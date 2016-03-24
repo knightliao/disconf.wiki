@@ -197,7 +197,7 @@ class:
 ### 配置更新时通知的所有方式 总结
 
 - 指定key的注解式 https://github.com/knightliao/disconf/wiki/Tutorial2
-- 统一通知模式 unify-notify [Tutorial13]
+- 统一通知模式 unify-notify [Tutorial13](https://github.com/knightliao/disconf/wiki/Tutorial13-unify-notify)
 - bean setter模式
 
 
