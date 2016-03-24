@@ -29,7 +29,7 @@
 暂定发布于：2016月3月25日
 
 - disconf-client: 
-    - 增加统一的回调类 灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）（https://github.com/knightliao/disconf/issues/67）(https://github.com/knightliao/disconf/wiki/Tutorial13-%E7%BB%9F%E4%B8%80%E7%9A%84%E5%9B%9E%E8%B0%83%E7%B1%BB%E7%81%B5%E6%B4%BB%E5%A4%84%E7%90%86%E6%9B%B4%E6%96%B0%E9%85%8D%E7%BD%AE%E9%80%9A%E7%9F%A5)
+    - 增加统一的回调类 灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）（https://github.com/knightliao/disconf/issues/67）[Tutorial 13](https://github.com/knightliao/disconf/wiki/Tutorial13-%E7%BB%9F%E4%B8%80%E7%9A%84%E5%9B%9E%E8%B0%83%E7%B1%BB%E7%81%B5%E6%B4%BB%E5%A4%84%E7%90%86%E6%9B%B4%E6%96%B0%E9%85%8D%E7%BD%AE%E9%80%9A%E7%9F%A5)
     - 注入配置到实例时，优先使用set方法（方便大家在这里写自己逻辑代码），其次才是反射注入。
 
 ## 2.6.31 ##
@@ -67,7 +67,7 @@
 
 - disconf-client: 
     - 每个配置文件的路径支持个性化指定，不一定非是classpath 
-        - https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA
+        - [Tutorial 12](https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA)
     - 支持spring-boot jar包识别方式 参见：https://github.com/knightliao/disconf-demos-java/tree/master/disconf-spring-boot-demo
     - 修复bug:
         - 在高于spring-bean3.1.2版本中出现基于XML配置的配置文件无法reload
