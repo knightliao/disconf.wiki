@@ -26,7 +26,7 @@
     
 ## 2.6.32 ##
 
-暂定发布于：2016月3月25日
+2016月3月27日
 
 - disconf-client: 
     - 增加统一的回调类,unify-notify模式：灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）[issue-67](https://github.com/knightliao/disconf/issues/67)
