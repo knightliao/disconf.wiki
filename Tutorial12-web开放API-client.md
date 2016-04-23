@@ -6,6 +6,11 @@ Tutorial 12 disconf-web 为客户端 开放的 Http API
 - 目标：让开发者具有自定义开发客户端的能力
 - 目前已经支持 java
 
+# 准备
+
+- 1. 获取配置时是从disconf-web获取
+- 2. 得到配置更新时是从ZK上获取，得到通知后，再从disconf-web上获取配置值
+
 ## 获取配置接口
 
 以下接口均不需要权限控制，Http-Rest 风格
