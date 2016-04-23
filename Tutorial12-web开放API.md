@@ -1,6 +1,10 @@
 Tutorial 12 disconf-web 开放Http API
 =======
 
+# 前言
+
+- 目标：让开发者具有自定义定制web控制台界面的能力
+
 ## app接口
 
 ### /api/app/list
