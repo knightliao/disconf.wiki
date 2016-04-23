@@ -1,9 +1,11 @@
-Tutorial 12 disconf-web 开放Http API
+Tutorial 12 disconf-web 为界面 开放的 Http API
 =======
 
 # 前言
 
 - 目标：让开发者具有自定义定制web控制台界面的能力
+
+以下接口均需要权限控制
 
 ## app接口
 
@@ -81,7 +83,6 @@ Tutorial 12 disconf-web 开放Http API
 }}
 
 ## env接口
-
 ### /api/env/list
 
 - 描述：返回所有环境的列表
@@ -329,7 +330,7 @@ Tutorial 12 disconf-web 开放Http API
 
 ## zk 接口
 
-### /api/zoo/zkdeploy
+## /api/zoo/zkdeploy
 
 - 描述：获取ZK部署情况
 - 请求类型: GET
