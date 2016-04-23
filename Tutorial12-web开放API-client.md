@@ -1,10 +1,12 @@
 Tutorial 12 disconf-web 为客户端 开放的 Http API
 =======
 
-## 前言
+# 前言
 
 - 目标：让开发者具有自定义开发客户端的能力
 - 目前已经支持 java
+
+## 获取配置接口
 
 以下接口均不需要权限控制，Http-Rest 风格
 
@@ -54,8 +56,17 @@ Tutorial 12 disconf-web 为客户端 开放的 Http API
         xx%
 
 
+## 得到更新通知的接口
 
+客户端程序需要进行订阅ZK结点
 
+在上面的两个示例中，需要分别订阅的结点是：
 
+- /disconf/disconf_demo_1_0_0_0_rd/item/discountRate
+- /disconf/disconf_demo_1_0_0_0_rd/file/autoconfig.properties
 
+格式是
+
+- `/disconf/{{app_name}}_{{version}}_{{env}}/item/keyname`
+- `/disconf/{{app_name}}_{{version}}_{{env}}/file/keyname`
 
