@@ -6,8 +6,7 @@
 - demos
      - [disconf-demos-java](https://github.com/knightliao/disconf-demos-java)
 - 开放API：
-    - 让开发者具有自定义定制web控制台界面的能力: [Tutorial12 web开放API](https://github
-    .com/knightliao/disconf/wiki/Tutorial12-web%E5%BC%80%E6%94%BEAPI)  
+    - 让开发者具有自定义定制web控制台界面的能力: [Tutorial12 web开放API](https://github.com/knightliao/disconf/wiki/Tutorial12-web%E5%BC%80%E6%94%BEAPI)  
 - Tutorials
     - [TutorialSummary 功能总体概述](https://github.com/knightliao/disconf/wiki/TutorialSummary)
     - java client tutorials:
