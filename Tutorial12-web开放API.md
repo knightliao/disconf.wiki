@@ -9,7 +9,7 @@ Tutorial 12 disconf-web 开放Http API
 - 请求类型: GET
 - 参数示例：N/A
 - 返回示例:
-    
+
     {"message":{},"sessionId":"3e560be1-9000-4a5c-8371-35312040d8ac","success":"true","page":{"result":[
 {"id":2,"name":"disconf_demo"}],"order":null,"orderBy":null,"totalCount":1,"pageNo":null,"pageSize":null
 ,"footResult":null}}
@@ -20,12 +20,12 @@ Tutorial 12 disconf-web 开放Http API
 - 请求类型: POST
 - 参数
 
-    |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
-    |1|app  |app的名字 |是|
-    |2|desc |描述  |是|
-    |3|emails|关联的邮箱列表，逗号分隔|否|
-
+    |  |name   |desc   |是否必要|
+    |---|-------|-------|----|
+    |1  |app  |app的名字 |是|
+    |2  |desc |描述  |是|
+    |3  |emails|关联的邮箱列表，逗号分隔|否|
+    
 - 返回示例:
 
     {"message":{},"sessionId":"31617346-2020-4016-bc0d-f7a62d91945b","success":"true","result":"创建成功"}
@@ -49,7 +49,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|name  |用户名 |是|
     |2|password |密码  |是|
     |3|remember|是否记住自己|是|
@@ -98,7 +98,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|key  |配置项key |是|
     |2|value |配置项value  |是|
     |3|appId |app  |是|
@@ -116,7 +116,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|myfilerar  |配置文件 |是|
     |2|appId |app  |是|
     |3|version |版本  |是|
@@ -133,7 +133,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|fileName  |文件名 |是|
     |2|fileContent  |文件内容 |是|
     |3|appId |app  |是|
@@ -151,7 +151,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|appId |app  |是|
     |2|envId |环境  |是|
     
@@ -167,7 +167,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|appId |app  |是|
     |2|envId |环境  |是|
     |3|version |版本  |是|
@@ -191,7 +191,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|appId |app  |是|
     |2|envId |环境  |是|
     |3|version |版本  |是|
@@ -213,7 +213,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     
 - 返回示例:
@@ -231,7 +231,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     
 - 返回示例:
@@ -247,7 +247,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     
 - 返回示例: N/A
@@ -259,7 +259,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|appId |app  |是|
     |2|envId |环境  |是|
     |3|version |版本  |是|
@@ -273,7 +273,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     |1|value |value  |是|
     
@@ -289,7 +289,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     |1|myfilerar |文件  |是|
     
@@ -304,7 +304,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     |1|fileContent |文件内容  |是|
     
@@ -318,7 +318,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|configId |configId  |是|
     
 - 返回示例:  {"message":{},"sessionId":"b2e36172-1a60-479a-acc9-5854e3f93d98","success":"true","result":"删除成功"}
@@ -332,7 +332,7 @@ Tutorial 12 disconf-web 开放Http API
 - 参数
 
     |#|name   |desc   |是否必要|
-    |-|-------|-------|----|
+    |---|-------|-------|----|
     |1|appId |app  |是|
     |2|envId |环境  |是|
     |3|version |版本  |是|
