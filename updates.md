@@ -30,7 +30,7 @@
 2016月5月07日
 
 - disconf-client: 
-    - （随着以-jar方式启动的程序变得越来越流行）当使用以-jar方式启动的程序（非tomcat,web方式）时，例如springboot时，可以无缝对接（不会出现配置文件找不到的情况）。[细节](https://github.com/knightliao/disconf/wiki/updates/2.6.33.md)。   
+    - （随着以-jar方式启动的程序变得越来越流行）当使用以-jar方式启动的程序（非tomcat,web方式）时，例如springboot时，可以无缝对接（不会出现配置文件找不到的情况）。[细节](https://github.com/knightliao/disconf/wiki/updates/2.6.33)。   
     
 ## 2.6.32 ##
 
