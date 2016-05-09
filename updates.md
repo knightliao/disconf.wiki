@@ -16,8 +16,13 @@
     - 避免实例与配置中心数据不一致：分布式事务问题（重点支持）
     - 删除临时创建的lock文件(重点支持)
     - 自定义下载目录后还会默认创建/disconf/download文件夹无权限新建的问题（重点支持）
+    - 支持从自定义路径读取 disconf.properties
 - disconf-client-py:
     - 支持python的客户端
+- disconf-client-shell:
+    - 支持shell的客户端
+- disconf-client-php:
+    - 支持php的客户端    
 - disconf-web:
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
