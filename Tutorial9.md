@@ -22,6 +22,7 @@ Tutorial 9 实现真正意义上的统一上线包
 #### standalone 启动示例
 
     java  -Ddisconf.env=rd \
+        -Ddisconf.enable.remote.conf=true \
         -Ddisconf.conf_server_host=127.0.0.1:8000 \
         -Dlogback.configurationFile=logback.xml \
         -Dlog4j.configuration=file:log4j.properties \
