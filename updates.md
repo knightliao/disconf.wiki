@@ -16,7 +16,8 @@
     - 避免实例与配置中心数据不一致：分布式事务问题（重点支持）
     - 删除临时创建的lock文件(重点支持)
     - 自定义下载目录后还会默认创建/disconf/download文件夹无权限新建的问题（重点支持）
-    - 支持从自定义路径读取 disconf.properties
+    - 支持从自定义路径读取 disconf.properties（重点支持）
+    - 非注解方式获取节点配置和监控节点（重点支持）
 - disconf-client-py:
     - 支持python的客户端
 - disconf-client-shell:
