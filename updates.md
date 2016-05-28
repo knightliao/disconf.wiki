@@ -36,9 +36,8 @@
     - fix bug: 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。(OK)
     - 删除临时创建的lock文件(OK)
     - 支持从自定义路径读取 disconf.properties(OK)
-        - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是根classpath根目录读取此文件。
+        - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是从classpath根目录读取此文件。
     - 增加统一的类 来个性化编程式的获取任何配置数据
-    - 支持配置文件的key是动态化的
     
 ## 2.6.33  ##
 
