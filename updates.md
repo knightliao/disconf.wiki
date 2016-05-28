@@ -33,11 +33,19 @@
 2016年5月
 
 - disconf-client: 
-    - fix bug: 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。(OK)
-    - 删除临时创建的lock文件(OK)
-    - 支持从自定义路径读取 disconf.properties(OK)
+    - 删除临时创建的lock文件
+        - https://github.com/knightliao/disconf/issues/79
+    - 支持从自定义路径读取 disconf.properties
         - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是从classpath根目录读取此文件。
+            - https://github.com/knightliao/disconf/issues/93
     - 增加统一的类 来个性化编程式的获取任何配置数据
+        - https://github.com/knightliao/disconf/issues/94
+    - fix bug: 
+        - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
+            - https://github.com/knightliao/disconf/issues/70
+        - 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。
+        - 新增配置项，值可以为空格，修改该配置项，就算改为有效字符，都会提示“服务器内部错误”
+            - https://github.com/knightliao/disconf/issues/77
     
 ## 2.6.33  ##
 
