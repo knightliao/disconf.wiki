@@ -33,7 +33,7 @@
 2016年5月
 
 - disconf-client: 
-    - fix bug: xml分布式配置时，使用disconf.ignore会抛异常(OK)
+    - fix bug: 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。(OK)
     - 删除临时创建的lock文件(OK)
     - 支持从自定义路径读取 disconf.properties(OK)
         - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是根classpath根目录读取此文件。
