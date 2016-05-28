@@ -12,12 +12,8 @@
         - 去掉外部scan功能，采用spring自带的scan功能
     - 分布式配置项的使用方式更改（重点支持）
     - 将不再强制要求spring依赖, 将disconf-client分离成 非spring包 + spring包 两个包（重点支持）
-    - 增加统一的类 来个性化编程式的获取任何配置数据（重点支持）
-    - 支持配置文件的key是动态化的（重点支持）
     - 避免实例与配置中心数据不一致：分布式事务问题（重点支持）
-    - 删除临时创建的lock文件(重点支持)
     - 自定义下载目录后还会默认创建./disconf/download文件夹无权限新建的问题（重点支持）
-    - 支持从自定义路径读取 disconf.properties（重点支持）
     - 非注解方式获取节点配置和监控节点（重点支持）
 - disconf-client-py:
     - 支持python的客户端
@@ -37,12 +33,11 @@
 2016年5月
 
 - disconf-client: 
-    - fix bug: xml分布式配置时，使用disconf.ignore会抛异常
-    - 删除临时创建的lock文件(重点支持)
-    - 支持从自定义路径读取 disconf.properties（重点支持）
-    - 增加统一的类 来个性化编程式的获取任何配置数据（重点支持）
-    - 支持配置文件的key是动态化的（重点支持）
-    
+    - fix bug: xml分布式配置时，使用disconf.ignore会抛异常(OK)
+    - 删除临时创建的lock文件(OK)
+    - 支持从自定义路径读取 disconf.properties
+    - 增加统一的类 来个性化编程式的获取任何配置数据
+    - 支持配置文件的key是动态化的
     
 ## 2.6.33  ##
 
