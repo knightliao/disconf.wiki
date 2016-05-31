@@ -51,7 +51,7 @@
 - disconf-web:
     - 删除web的jackson依赖
         - https://github.com/knightliao/disconf/issues/82
-    - upgrade common-lang -> common-lang3, reflection:0.9.9.RC1 -> reflection:0.9.10
+    - upgrade common-lang -> common-lang3
         - https://github.com/knightliao/disconf/issues/81
     
 ## 2.6.33  ##
