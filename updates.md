@@ -15,6 +15,8 @@
     - 避免实例与配置中心数据不一致：分布式事务问题（重点支持）
     - 自定义下载目录后还会默认创建./disconf/download文件夹无权限新建的问题（重点支持）
     - 非注解方式获取节点配置和监控节点（重点支持）
+    - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
+        - https://github.com/knightliao/disconf/issues/70
 - disconf-client-py:
     - 支持python的客户端
 - disconf-client-shell:
@@ -41,8 +43,6 @@
     - 增加统一的类 来个性化编程式的获取任何配置数据
         - https://github.com/knightliao/disconf/issues/94
     - fix bug: 
-        - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
-            - https://github.com/knightliao/disconf/issues/70
         - 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。
         - 新增配置项，值可以为空格，修改该配置项，就算改为有效字符，都会提示“服务器内部错误”
             - https://github.com/knightliao/disconf/issues/77
