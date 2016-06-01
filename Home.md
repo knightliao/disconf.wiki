@@ -24,6 +24,8 @@
         - [Tutorial 11 配置文件下载地址讨论](https://github.com/knightliao/disconf/wiki/Tutorial11-config-download-path)
         - [Tutorial 13 增加统一的回调类 灵活处理更新配置通知, unify-notify模式](https://github.com/knightliao/disconf/wiki/Tutorial13-unify-notify)
         - [Tutorial 14 配置更新时的另种bean通知机制, bean setter模式](https://github.com/knightliao/disconf/wiki/Tutorial14-bean-setter-mode)
+        - （随着以-jar方式启动的程序变得越来越流行）当使用以-jar方式启动的程序（非tomcat,web方式）时，例如springboot时，可以无缝对接（不会出现配置文件找不到的情况）: https://github.com/knightliao/disconf/wiki/2.6.33
+        - 增加统一的类 来个性化编程式的获取任何配置数据, 目前只支持 .properties 文件 https://github.com/knightliao/disconf/wiki/2.6.34
     - disconf web tutorials:
         - [Tutorial 6 disconf-web 功能详解](https://github.com/knightliao/disconf/wiki/Tutorial6)
     - 其它
