@@ -24,6 +24,7 @@
 - disconf-client-php:
     - 支持php的客户端    
 - disconf-web:
+    - 支持自定义数据库名
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
@@ -40,7 +41,8 @@
         - https://github.com/knightliao/disconf/issues/79
     - 支持从自定义路径读取 disconf.properties
         - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是从classpath根目录读取此文件。
-            - https://github.com/knightliao/disconf/issues/93
+            - issue: https://github.com/knightliao/disconf/issues/93
+            - 说明：https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
     - 增加统一的类 来个性化编程式的获取任何配置数据
         - https://github.com/knightliao/disconf/issues/94
     - fix bug: 
