@@ -21,7 +21,7 @@
         - [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
         - [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
         - [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
-        - [Tutorial 11 配置文件下载地址讨论](https://github.com/knightliao/disconf/wiki/Tutorial11-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%E8%AE%A8%E8%AE%BA)
+        - [Tutorial 11 配置文件下载地址讨论](https://github.com/knightliao/disconf/wiki/Tutorial11-config-download-path)
         - [Tutorial 13 增加统一的回调类 灵活处理更新配置通知, unify-notify模式](https://github.com/knightliao/disconf/wiki/Tutorial13-unify-notify)
         - [Tutorial 14 配置更新时的另种bean通知机制, bean setter模式](https://github.com/knightliao/disconf/wiki/Tutorial14-bean-setter-mode)
     - disconf web tutorials:
