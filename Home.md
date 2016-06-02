@@ -28,6 +28,8 @@
         - 增加统一的类 来个性化编程式的获取任何配置数据, 目前只支持 .properties 文件 https://github.com/knightliao/disconf/wiki/2.6.34
     - disconf web tutorials:
         - [Tutorial 6 disconf-web 功能详解](https://github.com/knightliao/disconf/wiki/Tutorial6)
+        - 其它开源的disconf-web：
+            - https://github.com/comlkz/disconf-web
     - 其它
         - [异常考虑](https://github.com/knightliao/disconf/wiki/%E5%BC%82%E5%B8%B8%E8%80%83%E8%99%91)
         - [局限性和注意事项](https://github.com/knightliao/disconf/wiki/%E5%B1%80%E9%99%90%E6%80%A7%E5%92%8C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
