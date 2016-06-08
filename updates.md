@@ -40,7 +40,8 @@
     - 每个配置文件的路径支持个性化指定，不一定非是classpath (XML非注解方式的支持)
 - disconf-web:
     - 支持自定义数据库名
-    - 提供生成密码的工具  
+    - 提供生成密码的工具
+        - /disconf-web/bin/sql/makeSql.py
     
 ## 2.6.34 ##
     
