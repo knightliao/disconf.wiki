@@ -40,8 +40,16 @@
     - 每个配置文件的路径支持个性化指定，不一定非是classpath (XML非注解方式的支持)
 - disconf-web:
     - 支持自定义数据库名
+        - 需要修改 jdbc-mysql.properties ：
+            - 以前是：jdbc.db_0.url=jdbc:mysql://127.0.0.1:3306?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=false
+            - 现在是 jdbc.db_0.url=jdbc:mysql://127.0.0.1:3306/disconf?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull
+                          &rewriteBatchedStatements=false
     - 提供生成密码的工具
         - /disconf-web/bin/sql/makeSql.py
+    - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
+    - 支持client两个api
+        - /api/config/list 可以自由的 指定app env version 的配置项列表（包含值）
+        - /api/config/simple/list 可以自由的 指定app env version 的配置项列表（不包含值）
     
 ## 2.6.34 ##
     
