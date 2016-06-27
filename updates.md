@@ -37,8 +37,8 @@
 发布于：待定
 
 - disconf-client: 
-    - 每个配置文件的路径支持个性化指定，不一定非是classpath (XML非注解方式的支持)
     - fix bug: support bean annotation @Value (但是不支持reload特性)
+    - fix bug: 当同时使用XML式和注解式时，当修改配置时，XML式的BEAN也可以重新被注入
 - disconf-web:
     - 支持自定义数据库名
         - 需要修改 jdbc-mysql.properties ：
