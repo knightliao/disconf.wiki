@@ -30,11 +30,10 @@
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录第二期，使用git。（重点支持）
-    - 提供生成密码的工具（重点支持）
  
 ## 2.6.35 ##    
     
-发布于：待定
+2016年7月1号
 
 - disconf-client: 
     - fix bug: support bean annotation @Value (但是不支持reload特性)
@@ -45,6 +44,8 @@
             - 以前是：jdbc.db_0.url=jdbc:mysql://127.0.0.1:3306?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=false
             - 现在是 jdbc.db_0.url=jdbc:mysql://127.0.0.1:3306/disconf?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull
                           &rewriteBatchedStatements=false
+    - 提供修改密码功能
+        - 需要执行 disconf-web/sql/20160701/20160701.sql
     - 提供生成密码的工具
         - /disconf-web/bin/sql/makeSql.py
     - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
