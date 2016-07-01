@@ -30,6 +30,7 @@
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录第二期，使用git。（重点支持）
+    - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
  
 ## 2.6.35 ##    
     
@@ -48,7 +49,6 @@
         - 需要执行 disconf-web/sql/20160701/20160701.sql
     - 提供生成密码的工具
         - /disconf-web/bin/sql/makeSql.py
-    - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
     - 支持client两个api
         - /api/config/list 可以自由的 指定app env version 的配置项列表（包含值）
         - /api/config/simple/list 可以自由的 指定app env version 的配置项列表（不包含值）
