@@ -158,7 +158,7 @@ Tutorial 12 disconf-web 为界面 开放的 Http API
     |#|name   |desc   |是否必要|
     |---|-------|-------|----|
     |1|appId |app  |是|
-    |2|envId |环境  |是|
+    |2|envId |环境  |否|
     
 - 返回示例:
 
