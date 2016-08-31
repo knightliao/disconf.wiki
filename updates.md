@@ -17,6 +17,8 @@
     - 非注解方式获取节点配置和监控节点（重点支持）
     - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
         - https://github.com/knightliao/disconf/issues/70
+    - 支持https的web端 https://github.com/knightliao/disconf/issues/158
+    - 把配置打包进jar后，关闭disconf后找不到配置 https://github.com/knightliao/disconf/issues/84
 - disconf-client-py:
     - 支持python的客户端
 - disconf-client-shell:
@@ -31,6 +33,8 @@
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录第二期，使用git。（重点支持）
     - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
+    - 放开配置app，实现将部分共享配置作为一个share app https://github.com/knightliao/disconf/issues/147
+    - REIDS不支持选择db https://github.com/knightliao/disconf/issues/149
  
 ## 2.6.35 ##    
     
