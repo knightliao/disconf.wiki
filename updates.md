@@ -33,8 +33,8 @@
     - 公布restful api doc, 让客户端可以自适应的通过http便捷的获取配置。（重点支持）
     - 支持历史操作记录第二期，使用git。（重点支持）
     - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
-    - 放开配置app，实现将部分共享配置作为一个share app https://github.com/knightliao/disconf/issues/147
-    - REIDS不支持选择db https://github.com/knightliao/disconf/issues/149
+    - 配置和配置项可支持自定义app https://github.com/knightliao/disconf/issues/147 (完成）
+    - Redis 不支持选择db https://github.com/knightliao/disconf/issues/149
  
 ## 2.6.35 ##    
     
