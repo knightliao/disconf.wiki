@@ -20,7 +20,7 @@ Tutorial 12 disconf-web 为界面 开放的 Http API
 {"id":2,"name":"disconf_demo"}],"order":null,"orderBy":null,"totalCount":1,"pageNo":null,"pageSize":null
 ,"footResult":null}}
 
-### /api/app/create
+### /api/app
 
 - 描述：生成一个app
 - 请求类型: POST
@@ -158,7 +158,7 @@ Tutorial 12 disconf-web 为界面 开放的 Http API
     |#|name   |desc   |是否必要|
     |---|-------|-------|----|
     |1|appId |app  |是|
-    |2|envId |环境  |是|
+    |2|envId |环境  |否|
     
 - 返回示例:
 
