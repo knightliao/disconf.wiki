@@ -36,7 +36,7 @@
     - 配置和配置项可支持自定义app https://github.com/knightliao/disconf/issues/147 (完成）
     - Redis 不支持选择db https://github.com/knightliao/disconf/issues/149
  
-## 2.6.35 ##    
+## 2.6.35 ##
     
 2016年7月1号
 
