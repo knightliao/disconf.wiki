@@ -18,7 +18,6 @@
     - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
         - https://github.com/knightliao/disconf/issues/70
     - 把配置打包进jar后，关闭disconf后找不到配置 https://github.com/knightliao/disconf/issues/84
-    - path支持windows: https://github.com/knightliao/disconf/issues/166
 - disconf-client-py:
     - 支持python的客户端
 - disconf-client-shell:
