@@ -34,7 +34,7 @@
     - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
     - Redis 不支持选择db https://github.com/knightliao/disconf/issues/149
  
-## 2.6.36 ## 
+## 2.6.36
 
 待发布
 
