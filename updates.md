@@ -43,6 +43,7 @@
 - disconf-client:
     - 支持https的web端 https://github.com/knightliao/disconf/issues/158
     - path支持windows: https://github.com/knightliao/disconf/issues/166
+    - 删除类 DisconfMgrJustHostFileBean
  
 ## 2.6.35 ##
     
