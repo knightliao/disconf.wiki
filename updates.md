@@ -18,14 +18,7 @@
     - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
         - https://github.com/knightliao/disconf/issues/70
     - 把配置打包进jar后，关闭disconf后找不到配置 https://github.com/knightliao/disconf/issues/84
-- disconf-client-py:
-    - 支持python的客户端
-- disconf-client-shell:
-    - 支持shell的客户端
-- disconf-client-php:
-    - 支持php的客户端    
 - disconf-web:
-    - 支持自定义数据库名
     - 支持配置继承与重载（先不支持）
     - 支持修改配置时记录历史版本（重点支持）
     - 支持界面修改邮箱和可以控制的APP列表（重点支持）
@@ -33,6 +26,12 @@
     - 支持历史操作记录第二期，使用git。（重点支持）
     - 处理 \ 字符 https://github.com/knightliao/disconf/issues/106
     - Redis 不支持选择db https://github.com/knightliao/disconf/issues/149
+- disconf-client-py:
+    - 支持python的客户端
+- disconf-client-shell:
+    - 支持shell的客户端
+- disconf-client-php:
+    - 支持php的客户端
  
 ## 2.6.36
 
@@ -76,10 +75,10 @@
     - 支持从自定义路径读取 disconf.properties
         - 例如使用 -Ddisconf.conf=/tmp/disconf.properties 来读取 disconf.properties 文件。默认是从classpath根目录读取此文件。
             - issue: https://github.com/knightliao/disconf/issues/93
-            - 说明: https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
+            - 说明: hhttp://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html#disconf-client
     - 增加统一的类 来个性化编程式的获取任何配置数据
         - issue: https://github.com/knightliao/disconf/issues/94
-        - 说明: https://github.com/knightliao/disconf/wiki/2.6.34
+        - 说明: http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/config-getter.html
     - fix bug: 
         - 使用xml分布式配置时，当disconf.ignore掉某个配置文件时，启动后会抛异常说该配置文件找不到。修复后不会再报错
         - 新增配置项，值可以为空格，修改该配置项，就算改为有效字符，都会提示“服务器内部错误”
@@ -99,7 +98,8 @@
 2016月5月07日
 
 - disconf-client: 
-    - （随着以-jar方式启动的程序变得越来越流行）当使用以-jar方式启动的程序（非tomcat,web方式）时，例如springboot时，可以无缝对接（不会出现配置文件找不到的情况）。[细节](https://github.com/knightliao/disconf/wiki/2.6.33)。   
+    - （随着以-jar方式启动的程序变得越来越流行）当使用以-jar方式启动的程序（非tomcat,web方式）时，例如springboot时，可以无缝对接（不会出现配置文件找不到的情况）。
+        - 说明: http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/jar-start-up.html  
     
 ## 2.6.32 ##
 
@@ -107,9 +107,9 @@
 
 - disconf-client: 
     - 增加统一的回调类,unify-notify模式：灵活处理更新配置通知（方便大家在这里自由控制更新逻辑）[issue-67](https://github.com/knightliao/disconf/issues/67)
-        [Tutorial-13](https://github.com/knightliao/disconf/wiki/Tutorial13-unify-notify)
+        [Tutorial-13](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial13-unify-notify.html)
     - 配置初始化或更新时，通知采用 "bean setter模式": 在注入配置到实例时，优先使用set方法（方便大家在这里写自己逻辑代码），其次才是反射注入。
-        [Tutorial-14](https://github.com/knightliao/disconf/wiki/Tutorial14-bean-setter-mode)
+        [Tutorial-14](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial14-bean-setter-mode.html)
 
 ## 2.6.31 ##
 
@@ -146,12 +146,12 @@
 
 - disconf-client: 
     - 每个配置文件的路径支持个性化指定，不一定非是classpath 
-        - https://github.com/knightliao/disconf/wiki/Tutorial11-config-download-path
+        - http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial11-config-download-path.html
     - 支持spring-boot jar包识别方式 参见：https://github.com/knightliao/disconf-demos-java/tree/master/disconf-spring-boot-demo
     - 修复bug:
         - 在高于spring-bean3.1.2版本中出现基于XML配置的配置文件无法reload
     - 使 disconf.enable_local_download_dir_in_class_path 该配置用户可以自行配置：
-        - https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E
+        - http://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html
 - 精减依赖项
    
 ## 2.6.27 ##
@@ -168,8 +168,11 @@
 发布于：2015年10月26日
 
 - disconf-client: 
-    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
-    - (重要)更新disconf.properties中所有配置项，均加上前缀 "disconf."(此升级具有兼容性，原有配置亦可以运行，但推荐升级) [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 所有配置项均支持环境变量方式（命令行）传入 均支持 
+        - 说明：[配置说明](http://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html) 
+        - [Tutorial 9 实现真正意义上的统一上线包](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial9.html)
+    - (重要)更新disconf.properties中所有配置项，均加上前缀 "disconf."(此升级具有兼容性，原有配置亦可以运行，但推荐升级) 
+        - 说明: [配置说明](http://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html)
 - disconf-web:
     - 新建配置时 app下拉页面被截断bug修复 https://github.com/knightliao/disconf/issues/22
 
@@ -178,8 +181,12 @@
 发布于：2015年8月20日
 
 - disconf-client: 
-    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 app,env,version 均支持 环境变量方式（命令行）参数传入方式 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 9 实现真正意义上的统一上线包](https://github.com/knightliao/disconf/wiki/Tutorial9)
-    - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 [配置说明](https://github.com/knightliao/disconf/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E) [Tutorial 10 实现一个配置更新下载器agent](https://github.com/knightliao/disconf/wiki/Tutorial10)
+    - 实现真正意义上的统一上线包：disconf-client 配置文件 disconf.properties 的 app,env,version 均支持 环境变量方式（命令行）参数传入方式 
+        - 说明: [配置说明](http://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html) 
+        - [Tutorial 9 实现真正意义上的统一上线包](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial9.html)
+    - disconf.properties支持 user_define_download_dir 项目，用户可以指定将配置下载到你想要的目录 
+        - 说明: [配置说明](http://disconf.readthedocs.io/zh_CN/stable/config/src/client-config.html) 
+        - [Tutorial 10 实现一个配置更新下载器agent](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial10.html)
     - fix bugs
 - disconf-demos 
     - [disconf-spring-boot-demo](https://github
@@ -224,15 +231,15 @@
 发布于：2015年3月27日
 
 - disconf-client: 
-    - [支持基于XML配置的，无任何代码侵入的 分布式配置](https://github.com/knightliao/disconf/wiki/Tutorial8)
+    - [支持基于XML配置的，无任何代码侵入的 分布式配置](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial8.html)
 
 ## 2.6.19  ##
 
 发布于：2015年1月22日
 
 - disconf-client: 
-    - [支持任意文件的配置托管](https://github.com/knightliao/disconf/wiki/Tutorial5)
-    - [回调时支持以配置key作为key](https://github.com/knightliao/disconf/wiki/Tutorial2)
+    - [支持任意文件的配置托管](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial5.html)
+    - [回调时支持以配置key作为key](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial2.html)
 - disconf-web:
     - 支持角色系统【普通，管理员，只读管理员】
     - 当配置文件里面含有unicode时，支持显示成UTF8
@@ -252,28 +259,28 @@
 - disconf-client: 
     - fix zookeeper session expired error: 当ZK集群不可用时，disconf-client可以自动重连，并保证配置watch信息不丢失。
 - disconf-web:
-    - [主页配置获取、ZK监控情况改成ajax请求（为了避免主页载入数据太多）](https://github.com/knightliao/disconf/wiki/Tutorial6)
-    - [支持新建、修改任何配置时发送邮件通知](https://github.com/knightliao/disconf/wiki/Tutorial6)
-    - [支持多用户对多APP的权限控制](https://github.com/knightliao/disconf/wiki/Tutorial6)
-    - [支持定时校验中心的配置 和 多客户端配置的一致性](https://github.com/knightliao/disconf/wiki/Tutorial6)
+    - [主页配置获取、ZK监控情况改成ajax请求（为了避免主页载入数据太多）](http://disconf.readthedocs.io/zh_CN/stable/tutorial-web/src/Tutorial6.html)
+    - [支持新建、修改任何配置时发送邮件通知](hhttp://disconf.readthedocs.io/zh_CN/stable/tutorial-web/src/Tutorial6.html)
+    - [支持多用户对多APP的权限控制](http://disconf.readthedocs.io/zh_CN/stable/tutorial-web/src/Tutorial6.html)
+    - [支持定时校验中心的配置 和 多客户端配置的一致性](http://disconf.readthedocs.io/zh_CN/stable/tutorial-web/src/Tutorial6.html)
 
 ## 2.6.15 ##
 
 发布于：2014年11月7日
 
 - disconf-client: 
-    - [非注解式（托管式）的配置文件添加，增加额外的定义方式。原有的方式（2.6.14版本）的方式亦兼容，但不推荐使用。](https://github.com/knightliao/disconf/wiki/Tutorial5)
-    - [非注解式（托管式）的配置文件额外支持xml（以前仅支持properties）格式。](https://github.com/knightliao/disconf/wiki/Tutorial5)
+    - [非注解式（托管式）的配置文件添加，增加额外的定义方式。原有的方式（2.6.14版本）的方式亦兼容，但不推荐使用。](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial5.html)
+    - [非注解式（托管式）的配置文件额外支持xml（以前仅支持properties）格式。](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial5.html)
 
 ##  2.6.14 ##
 
 发布于：2014年9月18日
 
 - disconf-client: 
-	- [支持非注解方式（托管式）的配置文件统一化（只支持.propertes格式)](https://github.com/knightliao/disconf/wiki/Tutorial5)
+	- [支持非注解方式（托管式）的配置文件统一化（只支持.propertes格式)](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial5.html)
 	- fix bug: 静态配置文件无法动态更新的BUG
 	- ZK session expire time enlarge from 5 to 30 seconds
-	- [支持自定义过滤分布式配置](https://github.com/knightliao/disconf/wiki/Tutorial7)
+	- [支持自定义过滤分布式配置](http://disconf.readthedocs.io/zh_CN/stable/tutorial-client/src/Tutorial7.html)
 - disconf-web: 支持更便捷人性化的ZK查询
 	- 配置文件的输入支持 直接文本输入+上传配置文件方式
 	- 支持配置文件下载，批量下载
