@@ -15,8 +15,6 @@
     - 避免实例与配置中心数据不一致：分布式事务问题（重点支持）
     - 自定义下载目录后还会默认创建./disconf/download文件夹无权限新建的问题（重点支持）
     - 非注解方式获取节点配置和监控节点（重点支持）
-    - 一个property文件同时用于 @DisconfFile注解 和 XML配置 时，回调函数的XML配置不会自动reload 
-        - https://github.com/knightliao/disconf/issues/70
     - 把配置打包进jar后，关闭disconf后找不到配置 https://github.com/knightliao/disconf/issues/84
 - disconf-web:
     - 支持配置继承与重载（先不支持）
