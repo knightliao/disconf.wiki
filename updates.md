@@ -50,7 +50,7 @@
 
 - disconf-client: 
     - fix bug: support bean annotation @Value (但是不支持reload特性)
-    - fix bug: 当同时使用XML式和注解式时，当修改配置时，XML式的BEAN也可以重新被注入
+    - fix bug: 当同时使用XML式和注解式时，当修改配置时，XML式的BEAN也可以重新被注入 https://github.com/knightliao/disconf/issues/70
 - disconf-web:
     - 支持自定义数据库名
         - 需要修改 jdbc-mysql.properties ：
