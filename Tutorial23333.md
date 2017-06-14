@@ -1,1 +1,1 @@
-的点点滴滴
+ricky come once ,bye bye 
